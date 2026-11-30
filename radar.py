@@ -2876,7 +2876,7 @@ def jsearch_jobs(reg: dict, prof: dict) -> list[dict]:
             break
         try:
             r = s.get("https://api.openwebninja.com/jsearch/search-v2", timeout=(10, 60),
-                      params={"query": q, "country": "us", "date_posted": "week"})
+                      params={"query": q, "country": "us", "date_posted": "month"})
         except Exception as e:
             log(f"jsearch '{q}': {e.__class__.__name__}")
             continue
