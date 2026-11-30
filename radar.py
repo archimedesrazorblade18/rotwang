@@ -2815,14 +2815,19 @@ JSEARCH_PER_MONTH = int(os.getenv("JSEARCH_PER_MONTH", "190"))   # room left for
 # don't: listings by job site (Dice, LinkedIn, Indeed, ZipRecruiter), niche
 # specialties, and the staffing firms after the first few.
 JSEARCH_QUERIES = [
+    # Staffing firms whose own sites can't be read (bot walls, script-only job pages).
+    ("ALKU biostatistician", "health"),
+    ("ALKU statistical programmer", "health"),
+    ("ALKU data scientist", "tech"),
+    ("Medix biostatistician", "health"),
+    ("Kforce statistical programmer", "health"),
+    ("EPM Scientific biostatistics", "health"),
     # Boards that block automated visits, read through Google's index instead.
     ("biostatistician via biospace", "health"),
     ("statistical programmer via biospace", "health"),
     ("data scientist via biospace", "health"),
     ("biostatistics director via biospace", "health"),
     ("contract biostatistician via glassdoor", "health"),
-    ("AI engineer contract healthcare via wellfound", "health"),
-    ("machine learning contract via built in", "tech"),
     ("contract biostatistician via dice", "health"),
     ("contract statistical programmer via dice", "health"),
     ("SAS programmer contract via dice", "health"),
@@ -2838,7 +2843,6 @@ JSEARCH_QUERIES = [
     ("contract biostatistician via indeed", "health"),
     ("contract statistical programmer via indeed", "health"),
     ("contract biostatistician via ziprecruiter", "health"),
-    ("contract statistician via ziprecruiter", ""),
     ("pharmacometrics consultant contract", "health"),
     ("real world evidence consultant contract", "health"),
     ("HEOR consultant contract", "health"),
@@ -2848,9 +2852,6 @@ JSEARCH_QUERIES = [
     ("clinical data scientist contract", "health"),
     ("healthcare AI engineer contract", "health"),
     ("LLM engineer contract", "tech"),
-    ("NLP data scientist contract healthcare", "health"),
-    ("data scientist energy contract", "energy"),
-    ("fractional head of data science", ""),
     ("interim head of biostatistics", "health"),
 ]
 
@@ -3269,6 +3270,26 @@ _STAFF_SYSTEMS = {"workday", "greenhouse", "lever", "ashby", "smartrecruiters", 
 _JOB_HREF = re.compile(r"/(?:jobs?|job-details?|job-listing|careers?/job|position|opening|vacanc(?:y|ies))/[^?#]{4,}", re.I)
 
 
+def staffing_summary(reg: dict, roles: list) -> list:
+    """For the app's Sources view: each staffing firm, how the radar reads
+    it, its job page, and how many of its roles are on the radar now."""
+    conf = load_json(STAFFING_FILE, {})
+    count = {}
+    for r in roles:
+        count[company_key(r.get("company") or "")] = count.get(company_key(r.get("company") or ""), 0) + 1
+    out = []
+    for name, f in conf.get("firms", {}).items():
+        f = f if isinstance(f, dict) else {"url": f}
+        c = reg.get(company_key(name), {})
+        how = ("board" if c.get("status") == "watching" and c.get("ats") else
+               "search" if f.get("search") else "name")
+        out.append({"name": name, "url": f["url"], "how": how, "system": c.get("ats") if how == "board" else "",
+                    "roles": count.get(company_key(name), 0)})
+    for name in conf.get("name_only", []):
+        out.append({"name": name, "url": "", "how": "name", "system": "", "roles": count.get(company_key(name), 0)})
+    return sorted(out, key=lambda x: (-x["roles"], x["name"]))
+
+
 def staffing_systems(reg: dict, verbose: bool = False) -> int:
     """Staffing firms whose job pages run on a system the radar reads (Phenom,
     Workday, Workable, iSolved ...): watch them like any company board.
@@ -3295,8 +3316,7 @@ def staffing_systems(reg: dict, verbose: bool = False) -> int:
             hit = None
         if not hit or hit[0] not in _STAFF_SYSTEMS or (hit[0], hit[1]) in watched:
             return item, hit, [], False
-        roles, ok = read_board(s, {"ats": hit[0], "token": hit[1], "name": name, "sectors": ["agency"]})
-        return item, hit, roles, ok
+        return item, hit, [], True                 # the weekly sweep reads it, inside its time limits
 
     added = 0
     with ThreadPoolExecutor(max_workers=8) as ex:
@@ -3311,7 +3331,7 @@ def staffing_systems(reg: dict, verbose: bool = False) -> int:
                 added += 1
             if verbose:
                 print(f"    {'+' if c.get('found_by') == 'staffing site' else '-'} {name[:28]:28} "
-                      f"{(hit[0] + ' ' + str(hit[1])[:50]) if hit else 'no system found':58} {len(roles)} jobs")
+                      f"{(hit[0] + ' ' + str(hit[1])[:60]) if hit else 'no system found'}")
     save_json(COMPANIES, reg)
     print(f"  Staffing firms: {added} more job systems now watched, {len(todo)} sites looked at")
     return added
@@ -3818,6 +3838,7 @@ def write_app_data(reg: dict, current: list[dict]) -> None:
                     "adzuna": bool(_has_adzuna()),
                     "jsearch": bool(os.getenv("JSEARCH_API_KEY")),
                     "careerjet": bool(os.getenv("CAREERJET_API_KEY"))},
+        "staffing": staffing_summary(reg, roles),
         "roles": roles}
     APP_DATA.parent.mkdir(parents=True, exist_ok=True)
     if SWEEP_HEALTH.get("mass") and APP_DATA.exists():

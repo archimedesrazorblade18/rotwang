@@ -37,15 +37,13 @@
    "search": "https://www.harnham.com/job-search/?keyword={q}"
   },
   "Beacon Hill": {
-   "url": "https://bhsg.com/jobs/",
-   "search": "https://bhsg.com/jm-ajax/get_listings/?search_keywords={q}"
+   "url": "https://bhsg.com/jobs/"
   },
   "Insight Global": {
    "url": "https://insightglobal.com/jobs/"
   },
   "Dexian": {
-   "url": "https://dexian.com/jobs/",
-   "search": "https://dexian.com/jm-ajax/get_listings/?search_keywords={q}"
+   "url": "https://dexian.com/jobs/"
   },
   "Michael Page": {
    "url": "https://www.michaelpage.com/jobs",
@@ -75,8 +73,7 @@
    "url": "https://www.systemone.com/careers/"
   },
   "Randstad": {
-   "url": "https://www.randstadusa.com/jobs/",
-   "search": "https://www.randstadusa.com/jobs/q-{q}/"
+   "url": "https://www.randstadusa.com/jobs/"
   },
   "Orbis Clinical": {
    "url": "https://stoneharborstaffing.com/jobs/"
@@ -85,8 +82,7 @@
    "url": "https://www.r-dpartners.com/jobs/"
   },
   "Smith Arnold Partners": {
-   "url": "https://smitharnold.com/search-jobs/",
-   "search": "https://smitharnold.com/jm-ajax/get_listings/?search_keywords={q}"
+   "url": "https://smitharnold.com/search-jobs/"
   },
   "Robert Half": {
    "url": "https://www.roberthalf.com/us/en/jobs",
