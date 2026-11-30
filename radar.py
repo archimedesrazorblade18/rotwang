@@ -3182,6 +3182,82 @@ def hn_jobs(reg: dict, prof: dict) -> list[dict]:
     return out
 
 
+STAFFING_FILE = HERE / "rotwang_staffing.json"
+_STAFF_MARKS = {
+    "bullhorn": r"bullhornstaffing|corpToken|bullhorn", "jobdiva": r"jobdiva", "ceipal": r"ceipal",
+    "zoho": r"zohorecruit", "avionte": r"avionte", "crelate": r"crelate", "recruiterflow": r"recruiterflow",
+    "jobadder": r"jobadder", "vincere": r"vincere", "volcanic": r"volcanic", "loxo": r"loxo\.co|app\.loxo",
+    "recruitcrm": r"recruitcrm", "manatal": r"careers-page\.com|manatal", "pcrecruiter": r"pcrecruiter",
+    "catsone": r"catsone", "tracker": r"tracker-rms|trackerrms", "broadbean": r"broadbean|adcourier",
+    "erecruit": r"erecruit", "talentlyft": r"talentlyft", "hiringthing": r"hiringthing", "applicantpro": r"applicantpro",
+    "phenom": r"phApp\.ddo", "greenhouse": r"greenhouse\.io", "lever": r"jobs\.lever\.co", "smartrecruiters": r"smartrecruiters",
+    "workday": r"myworkdayjobs", "icims": r"icims", "jazzhr": r"applytojob", "workable": r"apply\.workable|workable\.com",
+    "paylocity": r"paylocity", "ukg": r"ultipro|ukg\.net", "bamboohr": r"bamboohr", "ashby": r"ashbyhq",
+    "jobvite": r"jobvite", "breezy": r"breezy\.hr", "recruitee": r"recruitee", "rippling": r"rippling",
+    "jsonld": r'"@type"\s*:\s*"JobPosting"', "nextdata": r"__NEXT_DATA__", "nuxt": r"__NUXT__",
+    "wpjobs": r"wp-job-manager|job_listing|wpjobboard|simple-job-board", "algolia": r"algolia",
+    "wall": r"just a moment\.\.\.|challenges\.cloudflare|captcha|are you a robot|access denied|incapsula|perimeterx|datadome",
+}
+
+
+def staffing_scan():
+    """Testing: for every firm in rotwang_staffing.json, the page, the job
+    system behind it, and the job-search links it offers."""
+    from urllib.parse import urljoin, urlparse
+    firms = load_json(STAFFING_FILE, {}).get("firms", {})
+    s = radar_session()
+
+    def marks(t):
+        return [k for k, rx in _STAFF_MARKS.items() if re.search(rx, t, re.I)]
+
+    def one(name, url):
+        out = []
+        try:
+            r = s.get(url, headers=careers.UA, timeout=(8, 20), allow_redirects=True)
+            t = r.text[:600000]
+            out.append(f"{r.status_code} {r.url[:70]} {len(t)//1000}k {marks(t)}")
+            if r.status_code >= 400 or len(t) < 3000:
+                root = f"{urlparse(r.url).scheme}://{urlparse(r.url).hostname}/"
+                r = s.get(root, headers=careers.UA, timeout=(8, 20))
+                t = r.text[:600000]
+                out.append(f"home {r.status_code} {len(t)//1000}k {marks(t)}")
+            links = []
+            for m in re.finditer(r'<a[^>]+href="([^"#]+)"[^>]*>(.*?)</a>', t, re.I | re.S):
+                href, txt = m.group(1), re.sub(r"<[^>]+>|\s+", " ", m.group(2)).strip().lower()
+                if re.search(r"search jobs|find (a )?jobs?|job search|job board|current (jobs|openings)|open (jobs|positions)|"
+                             r"view (all )?jobs|browse jobs|^jobs$|^careers$|opportunities|find work", txt):
+                    u = urljoin(r.url, href)
+                    if u not in links and u.rstrip("/") != r.url.rstrip("/"):
+                        links.append(u)
+            jobl = len(re.findall(r'href="[^"]*/jobs?/[^"]{6,}"', t))
+            out.append(f"job links {jobl}; search pages {links[:3]}")
+            if links and not jobl:
+                r2 = s.get(links[0], headers=careers.UA, timeout=(8, 20))
+                t2 = r2.text[:600000]
+                out.append(f"-> {r2.status_code} {r2.url[:80]} {len(t2)//1000}k {marks(t2)} "
+                           f"job links {len(re.findall(r'href=[^ >]*/jobs?/[^ >]{6,}', t2))}")
+                for rx in ("bullhornstaffing[^\"' ]{0,80}", "corpToken[^,}]{0,60}", "jobdiva[^\"' ]{0,80}",
+                           "ceipal[^\"' ]{0,80}", "zohorecruit[^\"' ]{0,60}", "api[^\"' ]{0,20}jobs?[^\"' ]{0,60}"):
+                    m = re.search(rx, t2, re.I)
+                    if m:
+                        out.append(f"   {m.group(0)[:140]}")
+            for rx in ("bullhornstaffing[^\"' ]{0,80}", "corpToken[^,}]{0,60}", "jobdiva[^\"' ]{0,80}",
+                       "ceipal[^\"' ]{0,80}", "zohorecruit[^\"' ]{0,60}", "api[^\"' ]{0,20}jobs?[^\"' ]{0,60}"):
+                m = re.search(rx, t, re.I)
+                if m:
+                    out.append(f"   {m.group(0)[:140]}")
+        except Exception as e:
+            out.append(f"{e.__class__.__name__}")
+        return name, out
+
+    with ThreadPoolExecutor(max_workers=12) as ex:
+        for f in as_completed([ex.submit(one, n, u) for n, u in firms.items()]):
+            name, out = f.result()
+            print(f"## {name}")
+            for line in out:
+                print(f"   {line}")
+
+
 def open_feeds(reg: dict, prof: dict) -> list[dict]:
     """Free job indexes that need no key: Remote OK, Jobicy, Himalayas, The Muse.
     Each is one or a few requests; any that fails or changes shape is skipped."""
@@ -3705,6 +3781,7 @@ def main() -> int:
     p.add_argument("--hosts", nargs="+", metavar="URL", help="testing: show what careers pages load")
     p.add_argument("--check-keys", action="store_true", help="test the search keys (never prints them)")
     p.add_argument("--classify-test", metavar="ATS:TOKEN", help="testing: let Claude judge one board")
+    p.add_argument("--staffing-scan", action="store_true", help="testing: find the job system behind each staffing firm's site")
     p.add_argument("--engine-test", metavar="NAME", help="testing: run one search engine alone (jsearch, careerjet, asa, workable, hn) with a few searches and print what it found")
     p.add_argument("--recheck", action="store_true", help="testing: re-check careers sites on newly readable systems")
     p.add_argument("--peek", nargs="+", metavar="URL", help="testing: show how a careers page lists jobs")
@@ -3775,6 +3852,9 @@ def main() -> int:
         print(f"  {len(rows)} rows, {sum(1 for r in rows if r.get('cls'))} judged in {time.time() - t0:.0f}s")
         for r in rows[:6]:
             print(f"    {r['title'][:50]:50} {json.dumps(r.get('cls'))[:150]}")
+        return 0
+    if a.staffing_scan:
+        staffing_scan()
         return 0
     if a.engine_test:
         global JSEARCH_PER_RUN
