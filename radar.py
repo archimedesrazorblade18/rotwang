@@ -3375,12 +3375,19 @@ def staffing_jobs(reg: dict, prof: dict) -> list[dict]:
             if not r.ok:
                 continue
             ok += 1
-            for u, label in careers._links(r.text, r.url):
+            page = r.text
+            if page.lstrip().startswith("{"):        # WordPress job boards answer with JSON holding the list
+                try:
+                    page = r.json().get("html") or ""
+                except ValueError:
+                    pass
+            for u, label in careers._links(page, r.url):
                 if (urlparse(u).hostname or "") != (urlparse(r.url).hostname or host) or not _JOB_HREF.search(u):
                     continue
                 t = " ".join(label.split())
-                if not (8 <= len(t) <= 120) or u in found:
-                    continue
+                if (not (8 <= len(t) <= 120) or u in found or t[:1].islower() or re.search(r"\bjobs$", t, re.I)
+                        or t.lower() in {v.lower() for v in found.values()}):
+                    continue                       # category links ("temporary data scientist jobs") and repeats
                 if quant_title(t) or strict_title(t) or leadership_title(t):
                     found[u] = t
             time.sleep(0.3)

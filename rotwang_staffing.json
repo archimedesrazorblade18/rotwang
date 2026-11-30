@@ -30,7 +30,7 @@
   },
   "Planet Pharma": {
    "url": "https://careers.planet-pharma.com/",
-   "search": "https://careers.planet-pharma.com/?search_keywords={q}"
+   "search": "https://careers.planet-pharma.com/jm-ajax/get_listings/?search_keywords={q}"
   },
   "Harnham": {
    "url": "https://www.harnham.com/job-search/",
@@ -38,63 +38,55 @@
   },
   "Beacon Hill": {
    "url": "https://bhsg.com/jobs/",
-   "search": "https://bhsg.com/jobs/job-search/?keywords={q}"
+   "search": "https://bhsg.com/jm-ajax/get_listings/?search_keywords={q}"
   },
   "Insight Global": {
-   "url": "https://insightglobal.com/jobs/",
-   "search": "https://insightglobal.com/jobs/search/{q}/all"
+   "url": "https://insightglobal.com/jobs/"
   },
   "Dexian": {
    "url": "https://dexian.com/jobs/",
-   "search": "https://dexian.com/jobs/?search_keywords={q}"
+   "search": "https://dexian.com/jm-ajax/get_listings/?search_keywords={q}"
   },
   "Michael Page": {
    "url": "https://www.michaelpage.com/jobs",
    "search": "https://www.michaelpage.com/jobs/{q}"
   },
   "Cpl Life Sciences": {
-   "url": "https://www.cpl.com/jobs",
-   "search": "https://www.cpl.com/jobs?keywords={q}"
+   "url": "https://www.cpl.com/jobs"
   },
   "Addison Group": {
-   "url": "https://addisongroup.com/jobs/",
-   "search": "https://addisongroup.com/jobs/?keyword={q}"
+   "url": "https://addisongroup.com/jobs/"
   },
   "The Fountain Group": {
    "url": "https://www.thefountaingroup.com/search",
    "search": "https://www.thefountaingroup.com/search?keywords={q}"
   },
   "Integrated Resources": {
-   "url": "https://careers.irionline.com/job/",
-   "search": "https://careers.irionline.com/job/?search={q}"
+   "url": "https://careers.irionline.com/job/"
   },
   "Proclinical": {
    "url": "https://www.proclinical.com/jobs",
    "search": "https://www.proclinical.com/jobs?keywords={q}"
   },
   "Real Staffing": {
-   "url": "https://www.realstaffing.com/en-us/find-a-job/all-jobs/",
-   "search": "https://www.realstaffing.com/en-us/find-a-job/all-jobs/?keywords={q}"
+   "url": "https://www.realstaffing.com/en-us/find-a-job/all-jobs/"
   },
   "System One": {
-   "url": "https://www.systemone.com/careers/",
-   "search": "https://www.systemone.com/careers/?keyword={q}"
+   "url": "https://www.systemone.com/careers/"
   },
   "Randstad": {
    "url": "https://www.randstadusa.com/jobs/",
    "search": "https://www.randstadusa.com/jobs/q-{q}/"
   },
   "Orbis Clinical": {
-   "url": "https://stoneharborstaffing.com/jobs/",
-   "search": "https://stoneharborstaffing.com/jobs/?search={q}"
+   "url": "https://stoneharborstaffing.com/jobs/"
   },
   "Hobson Prior": {
-   "url": "https://www.r-dpartners.com/jobs/",
-   "search": "https://www.r-dpartners.com/jobs/?keywords={q}"
+   "url": "https://www.r-dpartners.com/jobs/"
   },
   "Smith Arnold Partners": {
    "url": "https://smitharnold.com/search-jobs/",
-   "search": "https://smitharnold.com/search-jobs/?search_keywords={q}"
+   "search": "https://smitharnold.com/jm-ajax/get_listings/?search_keywords={q}"
   },
   "Robert Half": {
    "url": "https://www.roberthalf.com/us/en/jobs",
