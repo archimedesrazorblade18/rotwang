@@ -2612,7 +2612,7 @@ _ENGINE_JUNK = re.compile(r"instructor|teacher|teaching|tutor|coordinator|resear
                           r"expert \(|\bjunior\b|\bjr\.?\b|entry[- ]level|volunteer|unpaid|new grad|"
                           r"recent grad|^university\b|\bassociate (data scientist|machine learning|ml engineer|"
                           r"statistician|bioinformatician)|professor|faculty|lecturer|tenure", re.I)
-_ENGINE_SRC = re.compile(r"adzuna|google jobs|remotive|jsearch|careerjet|asa career|workable search|hacker news", re.I)
+_ENGINE_SRC = re.compile(r"adzuna|google jobs|remotive|jsearch|careerjet|asa career|workable search|hacker news|staffing site", re.I)
 # For an employer's own listing on an index, "Consultant" is often a permanent
 # title (universities and hospitals: "Biostatistical Consultant II"). Only a hard
 # word in the title, or the description saying so, makes it a contract.
@@ -3204,7 +3204,8 @@ def staffing_scan():
     """Testing: for every firm in rotwang_staffing.json, the page, the job
     system behind it, and the job-search links it offers."""
     from urllib.parse import urljoin, urlparse
-    firms = load_json(STAFFING_FILE, {}).get("firms", {})
+    firms = {n: (f["url"] if isinstance(f, dict) else f)
+             for n, f in load_json(STAFFING_FILE, {}).get("firms", {}).items()}
     s = radar_session()
 
     def marks(t):
@@ -3256,6 +3257,154 @@ def staffing_scan():
             print(f"## {name}")
             for line in out:
                 print(f"   {line}")
+
+
+STAFF_TERMS = ["biostatistician", "biostatistics", "statistician", "statistical programmer", "SAS programmer",
+               "clinical programmer", "data scientist", "machine learning", "AI engineer", "artificial intelligence",
+               "bioinformatics", "epidemiologist", "real world evidence", "pharmacometrics"]
+_STAFF_SYSTEMS = {"workday", "greenhouse", "lever", "ashby", "smartrecruiters", "workable", "recruitee", "phenom",
+                  "successfactors", "sfxml", "icims", "isolved", "bamboohr", "jazzhr", "breezy", "paylocity", "ukg",
+                  "adp", "jobvite", "teamtailor", "rippling", "personio", "oracle", "eightfold", "radancy",
+                  "trinet", "jobscore", "pinpoint"}
+_JOB_HREF = re.compile(r"/(?:jobs?|job-details?|job-listing|careers?/job|position|opening|vacanc(?:y|ies))/[^?#]{4,}", re.I)
+
+
+def staffing_systems(reg: dict, verbose: bool = False) -> int:
+    """Staffing firms whose job pages run on a system the radar reads (Phenom,
+    Workday, Workable, iSolved ...): watch them like any company board.
+    Each firm is looked at once a month until its system is found."""
+    conf = load_json(STAFFING_FILE, {}).get("firms", {})
+    month_ago = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%d")
+    s = requests.Session()
+    s.mount("https://", HTTPAdapter(pool_maxsize=20, max_retries=0))
+    todo = []
+    for name, f in conf.items():
+        c = reg[_feed_company(reg, name, agency=True)]
+        if c.get("found_by") == "staffing site" or (c.get("staff_checked") or "0000") > month_ago:
+            continue
+        todo.append((name, f["url"] if isinstance(f, dict) else f, c))
+    if not todo:
+        return 0
+    watched = {(c.get("ats"), c.get("token")) for c in reg.values() if c.get("status") == "watching"}
+
+    def one(item):
+        name, url, c = item
+        try:
+            hit = careers.find_system(s, url)
+        except Exception:
+            hit = None
+        if not hit or hit[0] not in _STAFF_SYSTEMS or (hit[0], hit[1]) in watched:
+            return item, hit, [], False
+        roles, ok = read_board(s, {"ats": hit[0], "token": hit[1], "name": name, "sectors": ["agency"]})
+        return item, hit, roles, ok
+
+    added = 0
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for (name, url, c), hit, roles, ok in ex.map(one, todo):
+            c["staff_checked"] = TODAY
+            if hit and ok and hit[0] in _STAFF_SYSTEMS and (hit[0], hit[1]) not in watched:
+                watched.add((hit[0], hit[1]))
+                c.update({"status": "watching", "ats": hit[0], "token": hit[1], "resolved": TODAY,
+                          "verified": TODAY, "fails": 0, "found_by": "staffing site", "careers": url,
+                          "careers_system": hit[0]})
+                c.setdefault("sectors", ["agency"])
+                added += 1
+            if verbose:
+                print(f"    {'+' if c.get('found_by') == 'staffing site' else '-'} {name[:28]:28} "
+                      f"{(hit[0] + ' ' + str(hit[1])[:50]) if hit else 'no system found':58} {len(roles)} jobs")
+    save_json(COMPANIES, reg)
+    print(f"  Staffing firms: {added} more job systems now watched, {len(todo)} sites looked at")
+    return added
+
+
+def _job_detail(s, url: str) -> dict:
+    """A staffing firm's job page: the posting's own data if it publishes it
+    (JSON-LD), else the page's text."""
+    import html as _html
+    try:
+        r = s.get(url, headers=careers.UA, timeout=(6, 20))
+    except Exception:
+        return {}
+    if not r.ok:
+        return {}
+    for j in careers._jsonld_jobs(r.text):
+        loc = j.get("jobLocation") or {}
+        loc = loc[0] if isinstance(loc, list) and loc else loc
+        a = (loc.get("address") or {}) if isinstance(loc, dict) else {}
+        pay = ""
+        bs = j.get("baseSalary") or {}
+        if isinstance(bs, dict):
+            v = bs.get("value") or {}
+            if isinstance(v, dict):
+                pay = _annual_pay(v.get("minValue") or v.get("value"), v.get("maxValue") or v.get("value"),
+                                  str(v.get("unitText") or ""))
+        return {"title": j.get("title"), "body": re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ",
+                                                                                         str(j.get("description") or "")))),
+                "loc": ", ".join(x for x in (a.get("addressLocality"), a.get("addressRegion")) if isinstance(x, str) and x),
+                "jtype": " ".join(j.get("employmentType")) if isinstance(j.get("employmentType"), list)
+                else str(j.get("employmentType") or ""),
+                "posted": str(j.get("datePosted") or "")[:10], "pay": pay,
+                "remote": str(j.get("jobLocationType") or "").upper() == "TELECOMMUTE"}
+    t = re.sub(r"(?is)<(script|style|nav|header|footer)\b.*?</\1>", " ", r.text)
+    t = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", t))).strip()
+    return {"body": t[:4000]}
+
+
+def staffing_jobs(reg: dict, prof: dict) -> list[dict]:
+    """Staffing firms' own job search, word by word (biostatistics,
+    programming, AI): the matching jobs, each opened to read the posting."""
+    conf = load_json(STAFFING_FILE, {}).get("firms", {})
+    plans = [(n, f["search"]) for n, f in conf.items() if isinstance(f, dict) and f.get("search")]
+    if not plans:
+        return []
+    firm_keys = {company_key(n) for n in list(conf) + _feed_firms()}
+    from urllib.parse import quote_plus, urlparse
+
+    def one(plan):
+        name, tmpl = plan
+        s = radar_session()
+        host = urlparse(tmpl).hostname or ""
+        found, searched, ok = {}, 0, 0
+        for term in STAFF_TERMS:
+            url = tmpl.replace("{q}", quote_plus(term) if "?" in tmpl else term.replace(" ", "-"))
+            try:
+                r = s.get(url, headers=careers.UA, timeout=(6, 20))
+            except Exception:
+                continue
+            searched += 1
+            if not r.ok:
+                continue
+            ok += 1
+            for u, label in careers._links(r.text, r.url):
+                if (urlparse(u).hostname or "") != (urlparse(r.url).hostname or host) or not _JOB_HREF.search(u):
+                    continue
+                t = " ".join(label.split())
+                if not (8 <= len(t) <= 120) or u in found:
+                    continue
+                if quant_title(t) or strict_title(t) or leadership_title(t):
+                    found[u] = t
+            time.sleep(0.3)
+        rows = []
+        for u, t in list(found.items())[:30]:
+            d = _job_detail(s, u)
+            title = d.get("title") or t
+            row = _engine_role(reg, prof, title, name, d.get("loc", ""), d.get("pay", ""), d.get("jtype", ""), u,
+                               d.get("posted", ""), d.get("body", ""),
+                               bool(d.get("remote")) or bool(re.search(r"\bremote\b", f"{t} {d.get('loc', '')}", re.I)),
+                               "staffing site", "", firm_keys)
+            if row:
+                rows.append(row)
+            time.sleep(0.3)
+        return name, searched, ok, len(found), rows
+
+    out, report = [], []
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for name, searched, ok, n, rows in ex.map(one, plans):
+            out += rows
+            report.append(f"{name} {len(rows)}" if ok else f"{name} unreachable")
+    print(f"  Staffing sites: {len(plans)} firms searched, {len(out)} candidates")
+    print(f"    {', '.join(report)}")
+    return out
 
 
 def open_feeds(reg: dict, prof: dict) -> list[dict]:
@@ -3438,6 +3587,7 @@ def sweep(reg: dict, prof: dict) -> tuple[list[dict], list[dict], int]:
     # feed are recorded so they reach the globe.
     for name, fn in [("google jobs", google_jobs), ("jsearch", jsearch_jobs), ("careerjet", careerjet_jobs),
                      ("asa career connect", asa_jobs), ("workable search", workable_jobs),
+                     ("staffing sites", staffing_jobs),
                      ("hacker news", hn_jobs),
                      ("agency feed", agency_feed), ("contract sweep", contract_sweep),
                      ("open feeds", open_feeds)]:
@@ -3782,7 +3932,7 @@ def main() -> int:
     p.add_argument("--check-keys", action="store_true", help="test the search keys (never prints them)")
     p.add_argument("--classify-test", metavar="ATS:TOKEN", help="testing: let Claude judge one board")
     p.add_argument("--staffing-scan", action="store_true", help="testing: find the job system behind each staffing firm's site")
-    p.add_argument("--engine-test", metavar="NAME", help="testing: run one search engine alone (jsearch, careerjet, asa, workable, hn) with a few searches and print what it found")
+    p.add_argument("--engine-test", metavar="NAME", help="testing: run one search engine alone (jsearch, careerjet, asa, workable, hn, staffing) with a few searches and print what it found")
     p.add_argument("--recheck", action="store_true", help="testing: re-check careers sites on newly readable systems")
     p.add_argument("--peek", nargs="+", metavar="URL", help="testing: show how a careers page lists jobs")
     p.add_argument("--read", nargs="+", metavar="ATS:TOKEN", help="testing: run a reader, e.g. phenom:careers.roche.com|global/en")
@@ -3854,14 +4004,17 @@ def main() -> int:
             print(f"    {r['title'][:50]:50} {json.dumps(r.get('cls'))[:150]}")
         return 0
     if a.staffing_scan:
-        staffing_scan()
+        if os.getenv("RADAR_SCAN_PAGES"):
+            staffing_scan()
+        staffing_systems(reg, verbose=True)
         return 0
     if a.engine_test:
         global JSEARCH_PER_RUN
         JSEARCH_PER_RUN = int(os.getenv("RADAR_TEST_SEARCHES", "3"))
         prof = device_aware(rw.active_profile(PROFILE))
         fn = {"jsearch": jsearch_jobs, "careerjet": careerjet_jobs, "asa": asa_jobs,
-              "workable": workable_jobs, "hn": hn_jobs}[a.engine_test]
+              "workable": workable_jobs, "hn": hn_jobs,
+              "staffing": staffing_jobs}[a.engine_test]
         if a.engine_test == "careerjet":
             global CONTRACT_QUERIES, TECH_CONTRACT_QUERIES, ENERGY_CONTRACT_QUERIES
             CONTRACT_QUERIES, TECH_CONTRACT_QUERIES, ENERGY_CONTRACT_QUERIES = CONTRACT_QUERIES[:3], [], []
@@ -3972,6 +4125,10 @@ def main() -> int:
             recheck_systems(reg)
         except Exception as e:
             log(f"recheck error: {e.__class__.__name__}: {e}")
+        try:
+            staffing_systems(reg)
+        except Exception as e:
+            log(f"staffing systems error: {e.__class__.__name__}: {e}")
         try:
             find_careers_pages(reg)
         except Exception as e:                    # the finder must never sink the sweep

@@ -1,106 +1,197 @@
 {
- "note": "Staffing and recruiting firms whose own job search ROTWANG reads. url = the firm's job search page (or home page until found).",
+ "note": "Staffing and recruiting firms. url: the firm's job page, where the radar looks for a job system it can read. search: the firm's own job search, {q} is the search word. name_only: firms whose sites can't be read (bot walls, JobDiva portals behind Cloudflare, script-only pages); JSearch searches Google's job index for them by name.",
  "firms": {
-  "ALKU": "https://www.alku.com/jobs/",
-  "Planet Pharma": "https://www.planet-pharma.com/jobs/",
-  "Planet Group": "https://www.planetgroupinc.com/jobs/",
-  "Medix": "https://medixteam.com/find-a-job/",
-  "Kforce": "https://www.kforce.com/find-work/search-jobs/",
-  "Actalent": "https://www.actalentservices.com/en/jobs",
-  "Aerotek": "https://www.aerotek.com/en/jobs",
-  "TEKsystems": "https://careers.teksystems.com/us/en",
-  "Insight Global": "https://insightglobal.com/jobs/",
-  "Randstad": "https://www.randstadusa.com/jobs/",
-  "Robert Half": "https://www.roberthalf.com/us/en/jobs",
-  "Kelly": "https://www.kellyservices.us/us/jobs/",
-  "Yoh": "https://jobs.yoh.com/",
-  "Apex Systems": "https://www.apexsystems.com/search-jobs",
-  "Proclinical": "https://www.proclinical.com/jobs",
-  "Barrington James": "https://www.barringtonjames.com/jobs",
-  "EPM Scientific": "https://www.epmscientific.com/jobs",
-  "Real Staffing": "https://www.realstaffing.com/en-us/jobs",
-  "Harnham": "https://www.harnham.com/jobs",
-  "Selby Jennings": "https://www.selbyjennings.com/jobs",
-  "Hobson Prior": "https://www.hobsonprior.com/jobs",
-  "Klein Hersh": "https://www.kleinhersh.com/jobs",
-  "Penfield Search Partners": "https://www.penfieldsearch.com/",
-  "The Lotus Group": "https://www.thelotusgroup.net/",
-  "Orbis Clinical": "https://www.orbisclinical.com/",
-  "ClinChoice": "https://www.clinchoice.com/careers",
-  "Smith Hanley Associates": "https://www.smithhanley.com/",
-  "Advanced Clinical": "https://www.advancedclinical.com/careers",
-  "Katalyst Healthcares": "https://www.katalysthealthcares.com/",
-  "Spectraforce": "https://www.spectraforce.com/jobs",
-  "Russell Tobin": "https://www.russelltobin.com/jobs",
-  "Integrated Resources": "https://www.irionline.com/jobs",
-  "Oxford Global Resources": "https://www.oxfordcorp.com/jobs",
-  "System One": "https://www.systemone.com/jobs",
-  "Mindlance": "https://www.mindlance.com/jobs",
-  "Collabera": "https://collabera.com/job-search/",
-  "Artech": "https://artech.com/jobs",
-  "Rangam": "https://www.rangam.com/jobs",
-  "US Tech Solutions": "https://www.ustechsolutions.com/jobs",
-  "Compunnel": "https://www.compunnel.com/jobs",
-  "Aequor": "https://www.aequor.com/jobs",
-  "Intellectt": "https://intellectt.com/jobs",
-  "Diverse Lynx": "https://www.diverselynx.com/jobs",
-  "Net2Source": "https://www.net2source.com/jobs",
-  "Cynet Systems": "https://www.cynetsystems.com/job-search/",
-  "ICONMA": "https://www.iconma.com/jobs",
-  "TalentBurst": "https://www.talentburst.com/jobs",
-  "Ampcus": "https://www.ampcus.com/jobs",
-  "Beacon Hill": "https://www.beaconhillstaffing.com/jobs",
-  "Eliassen Group": "https://www.eliassen.com/jobs",
-  "Brooksource": "https://www.brooksource.com/jobs",
-  "Vaco": "https://www.vaco.com/jobs/",
-  "Addison Group": "https://addisongroup.com/jobs/",
-  "Motion Recruitment": "https://motionrecruitment.com/tech-jobs",
-  "Jobot": "https://jobot.com/search",
-  "CyberCoders": "https://www.cybercoders.com/jobs/",
-  "Burtch Works": "https://www.burtchworks.com/jobs/",
-  "Analytic Recruiting": "https://www.analyticrecruiting.com/jobs",
-  "Astrix": "https://astrixinc.com/jobs/",
-  "Sci.bio": "https://sci.bio/jobs/",
-  "GForce Life Sciences": "https://gforcelifesciences.com/jobs/",
-  "Clinical Resource Network": "https://www.clinicalresourcenetwork.com/jobs",
-  "Black Diamond Networks": "https://www.blackdiamondnet.com/jobs",
-  "Catalyst Clinical Research": "https://catalystcr.com/careers/",
-  "Peoplelink": "https://www.peoplelinkstaffing.com/jobs",
-  "The Fountain Group": "https://www.thefountaingroup.com/jobs",
-  "Unicon Pharma": "https://www.uniconpharma.com/jobs",
-  "Piper Companies": "https://www.pipercompanies.com/jobs",
-  "Zachary Piper": "https://careers.zacharypiper.com/",
-  "Elan Solutions": "https://www.elansolutions.com/jobs",
-  "Experis": "https://www.experis.com/en/search",
-  "Adecco": "https://www.adeccousa.com/jobs/",
-  "Hays": "https://www.hays.com/en-us/job-search",
-  "Michael Page": "https://www.michaelpage.com/jobs",
-  "Solomon Page": "https://www.solomonpage.com/jobs",
-  "Tandym Group": "https://www.tandymgroup.com/jobs",
-  "LanceSoft": "https://www.lancesoft.com/jobs",
-  "The Judge Group": "https://www.judge.com/jobs",
-  "Pyramid Consulting": "https://www.pyramidci.com/jobs",
-  "Nesco Resource": "https://www.nescoresource.com/jobs",
-  "eTeam": "https://www.eteaminc.com/jobs",
-  "Averity": "https://www.averity.com/jobs",
-  "Cpl Life Sciences": "https://www.cpl.com/jobs",
-  "Meet Life Sciences": "https://www.peoplewithchemistry.com/jobs",
-  "Phaidon International": "https://www.phaidoninternational.com/jobs",
-  "Akkodis": "https://www.akkodis.com/en-us/careers/job-search",
-  "Joule": "https://www.jouleinc.com/jobs",
-  "Lab Support": "https://www.labsupport.com/jobs",
-  "Hirewell": "https://www.hirewell.com/jobs",
-  "Smith Arnold Partners": "https://www.smitharnold.com/jobs",
-  "Rose International": "https://www.roseint.com/jobs",
-  "Infojini": "https://www.infojiniconsulting.com/jobs",
-  "Tailored Management": "https://www.tailoredmanagement.com/jobs",
-  "Pinnacle Group": "https://www.pinnaclegroup.com/jobs",
-  "Dexian": "https://dexian.com/jobs/",
-  "Akraya": "https://www.akraya.com/jobs",
-  "Intelliswift": "https://www.intelliswift.com/jobs",
-  "VDart": "https://www.vdart.com/jobs",
-  "Sunrise Systems": "https://www.sunrisesys.com/jobs",
-  "Kellton": "https://www.kellton.com/jobs",
-  "CAMRIS": "https://www.camris.com/careers/"
- }
+  "ALKU": {
+   "url": "https://www.alku.com/openpositions/"
+  },
+  "TEKsystems": {
+   "url": "https://careers.teksystems.com/us/en"
+  },
+  "Aerotek": {
+   "url": "https://jobs.aerotek.com/us/en"
+  },
+  "Actalent": {
+   "url": "https://jobs.actalentservices.com/us/en"
+  },
+  "Aston Carter": {
+   "url": "https://jobs.astoncarter.com/us/en"
+  },
+  "Oxford Global Resources": {
+   "url": "https://www.oxfordcorp.com/all-jobs/"
+  },
+  "Kelly": {
+   "url": "https://www.kellyservices.com/find-a-job/"
+  },
+  "Cynet Systems": {
+   "url": "https://apply.workable.com/cynet-corp/"
+  },
+  "CAMRIS": {
+   "url": "https://camris.isolvedhire.com/jobs/"
+  },
+  "Planet Pharma": {
+   "url": "https://careers.planet-pharma.com/",
+   "search": "https://careers.planet-pharma.com/?search_keywords={q}"
+  },
+  "Harnham": {
+   "url": "https://www.harnham.com/job-search/",
+   "search": "https://www.harnham.com/job-search/?keyword={q}"
+  },
+  "Beacon Hill": {
+   "url": "https://bhsg.com/jobs/",
+   "search": "https://bhsg.com/jobs/job-search/?keywords={q}"
+  },
+  "Insight Global": {
+   "url": "https://insightglobal.com/jobs/",
+   "search": "https://insightglobal.com/jobs/search/{q}/all"
+  },
+  "Dexian": {
+   "url": "https://dexian.com/jobs/",
+   "search": "https://dexian.com/jobs/?search_keywords={q}"
+  },
+  "Michael Page": {
+   "url": "https://www.michaelpage.com/jobs",
+   "search": "https://www.michaelpage.com/jobs/{q}"
+  },
+  "Cpl Life Sciences": {
+   "url": "https://www.cpl.com/jobs",
+   "search": "https://www.cpl.com/jobs?keywords={q}"
+  },
+  "Addison Group": {
+   "url": "https://addisongroup.com/jobs/",
+   "search": "https://addisongroup.com/jobs/?keyword={q}"
+  },
+  "The Fountain Group": {
+   "url": "https://www.thefountaingroup.com/search",
+   "search": "https://www.thefountaingroup.com/search?keywords={q}"
+  },
+  "Integrated Resources": {
+   "url": "https://careers.irionline.com/job/",
+   "search": "https://careers.irionline.com/job/?search={q}"
+  },
+  "Proclinical": {
+   "url": "https://www.proclinical.com/jobs",
+   "search": "https://www.proclinical.com/jobs?keywords={q}"
+  },
+  "Real Staffing": {
+   "url": "https://www.realstaffing.com/en-us/find-a-job/all-jobs/",
+   "search": "https://www.realstaffing.com/en-us/find-a-job/all-jobs/?keywords={q}"
+  },
+  "System One": {
+   "url": "https://www.systemone.com/careers/",
+   "search": "https://www.systemone.com/careers/?keyword={q}"
+  },
+  "Randstad": {
+   "url": "https://www.randstadusa.com/jobs/",
+   "search": "https://www.randstadusa.com/jobs/q-{q}/"
+  },
+  "Orbis Clinical": {
+   "url": "https://stoneharborstaffing.com/jobs/",
+   "search": "https://stoneharborstaffing.com/jobs/?search={q}"
+  },
+  "Hobson Prior": {
+   "url": "https://www.r-dpartners.com/jobs/",
+   "search": "https://www.r-dpartners.com/jobs/?keywords={q}"
+  },
+  "Smith Arnold Partners": {
+   "url": "https://smitharnold.com/search-jobs/",
+   "search": "https://smitharnold.com/search-jobs/?search_keywords={q}"
+  },
+  "Robert Half": {
+   "url": "https://www.roberthalf.com/us/en/jobs",
+   "search": "https://www.roberthalf.com/us/en/jobs/all/{q}"
+  },
+  "Smith Hanley Associates": {
+   "url": "http://jobs.smithhanley.com/"
+  },
+  "Penfield Search Partners": {
+   "url": "https://careers.penfieldsearch.com/"
+  },
+  "Advanced Clinical": {
+   "url": "https://careers.advancedclinical.com/"
+  },
+  "Barrington James": {
+   "url": "https://careers.barringtonjames.com/"
+  },
+  "Zachary Piper": {
+   "url": "https://careers.zacharypiper.com/"
+  },
+  "Piper Companies": {
+   "url": "https://careers.pipercompanies.com/"
+  },
+  "Akraya": {
+   "url": "https://jobs.akraya.com/"
+  },
+  "Brooksource": {
+   "url": "https://jobs.brooksource.com/jobs/"
+  },
+  "Burtch Works": {
+   "url": "https://jobs.burtchworks.com/s/"
+  },
+  "Yoh": {
+   "url": "https://jobs.yoh.com/"
+  },
+  "Hirewell": {
+   "url": "https://www.hirewell.com/jobs"
+  },
+  "Meet Life Sciences": {
+   "url": "https://www.meetlifesciences.com/job-search/"
+  },
+  "Phaidon International": {
+   "url": "https://www.phaidoninternational.com/jobs"
+  },
+  "Jobot": {
+   "url": "https://jobot.com/search"
+  },
+  "Motion Recruitment": {
+   "url": "https://motionrecruitment.com/tech-jobs"
+  },
+  "Apex Systems": {
+   "url": "https://www.apexsystems.com/search-results-usa"
+  },
+  "Solomon Page": {
+   "url": "https://www.solomonpage.com/jobs"
+  },
+  "Experis": {
+   "url": "https://www.experis.com/en/search"
+  },
+  "Spectraforce": {
+   "url": "https://spectraforce.com/careers/find-a-job"
+  },
+  "Aequor": {
+   "url": "https://www.aequor.com/job-results"
+  },
+  "Unicon Pharma": {
+   "url": "https://uniconpharma.com/jobs"
+  }
+ },
+ "name_only": [
+  "Medix",
+  "GForce Life Sciences",
+  "Black Diamond Networks",
+  "EPM Scientific",
+  "Selby Jennings",
+  "Kforce",
+  "CyberCoders",
+  "Russell Tobin",
+  "Artech",
+  "Mindlance",
+  "Net2Source",
+  "Diverse Lynx",
+  "TalentBurst",
+  "Nesco Resource",
+  "Intelliswift",
+  "Tailored Management",
+  "Sunrise Systems",
+  "Katalyst Healthcares",
+  "The Lotus Group",
+  "Klein Hersh",
+  "US Tech Solutions",
+  "Compunnel",
+  "Collabera",
+  "Adecco",
+  "Hays",
+  "Akkodis",
+  "Astrix",
+  "Sci.bio"
+ ]
 }
