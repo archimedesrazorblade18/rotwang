@@ -547,7 +547,7 @@ function track(role, status, extra = {}){
 function untrack(id){ delete S.apps[id]; saveApps() }
 const appsList = () => Object.values(S.apps);
 function dueOf(a){
-  if (!["applied", "interview", "offer"].includes(a.status)) return null;
+  if (!["applied", "interview", "offer"].includes(a.status) || (a.nofollow && !a.follow)) return null;
   if (a.follow) return a.follow;
   const last = (a.history[a.history.length - 1] || {}).at || a.applied;
   return last ? plusDays(last, 7) : null;
@@ -1019,7 +1019,7 @@ function openDrawer(id){
       <label class="field">Contact<input id="dContact" value="${esc(a.contact)}" placeholder="Recruiter or manager"></label>
     </div>
     <label class="field">Notes<textarea id="dNotes" placeholder="Rate you quoted, interview dates, next steps">${esc(a.notes)}</textarea></label>
-    <div class="dactions">${a.url ? `<a class="btn primary" href="${esc(a.url)}" target="_blank" rel="noopener">Open the posting</a>` : ""}<button class="btn" id="dSave">Save changes</button><button class="btn quiet" id="dRemove">Remove</button></div>
+    <div class="dactions">${a.url ? `<a class="btn primary" href="${esc(a.url)}" target="_blank" rel="noopener">Open the posting</a>` : ""}${a.cv ? `<a class="btn" href="${esc(a.cv)}" target="_blank" rel="noopener">Open the CV</a>` : ""}<button class="btn" id="dSave">Save changes</button><button class="btn quiet" id="dRemove">Remove</button></div>
     <div><h3 class="note" style="font-size:13px;margin:6px 0 10px">History</h3><div class="hist">${a.history.slice().reverse().map(h => `<div><b>${esc(STAGE[h.s] ? STAGE[h.s].label : h.s)}</b> · ${fmtDate(h.at)}${h.note ? " · " + esc(h.note) : ""}</div>`).join("")}</div></div>`;
   dr.classList.add("open");
   $("#drClose").onclick = () => { dr.classList.remove("open"); S.open = null };
@@ -1030,6 +1030,7 @@ function openDrawer(id){
     Object.assign(a, { status:st, outcome: st === "closed" ? $("#dOutcome").value : "", applied:$("#dApplied").value, follow:$("#dFollow").value,
                        hourly: +$("#dRate").value || null, contact:$("#dContact").value.trim(), notes:$("#dNotes").value.trim() });
     if (st === "closed" && a.outcome) a.history[a.history.length - 1].note = OUTCOMES[a.outcome];
+    if (a.follow) delete a.nofollow;
     saveApps(); spinUp(st); toast("Saved"); renderAll(); openDrawer(a.id);
   };
   $("#dRemove").onclick = () => { untrack(a.id); dr.classList.remove("open"); S.open = null; toast("Removed from your applications"); renderAll() };
