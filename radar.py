@@ -3816,7 +3816,8 @@ def main() -> int:
             try:
                 d = r.json()
                 n = len(d.get("data") or []) if isinstance(d.get("data"), list) else d.get("data")
-                shape = f"{n} jobs" if isinstance(n, int) else f"keys {list(d)[:6]}"
+                shape = f"{n} jobs" if isinstance(n, int) else \
+                    f"{str(d.get('error') or d.get('message') or list(d)).replace(jk, '<key>')[:240]}"
             except ValueError:
                 shape = repr(r.text.replace(jk, "<key>")[:160])
             print(f"  JSearch answer: HTTP {r.status_code}, {shape}")
