@@ -2902,7 +2902,9 @@ def jsearch_jobs(reg: dict, prof: dict) -> list[dict]:
             seen.add(ident)
             opts = [o for o in (j.get("apply_options") or []) if isinstance(o, dict) and o.get("apply_link")]
             link = best_link([o["apply_link"] for o in opts] + [j.get("job_apply_link")],
-                             j.get("employer_name") or "") or j.get("job_google_link")
+                             j.get("employer_name") or "")
+            if not link:
+                continue                           # posted only on Jooble: never shown
             if link and _NO_LINK.search(link):
                 continue
             loc = j.get("job_location") or ", ".join(x for x in (j.get("job_city"), j.get("job_state")) if x)
