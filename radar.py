@@ -3821,6 +3821,17 @@ def main() -> int:
             except ValueError:
                 shape = repr(r.text.replace(jk, "<key>")[:160])
             print(f"  JSearch answer: HTTP {r.status_code}, {shape}")
+            try:
+                dd = d.get("data")
+                first = dd[0] if isinstance(dd, list) and dd else dd
+                print(f"  JSearch layout: top {list(d)[:8]}, data {type(dd).__name__} "
+                      f"len {len(dd) if hasattr(dd, '__len__') else '-'}, "
+                      f"first {list(first)[:14] if isinstance(first, dict) else type(first).__name__}, "
+                      f"params {str(d.get('parameters'))[:200]}")
+                if isinstance(first, dict) and isinstance(first.get("jobs"), list):
+                    print(f"  JSearch jobs inside data: {len(first['jobs'])}")
+            except Exception as e:
+                print(f"  JSearch layout: {e.__class__.__name__}")
         ck = os.getenv("CAREERJET_API_KEY", "").strip()
         print(f"  Careerjet: key {'set' if ck else 'not set'}" + (f" ({len(ck)} characters)" if ck else ""))
         if ck:
