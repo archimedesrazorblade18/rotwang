@@ -1198,7 +1198,8 @@ async function load(){
   }
   const seen = new Map();                     // one row per title and company: the best-paid copy
   for (const r of (S.data.roles || []).filter(r => r && r.id && r.title && r.url)){
-    const k = (r.title + "|" + r.company).toLowerCase().replace(/[^a-z0-9|]+/g, " ").trim(), o = seen.get(k);
+    const t = r.title.replace(/\([^)]*\)/g, " ").replace(/\b(remote|hybrid|onsite|on-site)\b/gi, " ");
+    const k = (t + "|" + r.company).toLowerCase().replace(/[^a-z0-9|]+/g, " ").trim(), o = seen.get(k);
     if (!o || (r.hourly || 0) > (o.hourly || 0) || (!o.direct && r.direct)) seen.set(k, r);
   }
   S.data.roles = [...seen.values()];
