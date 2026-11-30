@@ -2628,6 +2628,28 @@ _ENERGY_TITLE = re.compile(r"energy|power (market|system|trad)|\bgrid\b|utilit|r
                            r"battery|oil|\bgas\b|load forecast", re.I)
 SERPAPI_PER_RUN = int(os.getenv("SERPAPI_PER_RUN", "33"))   # free plan: 250 a month, room for tests
 _NO_LINK = re.compile(r"jooble", re.I)      # never sent there
+_KNOWN_BOARDS = re.compile(r"linkedin\.com|indeed\.com|ziprecruiter\.com|glassdoor\.com|dice\.com|builtin\.com|"
+                           r"wellfound\.com|monster\.com|careerbuilder\.com|simplyhired\.com|biospace\.com|"
+                           r"myworkdayjobs\.com|greenhouse\.io|lever\.co|ashbyhq\.com|workable\.com|icims\.com", re.I)
+
+
+def best_link(links: list, company: str) -> str | None:
+    """The employer's or recruiter's own page first, a known job site second,
+    and only then the copy sites that re-post listings."""
+    from urllib.parse import urlparse
+    words = [w for w in re.findall(r"[a-z0-9]+", (company or "").lower())
+             if len(w) >= 4 and w not in {"inc", "llc", "corp", "group", "solutions", "technologies", "consulting",
+                                           "services", "company", "health", "pharma", "global", "the"}]
+
+    def score(u):
+        host = (urlparse(u).hostname or "").lower()
+        if any(w in host for w in words[:2]):
+            return 3
+        return 2 if _KNOWN_BOARDS.search(host) else 1
+    links = [u for u in links if u and not _NO_LINK.search(u)]
+    return max(links, key=score) if links else None
+
+
 _JOBBOARD_SITES = re.compile(r"linkedin|indeed|ziprecruiter|glassdoor|dice|monster|careerbuilder|"
                              r"simplyhired|talent\.com|jooble|adzuna|builtin|ladders|lensa|jobright|"
                              r"bebee|learn4good|teal|whatjobs|getwork|jobgether|snagajob|upwork", re.I)
@@ -2725,8 +2747,7 @@ def google_jobs(reg: dict, prof: dict) -> list[dict]:
                 if not opts and _NO_LINK.search(str(j.get("via") or "")):
                     continue                       # posted only on Jooble: never shown
                 # the employer's or recruiter's own page first, a job board second
-                link = next((o.get("link") for o in opts if o.get("link") and not _JOBBOARD_SITES.search(o.get("link"))), None) \
-                    or (opts[0].get("link") if opts else None) or j.get("share_link")
+                link = best_link([o.get("link") for o in opts], j.get("company_name") or "") or j.get("share_link")
                 via = re.sub(r"^via\s+", "", str(j.get("via") or "Google Jobs"))
                 if _NO_LINK.search(via):
                     via = (opts[0].get("title") if opts else "") or "web"
@@ -2880,8 +2901,8 @@ def jsearch_jobs(reg: dict, prof: dict) -> list[dict]:
                 continue
             seen.add(ident)
             opts = [o for o in (j.get("apply_options") or []) if isinstance(o, dict) and o.get("apply_link")]
-            link = next((o["apply_link"] for o in opts if not _JOBBOARD_SITES.search(o["apply_link"])), None) \
-                or j.get("job_apply_link") or (opts[0]["apply_link"] if opts else None) or j.get("job_google_link")
+            link = best_link([o["apply_link"] for o in opts] + [j.get("job_apply_link")],
+                             j.get("employer_name") or "") or j.get("job_google_link")
             if link and _NO_LINK.search(link):
                 continue
             loc = j.get("job_location") or ", ".join(x for x in (j.get("job_city"), j.get("job_state")) if x)
@@ -3147,7 +3168,9 @@ def hn_jobs(reg: dict, prof: dict) -> list[dict]:
             title = title[:1].upper() + title[1:]
             if kind == "freelance" and "freelance" not in title.lower():
                 title = f"Freelance {title}"
-            row = _engine_role(reg, prof, title, comp, first[:120], "", "contract" if kind == "freelance" else "",
+            where = re.search(r"\bREMOTE\s*\([^)]{2,30}\)|\bREMOTE\b|\bONSITE\b[^|]{0,40}", first, re.I)
+            row = _engine_role(reg, prof, title, comp, where.group(0).strip() if where else "", "",
+                               "contract" if kind == "freelance" else "",
                                f"https://news.ycombinator.com/item?id={c.get('id')}",
                                str(c.get("created_at") or "")[:10], plain,
                                bool(re.search(r"\bremote\b", first, re.I)), "Hacker News", "tech", firm_keys)
@@ -3458,7 +3481,7 @@ APP_URL = os.getenv("RADAR_APP_URL", "https://archimedesrazorblade18.github.io/r
 def issue_text(new: list[dict]) -> str:
     """The Monday alert: new contracts, highest rate first, then new roles worth
     pitching. Empty when there is nothing new, so no alert is sent."""
-    new = [r for r in new if not _NEVER.search(r.get("title") or "")]
+    new = [r for r in new if r.get("us", True) and not _NEVER.search(r.get("title") or "")]
     con = [r for r in new if r.get("contract") and (r.get("hourly") or 0) >= ALERT_MIN_RATE
            or (r.get("contract") and not r.get("hourly") and ALERT_MIN_RATE == 0)]
     con.sort(key=lambda r: (-(r.get("hourly") or 0), 0 if r.get("us", True) else 1, -r["fit"]))
