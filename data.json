@@ -1,14 +1,14 @@
 {
- "generated": "2026-11-30T20:35+00:00",
- "universe": 12944,
+ "generated": "2026-11-30T22:50+00:00",
+ "universe": 12964,
  "watched": {
-  "health": 2680,
-  "energy": 96,
-  "tech": 266
+  "health": 2669,
+  "energy": 95,
+  "tech": 272
  },
  "boards": {
-  "total": 3042,
-  "failed": 38,
+  "total": 3063,
+  "failed": 31,
   "mass_failure": false
  },
  "reader": true,
@@ -19,6 +19,540 @@
   "jsearch": true,
   "careerjet": false
  },
+ "staffing": [
+  {
+   "name": "The Fountain Group",
+   "url": "https://www.thefountaingroup.com/search",
+   "how": "search",
+   "system": "",
+   "roles": 3
+  },
+  {
+   "name": "Aequor",
+   "url": "https://www.aequor.com/job-results",
+   "how": "board",
+   "system": "smartrecruiters",
+   "roles": 1
+  },
+  {
+   "name": "CAMRIS",
+   "url": "https://camris.isolvedhire.com/jobs/",
+   "how": "board",
+   "system": "isolved",
+   "roles": 1
+  },
+  {
+   "name": "Kelly",
+   "url": "https://www.kellyservices.com/find-a-job/",
+   "how": "board",
+   "system": "workday",
+   "roles": 1
+  },
+  {
+   "name": "Kforce",
+   "url": "",
+   "how": "name",
+   "system": "",
+   "roles": 1
+  },
+  {
+   "name": "Penfield Search Partners",
+   "url": "https://careers.penfieldsearch.com/",
+   "how": "name",
+   "system": "",
+   "roles": 1
+  },
+  {
+   "name": "Planet Pharma",
+   "url": "https://careers.planet-pharma.com/",
+   "how": "search",
+   "system": "",
+   "roles": 1
+  },
+  {
+   "name": "Proclinical",
+   "url": "https://www.proclinical.com/jobs",
+   "how": "search",
+   "system": "",
+   "roles": 1
+  },
+  {
+   "name": "System One",
+   "url": "https://www.systemone.com/careers/",
+   "how": "name",
+   "system": "",
+   "roles": 1
+  },
+  {
+   "name": "US Tech Solutions",
+   "url": "",
+   "how": "name",
+   "system": "",
+   "roles": 1
+  },
+  {
+   "name": "Unicon Pharma",
+   "url": "https://uniconpharma.com/jobs",
+   "how": "name",
+   "system": "",
+   "roles": 1
+  },
+  {
+   "name": "Zachary Piper",
+   "url": "https://careers.zacharypiper.com/",
+   "how": "name",
+   "system": "",
+   "roles": 1
+  },
+  {
+   "name": "ALKU",
+   "url": "https://www.alku.com/openpositions/",
+   "how": "board",
+   "system": "greenhouse",
+   "roles": 0
+  },
+  {
+   "name": "Actalent",
+   "url": "https://jobs.actalentservices.com/us/en",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Addison Group",
+   "url": "https://addisongroup.com/jobs/",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Adecco",
+   "url": "",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Advanced Clinical",
+   "url": "https://careers.advancedclinical.com/",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Aerotek",
+   "url": "https://jobs.aerotek.com/us/en",
+   "how": "board",
+   "system": "phenom",
+   "roles": 0
+  },
+  {
+   "name": "Akkodis",
+   "url": "",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Akraya",
+   "url": "https://jobs.akraya.com/",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Apex Systems",
+   "url": "https://www.apexsystems.com/search-results-usa",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Artech",
+   "url": "",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Aston Carter",
+   "url": "https://jobs.astoncarter.com/us/en",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Astrix",
+   "url": "",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Barrington James",
+   "url": "https://careers.barringtonjames.com/",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Beacon Hill",
+   "url": "https://bhsg.com/jobs/",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Black Diamond Networks",
+   "url": "",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Brooksource",
+   "url": "https://jobs.brooksource.com/jobs/",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Burtch Works",
+   "url": "https://jobs.burtchworks.com/s/",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Collabera",
+   "url": "",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Compunnel",
+   "url": "",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Cpl Life Sciences",
+   "url": "https://www.cpl.com/jobs",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "CyberCoders",
+   "url": "",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Cynet Systems",
+   "url": "https://apply.workable.com/cynet-corp/",
+   "how": "board",
+   "system": "workable",
+   "roles": 0
+  },
+  {
+   "name": "Dexian",
+   "url": "https://dexian.com/jobs/",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Diverse Lynx",
+   "url": "",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "EPM Scientific",
+   "url": "",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Experis",
+   "url": "https://www.experis.com/en/search",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "GForce Life Sciences",
+   "url": "",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Harnham",
+   "url": "https://www.harnham.com/job-search/",
+   "how": "board",
+   "system": "teamtailor",
+   "roles": 0
+  },
+  {
+   "name": "Hays",
+   "url": "",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Hirewell",
+   "url": "https://www.hirewell.com/jobs",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Hobson Prior",
+   "url": "https://www.r-dpartners.com/jobs/",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Insight Global",
+   "url": "https://insightglobal.com/jobs/",
+   "how": "board",
+   "system": "greenhouse",
+   "roles": 0
+  },
+  {
+   "name": "Integrated Resources",
+   "url": "https://careers.irionline.com/job/",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Intelliswift",
+   "url": "",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Jobot",
+   "url": "https://jobot.com/search",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Katalyst Healthcares",
+   "url": "",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Klein Hersh",
+   "url": "",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Medix",
+   "url": "",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Meet Life Sciences",
+   "url": "https://www.meetlifesciences.com/job-search/",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Michael Page",
+   "url": "https://www.michaelpage.com/jobs",
+   "how": "search",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Mindlance",
+   "url": "",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Motion Recruitment",
+   "url": "https://motionrecruitment.com/tech-jobs",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Nesco Resource",
+   "url": "",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Net2Source",
+   "url": "",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Orbis Clinical",
+   "url": "https://stoneharborstaffing.com/jobs/",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Oxford Global Resources",
+   "url": "https://www.oxfordcorp.com/all-jobs/",
+   "how": "board",
+   "system": "workday",
+   "roles": 0
+  },
+  {
+   "name": "Phaidon International",
+   "url": "https://www.phaidoninternational.com/jobs",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Piper Companies",
+   "url": "https://careers.pipercompanies.com/",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Randstad",
+   "url": "https://www.randstadusa.com/jobs/",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Real Staffing",
+   "url": "https://www.realstaffing.com/en-us/find-a-job/all-jobs/",
+   "how": "board",
+   "system": "smartrecruiters",
+   "roles": 0
+  },
+  {
+   "name": "Robert Half",
+   "url": "https://www.roberthalf.com/us/en/jobs",
+   "how": "board",
+   "system": "phenom",
+   "roles": 0
+  },
+  {
+   "name": "Russell Tobin",
+   "url": "",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Sci.bio",
+   "url": "",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Selby Jennings",
+   "url": "",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Smith Arnold Partners",
+   "url": "https://smitharnold.com/search-jobs/",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Smith Hanley Associates",
+   "url": "http://jobs.smithhanley.com/",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Solomon Page",
+   "url": "https://www.solomonpage.com/jobs",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Spectraforce",
+   "url": "https://spectraforce.com/careers/find-a-job",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Sunrise Systems",
+   "url": "",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "TEKsystems",
+   "url": "https://careers.teksystems.com/us/en",
+   "how": "board",
+   "system": "phenom",
+   "roles": 0
+  },
+  {
+   "name": "Tailored Management",
+   "url": "",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "TalentBurst",
+   "url": "",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "The Lotus Group",
+   "url": "",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  },
+  {
+   "name": "Yoh",
+   "url": "https://jobs.yoh.com/",
+   "how": "name",
+   "system": "",
+   "roles": 0
+  }
+ ],
  "roles": [
   {
    "id": "abbvie|director aesthetics ai strategy",
@@ -327,7 +861,7 @@
    "remote": true,
    "fit": 66,
    "first_seen": "2026-10-17",
-   "posted": "2026-11-25",
+   "posted": "2026-11-30",
    "url": "https://job-boards.greenhouse.io/bridgebio/jobs/5145806007",
    "agency": false,
    "direct": true,
@@ -2814,6 +3348,48 @@
    "seniority": "individual"
   },
   {
+   "id": "abridge|member of technical staff machine learning agent platform",
+   "title": "Member of Technical Staff, Machine Learning Agent Platform",
+   "company": "Abridge",
+   "sector": "health",
+   "kind": "pitch",
+   "engagement": "permanent",
+   "hourly": 116,
+   "pay": "$221K – $260K",
+   "location": "SF Office",
+   "remote": true,
+   "fit": 70,
+   "first_seen": "2026-11-30",
+   "posted": "",
+   "url": "https://jobs.ashbyhq.com/Abridge/bc0ae33d-ed6e-406a-ad22-b9aa5c6e7fca",
+   "agency": false,
+   "direct": true,
+   "source": "Ashby",
+   "why": "ML platform engineering at clinical AI company; pay exceeds $200K.",
+   "seniority": "individual"
+  },
+  {
+   "id": "abridge|member of technical staff machine learning evaluation platform",
+   "title": "Member of Technical Staff, Machine Learning Evaluation Platform",
+   "company": "Abridge",
+   "sector": "health",
+   "kind": "pitch",
+   "engagement": "permanent",
+   "hourly": 116,
+   "pay": "$221K – $260K",
+   "location": "SF Office",
+   "remote": true,
+   "fit": 70,
+   "first_seen": "2026-11-30",
+   "posted": "",
+   "url": "https://jobs.ashbyhq.com/Abridge/51aee462-8530-4d65-b700-e41e5b14b8af",
+   "agency": false,
+   "direct": true,
+   "source": "Ashby",
+   "why": "ML evaluation platform engineering at clinical AI company; pay exceeds $200K.",
+   "seniority": "individual"
+  },
+  {
    "id": "ambience healthcare|staff ml engineer frontier ai",
    "title": "Staff ML Engineer, Frontier AI",
    "company": "Ambience Healthcare",
@@ -4011,27 +4587,6 @@
    "seniority": "senior_director"
   },
   {
-   "id": "form energy|staff ai platform engineer",
-   "title": "Staff AI Platform Engineer",
-   "company": "Form Energy",
-   "sector": "energy",
-   "kind": "pitch",
-   "engagement": "permanent",
-   "hourly": 84,
-   "pay": "$128,660 – $221,973 • Multiple Ranges",
-   "location": "Somerville, MA",
-   "remote": true,
-   "fit": 43,
-   "first_seen": "2026-11-26",
-   "posted": "",
-   "url": "https://jobs.ashbyhq.com/formenergy/c077eab3-33be-4877-8e07-8d42ee4feae6",
-   "agency": false,
-   "direct": true,
-   "source": "Ashby",
-   "why": "AI platform engineering at energy storage firm; top of pay range over $200K.",
-   "seniority": "individual"
-  },
-  {
    "id": "leap|head of data science analytics",
    "title": "Head of Data Science & Analytics",
    "company": "Leap",
@@ -4527,7 +5082,7 @@
    "remote": false,
    "fit": 53,
    "first_seen": "2026-11-26",
-   "posted": "2026-11-13",
+   "posted": "2026-11-30",
    "url": "https://boards.greenhouse.io/chime/jobs/8765680002?gh_jid=8765680002",
    "agency": false,
    "direct": true,
@@ -4956,27 +5511,6 @@
    "seniority": "individual"
   },
   {
-   "id": "ontada|sr director ai activation and strategy healthcare",
-   "title": "Sr Director, AI Activation and Strategy - Healthcare",
-   "company": "Ontada",
-   "sector": "health",
-   "kind": "pitch",
-   "engagement": "permanent",
-   "hourly": null,
-   "pay": "",
-   "location": "",
-   "remote": false,
-   "fit": 50,
-   "first_seen": "2026-11-30",
-   "posted": "",
-   "url": "https://careers.mckesson.com/en/job/columbus/sr-director-ai-activation-and-strategy-healthcare/733/104002162928",
-   "agency": false,
-   "direct": true,
-   "source": "careers site",
-   "why": "",
-   "seniority": ""
-  },
-  {
    "id": "ellipsis health|senior backend engineer ai evaluations",
    "title": "Senior Backend Engineer, AI Evaluations",
    "company": "Ellipsis Health",
@@ -5037,6 +5571,27 @@
    "direct": true,
    "source": "Ashby",
    "why": "Senior AI application engineering with evaluation frameworks; pay to $250K",
+   "seniority": "individual"
+  },
+  {
+   "id": "nemean solutions llc|senior data scientist pmda c",
+   "title": "Senior Data Scientist - PMDA (C)",
+   "company": "NEMEAN SOLUTIONS LLC",
+   "sector": "tech",
+   "kind": "contract",
+   "engagement": "contract",
+   "hourly": null,
+   "pay": "",
+   "location": "Ashburn, VA",
+   "remote": false,
+   "fit": 45,
+   "first_seen": "2026-11-30",
+   "posted": "2026-11-25",
+   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4692444",
+   "agency": false,
+   "direct": true,
+   "source": "Paylocity",
+   "why": "Government data scientist role in OR, ML and modeling.",
    "seniority": "individual"
   },
   {
@@ -5775,6 +6330,27 @@
    "seniority": "individual"
   },
   {
+   "id": "biospace|senior manager statistical programming hematology",
+   "title": "Senior Manager, Statistical Programming - Hematology",
+   "company": "BioSpace",
+   "sector": "health",
+   "kind": "pitch",
+   "engagement": "permanent",
+   "hourly": 95,
+   "pay": "$150,000–$246,000 a year",
+   "location": "New York, NY",
+   "remote": false,
+   "fit": 67,
+   "first_seen": "2026-11-30",
+   "posted": "2026-11-21",
+   "url": "https://www.google.com/search?q=jobs&gl=us&hl=en&udm=8#vhid=vt%3D20/docid%3Dj38CfYyeMn7POwUzAAAAAA%3D%3D&vssid=jobs-detail-viewer",
+   "agency": false,
+   "direct": false,
+   "source": "JSearch (Jooble)",
+   "why": "Senior manager of SAS statistical programming for pharma; high-end pay $246k",
+   "seniority": "lead"
+  },
+  {
    "id": "biospace|real world data analytics manager oncology rwe",
    "title": "Real-World Data & Analytics Manager – Oncology RWE",
    "company": "BioSpace",
@@ -6195,27 +6771,6 @@
    "seniority": "individual"
   },
   {
-   "id": "nemean solutions llc|senior data scientist pmda c",
-   "title": "Senior Data Scientist - PMDA (C)",
-   "company": "NEMEAN SOLUTIONS LLC",
-   "sector": "tech",
-   "kind": "contract",
-   "engagement": "contract",
-   "hourly": null,
-   "pay": "",
-   "location": "Ashburn, VA",
-   "remote": false,
-   "fit": 56,
-   "first_seen": "2026-11-30",
-   "posted": "2026-11-25",
-   "url": "https://recruiting.paylocity.com/recruiting/jobs/Details/4692444",
-   "agency": false,
-   "direct": false,
-   "source": "JSearch (Paylocity)",
-   "why": "Government data scientist role in OR, ML and modeling.",
-   "seniority": "individual"
-  },
-  {
    "id": "convergenz|clinical ai evaluation consultant",
    "title": "Clinical AI Evaluation Consultant",
    "company": "Convergenz",
@@ -6342,114 +6897,9 @@
    "seniority": "director"
   },
   {
-   "id": "sun pharmaceutical industries|associate director biostatistics",
-   "title": "Associate Director, Biostatistics",
-   "company": "Sun Pharmaceutical Industries",
-   "sector": "health",
-   "kind": "pitch",
-   "engagement": "permanent",
-   "hourly": null,
-   "pay": "",
-   "location": "",
-   "remote": false,
-   "fit": 55,
-   "first_seen": "2026-11-30",
-   "posted": "2026-11-02",
-   "url": "https://careerconnect.amstat.org/job/325279/associate-director-biostatistics/?TrackID=16&utm_source=rss&utm_medium=feed&utm_campaign=general",
-   "agency": false,
-   "direct": false,
-   "source": "ASA Career Connect",
-   "why": "Associate director leading registration-trial biostatistics and global submissions.",
-   "seniority": "associate_director"
-  },
-  {
-   "id": "madrigal pharmaceuticals|senior director biostatistics",
-   "title": "Senior Director Biostatistics",
-   "company": "Madrigal Pharmaceuticals",
-   "sector": "health",
-   "kind": "pitch",
-   "engagement": "permanent",
-   "hourly": null,
-   "pay": "",
-   "location": "",
-   "remote": false,
-   "fit": 55,
-   "first_seen": "2026-11-25",
-   "posted": "2026-11-02",
-   "url": "https://careerconnect.amstat.org/job/323813/senior-director-biostatistics/?TrackID=16&utm_source=rss&utm_medium=feed&utm_campaign=general",
-   "agency": false,
-   "direct": false,
-   "source": "ASA Career Connect",
-   "why": "Senior director of biostatistics leading statistical activities across all clinical phases.",
-   "seniority": "senior_director"
-  },
-  {
-   "id": "kymera therapeutics|sr manager or associate director or director biostatistics",
-   "title": "Sr. Manager or Associate Director or Director, Biostatistics",
-   "company": "Kymera Therapeutics",
-   "sector": "health",
-   "kind": "pitch",
-   "engagement": "permanent",
-   "hourly": null,
-   "pay": "",
-   "location": "",
-   "remote": false,
-   "fit": 60,
-   "first_seen": "2026-10-17",
-   "posted": "2026-11-04",
-   "url": "https://careerconnect.amstat.org/job/330009/sr-manager-or-associate-director-or-director-biostatistics/?TrackID=16&utm_source=rss&utm_medium=feed&utm_campaign=general",
-   "agency": false,
-   "direct": false,
-   "source": "ASA Career Connect",
-   "why": "Biostatistics leadership role with director level possible.",
-   "seniority": "associate_director"
-  },
-  {
-   "id": "boehringer ingelheim|sr principal director tam statistician focus on statistical methodology and simulation",
-   "title": "Sr Principal / Director TAM Statistician - Focus on Statistical Methodology and Simulation",
-   "company": "Boehringer Ingelheim",
-   "sector": "health",
-   "kind": "pitch",
-   "engagement": "permanent",
-   "hourly": null,
-   "pay": "",
-   "location": "",
-   "remote": false,
-   "fit": 58,
-   "first_seen": "2026-11-30",
-   "posted": "2026-11-02",
-   "url": "https://careerconnect.amstat.org/job/325525/sr-principal-director-tam-statistician-focus-on-statistical-methodology-and-simulation/?TrackID=16&utm_source=rss&utm_medium=feed&utm_campaign=general",
-   "agency": false,
-   "direct": false,
-   "source": "ASA Career Connect",
-   "why": "Director-level biostatistics leading simulation hub; convertible to fractional",
-   "seniority": "director"
-  },
-  {
-   "id": "alkermes|associate director statistical programming",
-   "title": "Associate Director, Statistical Programming",
-   "company": "Alkermes",
-   "sector": "health",
-   "kind": "pitch",
-   "engagement": "permanent",
-   "hourly": null,
-   "pay": "",
-   "location": "",
-   "remote": false,
-   "fit": 70,
-   "first_seen": "2026-11-30",
-   "posted": "2026-11-02",
-   "url": "https://careerconnect.amstat.org/job/325998/associate-director-statistical-programming/?TrackID=16&utm_source=rss&utm_medium=feed&utm_campaign=general",
-   "agency": false,
-   "direct": false,
-   "source": "ASA Career Connect",
-   "why": "Associate director leading statistical programming team; director-level scope",
-   "seniority": "associate_director"
-  },
-  {
-   "id": "jazz pharmaceuticals|associate director biostatistics",
-   "title": "Associate Director, Biostatistics",
-   "company": "Jazz Pharmaceuticals",
+   "id": "jbs international|behavioral health data analytics director",
+   "title": "Behavioral Health Data & Analytics Director",
+   "company": "JBS International",
    "sector": "health",
    "kind": "pitch",
    "engagement": "unclear",
@@ -6457,15 +6907,15 @@
    "pay": "",
    "location": "",
    "remote": false,
-   "fit": 55,
+   "fit": 27,
    "first_seen": "2026-11-30",
-   "posted": "2026-11-02",
-   "url": "https://careerconnect.amstat.org/job/325415/associate-director-biostatistics/?TrackID=16&utm_source=rss&utm_medium=feed&utm_campaign=general",
+   "posted": "2026-11-21",
+   "url": "https://careerconnect.amstat.org/job/345907/behavioral-health-data-and-analytics-director/?TrackID=16&utm_source=rss&utm_medium=feed&utm_campaign=general",
    "agency": false,
    "direct": false,
    "source": "ASA Career Connect",
-   "why": "Leads statistical strategy across company drug programs; associate director level",
-   "seniority": "associate_director"
+   "why": "Director-level behavioral health data and analytics leadership role",
+   "seniority": "director"
   },
   {
    "id": "university of illinois chicago|director division of epidemiology and biostatistics",
@@ -6486,48 +6936,6 @@
    "direct": false,
    "source": "ASA Career Connect",
    "why": "Director of epidemiology and biostatistics division; director-level analytics leadership",
-   "seniority": "director"
-  },
-  {
-   "id": "regeneron pharmaceuticals|director statistical programming pharmacometrics",
-   "title": "Director, Statistical Programming, Pharmacometrics",
-   "company": "Regeneron Pharmaceuticals",
-   "sector": "health",
-   "kind": "pitch",
-   "engagement": "permanent",
-   "hourly": null,
-   "pay": "",
-   "location": "",
-   "remote": false,
-   "fit": 55,
-   "first_seen": "2026-11-30",
-   "posted": "2026-11-02",
-   "url": "https://careerconnect.amstat.org/job/325075/director-statistical-programming-pharmacometrics/?TrackID=16&utm_source=rss&utm_medium=feed&utm_campaign=general",
-   "agency": false,
-   "direct": false,
-   "source": "ASA Career Connect",
-   "why": "Director of pharmacometrics statistical programming at biopharma; no pay stated",
-   "seniority": "director"
-  },
-  {
-   "id": "genmab|director real world data epidemiology rwd epi analytics",
-   "title": "Director, Real World Data & Epidemiology (RWD & EPI) Analytics",
-   "company": "Genmab",
-   "sector": "health",
-   "kind": "pitch",
-   "engagement": "permanent",
-   "hourly": null,
-   "pay": "",
-   "location": "",
-   "remote": false,
-   "fit": 68,
-   "first_seen": "2026-11-30",
-   "posted": "2026-11-02",
-   "url": "https://careerconnect.amstat.org/job/326396/director-real-world-data-and-epidemiology-rwd-and-epi-analytics/?TrackID=16&utm_source=rss&utm_medium=feed&utm_campaign=general",
-   "agency": false,
-   "direct": false,
-   "source": "ASA Career Connect",
-   "why": "Director of RWD and epidemiology analytics at biotech; no pay stated",
    "seniority": "director"
   },
   {
@@ -6780,6 +7188,69 @@
    "direct": false,
    "source": "Workable search",
    "why": "Senior ML engineer contract for life sciences client, Indianapolis hybrid",
+   "seniority": "individual"
+  },
+  {
+   "id": "planet pharma|manager value analytics ii",
+   "title": "Manager Value Analytics II",
+   "company": "Planet Pharma",
+   "sector": "health",
+   "kind": "contract",
+   "engagement": "hourly",
+   "hourly": 100,
+   "pay": "",
+   "location": "Mettawa, Illinois",
+   "remote": false,
+   "fit": 59,
+   "first_seen": "2026-11-30",
+   "posted": "2026-11-30",
+   "url": "https://careers.planet-pharma.com/job/632796-manager-value-analytics-ii-mettawa-illinois/",
+   "agency": true,
+   "direct": false,
+   "source": "staffing site",
+   "why": "Health economic and evidence-synthesis modeling at $95-105/hr",
+   "seniority": "individual"
+  },
+  {
+   "id": "the fountain group|epidemiologist iii",
+   "title": "Epidemiologist III",
+   "company": "The Fountain Group",
+   "sector": "health",
+   "kind": "contract",
+   "engagement": "contract",
+   "hourly": 71,
+   "pay": "$71–$71 an hour",
+   "location": "West Point, Pennsylvania",
+   "remote": false,
+   "fit": 73,
+   "first_seen": "2026-11-30",
+   "posted": "2025-02-04",
+   "url": "https://www.thefountaingroup.com/job/10256/epidemiologist_iii",
+   "agency": true,
+   "direct": false,
+   "source": "staffing site",
+   "why": "Epidemiology COA/PRO endpoint work, 2-year contract, $71/hr",
+   "seniority": "individual"
+  },
+  {
+   "id": "the fountain group|remote rwe data scientist",
+   "title": "Remote RWE Data Scientist",
+   "company": "The Fountain Group",
+   "sector": "health",
+   "kind": "contract",
+   "engagement": "contract",
+   "hourly": 64,
+   "pay": "$51–$82 an hour",
+   "location": "Fremont, California",
+   "remote": true,
+   "fit": 59,
+   "first_seen": "2026-11-30",
+   "posted": "2025-06-17",
+   "url": "https://www.thefountaingroup.com/job/11777/remote_rwe_data_scientist",
+   "agency": true,
+   "direct": false,
+   "source": "staffing site",
+   "why": "Real-world evidence data science contract, remote, rate by experience",
    "seniority": "individual"
   },
   {
@@ -7090,7 +7561,7 @@
    "fit": 58,
    "first_seen": "2026-11-25",
    "posted": "2026-11-22",
-   "url": "https://www.adzuna.com/land/ad/5974865330?se=oM1yHv3s8RGS0oFeMCDOIw&utm_medium=api&utm_source=0ac65a6a&v=B681370B02714FCDDD5E0336407C67A6E1986EFC",
+   "url": "https://www.adzuna.com/land/ad/5974865330?se=TilEHBDt8RGC75-8_9aFaw&utm_medium=api&utm_source=0ac65a6a&v=B681370B02714FCDDD5E0336407C67A6E1986EFC",
    "agency": false,
    "direct": false,
    "source": "Adzuna",
@@ -7266,27 +7737,6 @@
    "seniority": "individual"
   },
   {
-   "id": "isi enterprises|ai engineer ai automation contract",
-   "title": "AI Engineer (AI & Automation) - Contract",
-   "company": "IsI Enterprises",
-   "sector": "tech",
-   "kind": "contract",
-   "engagement": "contract",
-   "hourly": 65,
-   "pay": "$136,145–$136,145 est.",
-   "location": "US",
-   "remote": false,
-   "fit": 50,
-   "first_seen": "2026-11-26",
-   "posted": "2026-11-16",
-   "url": "https://www.adzuna.com/details/5968136596?utm_medium=api&utm_source=0ac65a6a",
-   "agency": false,
-   "direct": false,
-   "source": "Adzuna",
-   "why": "Contract AI engineer building production AI workflows; estimated pay",
-   "seniority": "individual"
-  },
-  {
    "id": "recru|ai engineer contract",
    "title": "AI Engineer (Contract)",
    "company": "Recru",
@@ -7327,6 +7777,27 @@
    "source": "Adzuna",
    "why": "AI/data science engineering manager at diabetes device firm; pay top exceeds $200k",
    "seniority": "lead"
+  },
+  {
+   "id": "isi enterprises|ai engineer ai automation contract",
+   "title": "AI Engineer (AI & Automation) - Contract",
+   "company": "IsI Enterprises",
+   "sector": "tech",
+   "kind": "contract",
+   "engagement": "contract",
+   "hourly": 65,
+   "pay": "$136,145–$136,145 est.",
+   "location": "US",
+   "remote": false,
+   "fit": 50,
+   "first_seen": "2026-11-26",
+   "posted": "2026-11-16",
+   "url": "https://www.adzuna.com/details/5968136596?utm_medium=api&utm_source=0ac65a6a",
+   "agency": false,
+   "direct": false,
+   "source": "Adzuna",
+   "why": "Contract AI engineer building production AI workflows; estimated pay",
+   "seniority": "individual"
   },
   {
    "id": "hirescale talent|ai engineering consultant",
