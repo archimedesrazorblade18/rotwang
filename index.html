@@ -217,6 +217,30 @@ table.track{width:100%;border-collapse:collapse;font-size:14.5px}
 .hist b{color:var(--text);font-weight:500}
 .dactions{display:flex;gap:8px;flex-wrap:wrap}
 
+/* ── library ──────────────────────────────────────────── */
+.lib{padding:22px 26px 44px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:start}
+.lib .chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.cvrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:center;padding:11px 0;border-top:1px solid var(--line-soft)}
+.cvrow:last-child{border-bottom:1px solid var(--line-soft)}
+.cvrow b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cvrow span{grid-column:1;color:var(--muted);font-size:13.5px}
+.cvrow .r{grid-row:1/3;grid-column:2;display:flex;gap:6px;align-items:center}
+.master{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;margin-bottom:18px}
+.master b{display:block;font-weight:600} .master span{color:var(--muted);font-size:13.5px}
+.era{font:600 13px/1 var(--display);color:var(--dim);margin:26px 0 4px;letter-spacing:.02em}
+.era:first-of-type{margin-top:4px}
+.eng{display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 20px;padding:16px 0;border-top:1px solid var(--line-soft)}
+.eng .yrs{color:var(--gold);font:600 14px/1.4 var(--display);padding-top:2px}
+.eng h3{font:600 17px/1.3 var(--display);margin:0;letter-spacing:-.005em}
+.eng .role{color:var(--muted);margin:2px 0 8px}
+.eng ul{margin:0;padding-left:18px;color:var(--text);font-size:14.5px;display:grid;gap:5px}
+.eng .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.eng .tags span{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:1px 8px}
+.eng .more-btn{background:none;border:0;color:var(--muted);padding:6px 0 0;font-size:13.5px;text-decoration:underline}
+.eng .check{font-size:12.5px;color:var(--warn);margin-top:6px}
+.suggest{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.suggest b{display:block;font-weight:500;font-size:14.5px} .suggest span{color:var(--muted);font-size:13px}
+
 /* ── sources ──────────────────────────────────────────── */
 .sources{padding:22px 26px 40px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:34px}
 .firms{width:100%;border-collapse:collapse;font-size:14.5px}
@@ -253,6 +277,7 @@ dialog::backdrop{background:rgba(4,7,14,.72)}
   .detail .close{display:inline-flex;align-self:flex-start;margin:-8px 0 -8px -8px}
   .placeholder{display:none}
   .sources{grid-template-columns:1fr}
+  .lib{grid-template-columns:1fr}
 }
 @media (max-width:760px){
   .shell{display:block;height:auto}
@@ -282,7 +307,8 @@ dialog::backdrop{background:rgba(4,7,14,.72)}
   .rate-cell b{font-size:18px} .meta{grid-column:2;font-size:13px;flex-wrap:wrap;gap:6px 8px;white-space:normal}
   .what .t{white-space:normal}
   .detail,.drawer{inset:0 0 0 auto}
-  .apps,.sources{padding:16px}
+  .apps,.sources,.lib{padding:16px}
+  .eng{grid-template-columns:1fr} .master{flex-direction:column;align-items:flex-start}
   .track thead{display:none}
   .track tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--line-soft)}
   .track td{border:0;padding:0}
@@ -305,6 +331,7 @@ dialog::backdrop{background:rgba(4,7,14,.72)}
       <a href="#command" data-v="command">Command</a>
       <a href="#radar" data-v="radar">Radar<span class="n" id="navRadar"></span></a>
       <a href="#applications" data-v="applications">Applications<span class="n" id="navApps"></span></a>
+      <a href="#library" data-v="library">Library<span class="n" id="navLib"></span></a>
       <a href="#sources" data-v="sources">Sources</a>
     </nav>
     <div class="status"><span id="swept">Loading</span><a class="btn small" id="runNow" target="_blank" rel="noopener">Run a sweep</a></div>
@@ -342,7 +369,7 @@ dialog::backdrop{background:rgba(4,7,14,.72)}
             <div class="items" id="due"></div>
           </div>
           <div>
-            <div class="sec-head"><h2 class="sec">Best new contracts</h2><a class="note" href="#radar">Open the radar</a></div>
+            <div class="sec-head"><h2 class="sec">Key roles for you</h2><a class="note" href="#radar">Open the radar</a></div>
             <div class="items" id="best"></div>
           </div>
         </div>
@@ -433,6 +460,11 @@ dialog::backdrop{background:rgba(4,7,14,.72)}
     </div>
   </section>
 
+  <!-- LIBRARY -->
+  <section class="view" id="v-library" aria-label="Library" hidden>
+    <div class="lib" id="lib"></div>
+  </section>
+
   <!-- SOURCES -->
   <section class="view" id="v-sources" aria-label="Sources" hidden>
     <div class="sources">
@@ -509,12 +541,15 @@ const STAGES = [
   { k:"closed",    label:"Closed",       shape:"ring",  color:"#8C9BB3" }
 ];
 const STAGE = Object.fromEntries(STAGES.map(s => [s.k, s]));
+const CORE = /biostat|statistic|programmer|rwe|real.world|heor|epidemiolog|data scien|machine learning|\bai\b|\bml\b|bioinformat|pharmacometr|biometric|causal|outcomes/i;
+const JUNK_HOST = /liveblog365|blogspot|weebly|wixsite|trabajo\.org/i;
 const OUTCOMES = { "":"", accepted:"Accepted", declined:"I declined", rejected:"Not selected", silent:"No reply", filled:"Role filled", withdrew:"I withdrew" };
 const todayISO = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 const plusDays = (iso, n) => { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10) };
 
 const S = { data:null, view:"command", tab:"contract", sector:"all", q:"", sort:"rate", cur:null, rows:[],
-            hidden: store.get("hidden", null), apps: store.get("apps", null), stageF:"open", aq:"", open:null };
+            hidden: store.get("hidden", null), apps: store.get("apps", null), stageF:"open", aq:"", open:null,
+            lib: store.get("library", null), folio: store.get("portfolio", null), cvF:"All", areaF:"All", cvq:"" };
 
 /* ── the tracker: migrate the old Saved/Applied marks once ── */
 (function migrate(){
@@ -811,13 +846,13 @@ function renderCommand(){
       <button class="btn small" data-followed="${esc(a.id)}">Done</button></span></div>`).join("")
     : `<p class="note" style="font-size:14px">${apps.some(a => ["applied","interview","offer"].includes(a.status)) ? "Nothing to chase right now. Follow-ups show up here a week after each step." : "When you mark a role as applied, a reminder to follow up shows up here a week later."}</p>`;
   // best new contracts
-  const best = roles.filter(r => r.kind === "contract" && isNew(r) && !S.apps[r.id] && !S.hidden[r.id])
-                    .sort((a, b) => (b.hourly || 0) - (a.hourly || 0) || (b.fit || 0) - (a.fit || 0)).slice(0, 6);
+  const best = roles.filter(r => r.kind === "contract" && CORE.test(r.title) && !S.apps[r.id] && !S.hidden[r.id] && !JUNK_HOST.test(r.url))
+                    .sort((a, b) => (b.fit || 0) - (a.fit || 0) || (b.hourly || 0) - (a.hourly || 0)).slice(0, 6);
   $("#best").innerHTML = best.length ? best.map(r => `
     <div class="item"><a class="t" href="#" data-role="${esc(r.id)}">${esc(r.title)}</a>
-      <span class="c">${esc(r.company)} · ${esc(shortLoc(r))}</span>
+      <span class="c">${esc(r.company)} · ${esc(shortLoc(r))}${cvsList().length ? " · CV: " + esc(bestCV(r, cvsList()).cv.role) : ""}</span>
       <span class="r">${r.hourly ? `<span class="rate">$${r.hourly}</span>` : ""}<button class="btn small" data-save="${esc(r.id)}">Save</button></span></div>`).join("")
-    : `<p class="note" style="font-size:14px">No new contracts since the last sweep. The radar runs again Monday morning.</p>`;
+    : `<p class="note" style="font-size:14px">Nothing new in your lane right now. The radar runs again Monday morning.</p>`;
   // weeks
   const weeks = [], start = new Date(today + "T12:00:00"); start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
   for (let i = 11; i >= 0; i--){ const s = new Date(start); s.setDate(s.getDate() - 7 * i); weeks.push(s.toISOString().slice(0, 10)) }
@@ -942,6 +977,7 @@ function renderDetail(){
       <button class="btn" data-act="apply">Mark applied</button>
       <button class="btn quiet" data-act="hide" style="grid-column:1/-1">Hide this role</button>
     </div>
+    ${suggestHTML(r)}
     <div class="more"><h3>Look further</h3><div>
       <a class="btn small" target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?keywords=${q}">This role on LinkedIn</a>
       <a class="btn small" target="_blank" rel="noopener" href="https://www.linkedin.com/search/results/people/?keywords=${cq}%20${encodeURIComponent(r.sector === "health" ? "biostatistics OR biometrics" : "analytics OR data science")}">Who to contact</a>
@@ -1085,6 +1121,92 @@ function elsewhere(){
   $("#elsGrid").innerHTML = out.join("");
 }
 
+// The same matcher the app uses: which CV in the library fits a role best.
+const CV_FIELDS = [
+  ["Oncology", /oncolog|bicara/i], ["Neurology & CNS", /cns|neuro|parkinson|alzheimer/i],
+  ["Rare disease & gene therapy", /rare|gene.therapy|uniqure|longeveron|celltherapy/i],
+  ["RWE, HEOR & medical affairs", /rwe|heor|medical.affairs|causal/i], ["Statistical programming", /programming|study_statistician|sas/i],
+  ["Devices & diagnostics", /meddevice|robotics|rbqm/i],
+  ["AI & data science", /data.?scien|_ai_|ai_for|deep.learning|_ml_|abalone|codexis|openai|edison/i],
+  ["Energy", /energy/i], ["Ophthalmology", /ophthalm|4dmt/i], ["Metabolic & internal medicine", /glp1|metabolic|internal.medicine/i],
+  ["Leadership roles", /director|head_of|_vp_|_lead|biometrics/i]];
+const ROLE_FIELDS = [
+  ["Oncology", /oncolog|tumou?r|hematolog|cancer/i], ["Neurology & CNS", /neuro|\bcns\b|alzheimer|parkinson|epilep|psychiat/i],
+  ["Rare disease & gene therapy", /rare|gene therap|cell therap/i],
+  ["RWE, HEOR & medical affairs", /\brwe\b|real.world|\brwd\b|heor|health econ|outcomes?\b|\bpro\b|\bcoa\b|medical affairs|causal|epidemiolog|value analytics/i],
+  ["Statistical programming", /programm|\bsas\b|cdisc|sdtm|adam\b/i], ["Devices & diagnostics", /device|diagnostic|\bivd\b|robot|surgical/i],
+  ["AI & data science", /machine learning|\bml\b|\bai\b|data scien|deep learning|\bllm|bioinformat|computational/i],
+  ["Energy", /energy|power|grid|utilit/i], ["Ophthalmology", /ophthal|retina/i], ["Metabolic & internal medicine", /obesity|glp|metabolic|diabet/i],
+  ["Leadership roles", /director|\bhead\b|\bvp\b|vice president|\blead\b|principal/i]];
+const STOP = new Set(["senior", "contract", "remote", "consultant", "consulting", "with", "role", "gianni", "amato"]);
+function words(s){ return new Set((s.toLowerCase().match(/[a-z]{4,}/g) || []).filter(w => !STOP.has(w))) }
+function cvFields(file){ const f = CV_FIELDS.filter(([, rx]) => rx.test(file)).map(([k]) => k); return f.length ? f : ["General biostatistics"] }
+function bestCV(role, cvs){
+  const F = new Set(ROLE_FIELDS.filter(([, rx]) => rx.test(role.title)).map(([k]) => k));
+  const lead = F.has("Leadership roles"), tw = words(role.title);
+  let best = null, bs = -99;
+  for (const c of cvs){
+    const cf = new Set(c.fields); let s = 0;
+    for (const f of F) if (f !== "Leadership roles" && cf.has(f)) s += 3;
+    if (lead && cf.has("Leadership roles")) s += 2;
+    if (!lead && cf.has("Leadership roles")) s -= 2;
+    if (c.company && role.company.toLowerCase().includes(c.company.toLowerCase().slice(0, 6))) s += 4;
+    for (const w of words(c.role)) if (tw.has(w)) s += 2;
+    if (s > bs || (s === bs && c.made > best.made)){ bs = s; best = c }
+  }
+  return { cv: best, score: bs };
+}
+
+const cvsList = () => (S.lib && S.lib.cvs) || [];
+function suggestHTML(r){
+  if (!cvsList().length) return `<p class="note">Load your CV library (Applications, then Restore) to see which CV fits this role.</p>`;
+  const { cv } = bestCV(r, cvsList());
+  return `<div class="suggest"><div><span>CV to send</span><b>${esc(cv.role)}${cv.company ? " · " + esc(cv.company) : ""}</b><span>Made ${fmtDate(cv.made)}. Retitle it for this role before you send it.</span></div>
+    <a class="btn small" href="${esc(cv.url)}" target="_blank" rel="noopener">Open</a></div>`;
+}
+function renderLibrary(){
+  const el = $("#lib");
+  if (!S.lib && !S.folio){
+    el.innerHTML = `<div class="empty" style="padding-left:0"><h3>Your library isn't loaded on this device yet</h3><p>Go to Applications, click Restore and pick the rotwang-library.json file. It holds your tailored CVs and the portfolio of your client work, kept privately in this app.</p><a class="btn" href="#applications">Go to Applications</a></div>`;
+    return;
+  }
+  const cvs = cvsList(), fields = ["All", ...new Set(cvs.flatMap(c => c.fields))];
+  const q = S.cvq.toLowerCase();
+  const shown = cvs.filter(c => (S.cvF === "All" || c.fields.includes(S.cvF)) && (!q || `${c.role} ${c.company} ${c.file}`.toLowerCase().includes(q)));
+  const folio = S.folio || [], areas = ["All", ...new Set(folio.flatMap(e => e.areas))];
+  const eras = [["2023 to now", 2023, 9999], ["2020 to 2023", 2020, 2022], ["2015 to 2020", 2015, 2019], ["2004 to 2016", 0, 2014]];
+  const engs = folio.filter(e => S.areaF === "All" || e.areas.includes(S.areaF));
+  el.innerHTML = `
+    <div>
+      <div class="sec-head"><h2 class="sec">Your CVs</h2><span class="note">${cvs.length} tailored</span></div>
+      ${S.lib && S.lib.master ? `<div class="master"><div><b>${esc(S.lib.master.title)}</b><span>${esc(S.lib.master.note)}</span></div><a class="btn small" href="${esc(S.lib.master.url)}" target="_blank" rel="noopener">Open</a></div>` : ""}
+      <input type="search" id="cvq" value="${esc(S.cvq)}" placeholder="Search CVs" aria-label="Search CVs" style="width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 11px;height:36px;margin-bottom:12px">
+      <div class="chips" id="cvChips">${fields.map(f => `<button class="chip" data-f="${esc(f)}" aria-pressed="${S.cvF === f}">${esc(f)}<span class="n">${f === "All" ? cvs.length : cvs.filter(c => c.fields.includes(f)).length}</span></button>`).join("")}</div>
+      <div>${shown.map(c => { const a = S.apps[c.id]; return `<div class="cvrow"><b>${esc(c.role)}</b>
+        <span>${c.company ? esc(c.company) + " · " : ""}${fmtDate(c.made)}${a ? ` · <a href="#" data-open="${esc(c.id)}" style="color:var(--ok)">${esc(STAGE[a.status] ? STAGE[a.status].label : "")}</a>` : ""}</span>
+        <span class="r"><a class="btn small" href="${esc(c.url)}" target="_blank" rel="noopener">Open</a></span></div>` }).join("") || `<p class="note">No CVs match.</p>`}</div>
+    </div>
+    <div>
+      <div class="sec-head"><h2 class="sec">Portfolio of client work</h2><span class="note">${folio.length} engagements</span></div>
+      <p class="note" style="font-size:13.5px;margin:-4px 0 12px">From your master CV. Use it to prepare for interviews and to pick the stories that fit each role. It stays private to you.</p>
+      <div class="chips" id="areaChips">${areas.map(a => `<button class="chip" data-a="${esc(a)}" aria-pressed="${S.areaF === a}">${esc(a)}<span class="n">${a === "All" ? folio.length : folio.filter(e => e.areas.includes(a)).length}</span></button>`).join("")}</div>
+      ${eras.map(([label, lo, hi]) => { const g = engs.filter(e => e.start >= lo && e.start <= hi); return g.length ? `<p class="era">${label}</p>` + g.map((e, i) => `
+        <article class="eng"><div class="yrs">${esc(e.years || "")}</div>
+          <div><h3>${esc(e.client)}</h3><p class="role">${esc(e.role)}${e.contract ? " · contract" : ""}</p>
+          <ul>${e.points.slice(0, 2).map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+          ${e.points.length > 2 ? `<ul hidden>${e.points.slice(2).map(p => `<li>${esc(p)}</li>`).join("")}</ul><button class="more-btn" data-more="Show ${e.points.length - 2} more">Show ${e.points.length - 2} more</button>` : ""}
+          ${e.check ? `<p class="check">Your CVs give different dates or details for this one. Settle it before an interview.</p>` : ""}
+          <div class="tags">${e.tags.slice(0, 8).map(t => `<span>${esc(t)}</span>`).join("")}</div></div></article>`).join("") : "" }).join("")}
+    </div>`;
+  $("#cvChips").onclick = e => { const b = e.target.closest(".chip"); if (b){ S.cvF = b.dataset.f; renderLibrary() } };
+  $("#areaChips").onclick = e => { const b = e.target.closest(".chip"); if (b){ S.areaF = b.dataset.a; renderLibrary() } };
+  $("#cvq").oninput = e => { S.cvq = e.target.value; const pos = e.target.selectionStart; renderLibrary(); const n = $("#cvq"); n.focus(); n.setSelectionRange(pos, pos) };
+  el.onclick = e => {
+    const m = e.target.closest("[data-more]"); if (m){ m.previousElementSibling.hidden = !m.previousElementSibling.hidden; m.textContent = m.previousElementSibling.hidden ? m.dataset.more : "Show fewer"; return }
+    const o = e.target.closest("[data-open]"); if (o){ e.preventDefault(); S.stageF = "all"; location.hash = "#applications"; setTimeout(() => openDrawer(o.dataset.open), 0) }
+  };
+}
+
 /* ── routing and rendering ── */
 function renderAll(){
   if (!S.data) return;
@@ -1095,10 +1217,12 @@ function renderAll(){
   if (S.view === "radar") renderRadar();
   if (S.view === "applications") renderApps();
   if (S.view === "sources") renderSources();
+  if (S.view === "library") renderLibrary();
+  $("#navLib").textContent = cvsList().length || "";
 }
 function route(){
   const v = (location.hash || "#command").slice(1);
-  S.view = ["command", "radar", "applications", "sources"].includes(v) ? v : "command";
+  S.view = ["command", "radar", "applications", "library", "sources"].includes(v) ? v : "command";
   for (const sec of $$(".view")) sec.hidden = sec.id !== "v-" + S.view;
   for (const a of $$(".nav a")) a.setAttribute("aria-current", a.dataset.v === S.view ? "page" : "false");
   if (S.view !== "applications"){ $("#drawer").classList.remove("open"); S.open = null }
@@ -1157,14 +1281,17 @@ $("#addApp").onclick = () => {
   };
 };
 $("#exportCsv").onclick = () => { if (!appsList().length) return toast("Nothing to export yet"); csv() };
-$("#backup").onclick = () => { download(new Blob([JSON.stringify({ rotwang:1, saved:new Date().toISOString(), apps:S.apps, hidden:S.hidden }, null, 1)], { type:"application/json" }), `rotwang-backup-${todayISO()}.json`); store.set("exported", todayISO()); renderApps() };
+$("#backup").onclick = () => { download(new Blob([JSON.stringify({ rotwang:1, saved:new Date().toISOString(), apps:S.apps, hidden:S.hidden, library:S.lib || undefined, portfolio:S.folio || undefined }, null, 1)], { type:"application/json" }), `rotwang-backup-${todayISO()}.json`); store.set("exported", todayISO()); renderApps() };
 $("#restore").onclick = () => $("#restoreFile").click();
 $("#restoreFile").onchange = async e => {
   const file = e.target.files[0]; if (!file) return;
   try {
     const j = JSON.parse(await file.text()); if (!j.apps) throw 0;
     let n = 0; for (const [id, a] of Object.entries(j.apps)) if (!S.apps[id] || (a.history || []).length > (S.apps[id].history || []).length){ S.apps[id] = a; n++ }
-    Object.assign(S.hidden, j.hidden || {}); saveApps(); store.set("hidden", S.hidden); toast(`Restored ${n} application${n === 1 ? "" : "s"}`); renderAll();
+    Object.assign(S.hidden, j.hidden || {}); saveApps(); store.set("hidden", S.hidden);
+    if (j.library){ S.lib = j.library; store.set("library", S.lib) }
+    if (j.portfolio){ S.folio = j.portfolio; store.set("portfolio", S.folio) }
+    toast(`Restored ${n} application${n === 1 ? "" : "s"}${j.library ? `, ${j.library.cvs.length} CVs` : ""}${j.portfolio ? ` and ${j.portfolio.length} portfolio entries` : ""}`); renderAll();
   } catch { toast("That file isn't a Rotwang backup") }
   e.target.value = "";
 };
