@@ -32,6 +32,7 @@ import argparse
 import contextlib
 import hashlib
 import io
+import collections
 import json
 import os
 import re
@@ -3183,6 +3184,55 @@ def hn_jobs(reg: dict, prof: dict) -> list[dict]:
     return out
 
 
+_GONE = re.compile(r"no longer (accepting|available|active|open)|job (is )?(not found|has expired|closed)|position has been filled|"
+                   r"this (job|posting|position) (is no longer|has (been )?(closed|expired|removed))|page not found|"
+                   r"job you are looking for|expired job|vacancy (has )?closed|404", re.I)
+
+
+def link_state(s, url: str) -> str:
+    """ok, gone (dead or expired), or blocked (the site refuses automated visits)."""
+    try:
+        r = s.get(url, headers=careers.UA, timeout=(6, 20), allow_redirects=True)
+    except Exception:
+        return "gone"
+    if r.status_code in (404, 410):
+        return "gone"
+    if r.status_code in (401, 403, 429, 503):
+        return "blocked"
+    if r.status_code >= 400:
+        return "gone"
+    head = re.sub(r"<[^>]+>", " ", r.text[:60000])
+    if _GONE.search(head[:20000]) and not re.search(r"apply now|apply for this job|submit application", head, re.I):
+        return "gone"
+    from urllib.parse import urlparse
+    a, b = urlparse(url), urlparse(r.url)
+    if b.path.strip("/") in ("", "jobs", "careers", "search") and a.path.strip("/") not in ("", "jobs", "careers"):
+        return "gone"                              # sent back to a home or search page: the posting is gone
+    return "ok"
+
+
+def check_links(verbose: bool = False) -> dict:
+    data = load_json(HERE / "data.json", {})
+    roles = data.get("roles", [])
+    from urllib.parse import urlparse
+    s = radar_session()
+    with ThreadPoolExecutor(max_workers=16) as ex:
+        states = list(ex.map(lambda r: link_state(s, r["url"]), roles))
+    out = {r["id"]: st for r, st in zip(roles, states)}
+    if verbose:
+        by = collections.defaultdict(collections.Counter)
+        for r, st in zip(roles, states):
+            by[(urlparse(r["url"]).hostname or "?").replace("www.", "")][st] += 1
+        tot = collections.Counter(states)
+        print(f"  Links: {len(roles)} checked — {tot['ok']} live, {tot['gone']} dead or expired, {tot['blocked']} sites that refuse automated visits")
+        for h, c in sorted(by.items(), key=lambda x: -sum(x[1].values()))[:40]:
+            print(f"    {h[:40]:40} ok {c['ok']:3}  gone {c['gone']:3}  blocked {c['blocked']:3}")
+        for r, st in zip(roles, states):
+            if st == "gone" and r["kind"] == "contract":
+                print(f"    GONE: {r['title'][:60]} | {r['company'][:24]} | {r['url'][:90]}")
+    return out
+
+
 STAFFING_FILE = HERE / "rotwang_staffing.json"
 _STAFF_MARKS = {
     "bullhorn": r"bullhornstaffing|corpToken|bullhorn", "jobdiva": r"jobdiva", "ceipal": r"ceipal",
@@ -3959,6 +4009,7 @@ def main() -> int:
     p.add_argument("--hosts", nargs="+", metavar="URL", help="testing: show what careers pages load")
     p.add_argument("--check-keys", action="store_true", help="test the search keys (never prints them)")
     p.add_argument("--classify-test", metavar="ATS:TOKEN", help="testing: let Claude judge one board")
+    p.add_argument("--check-links", action="store_true", help="testing: open every role link in data.json and report dead or expired ones")
     p.add_argument("--staffing-scan", action="store_true", help="testing: find the job system behind each staffing firm's site")
     p.add_argument("--engine-test", metavar="NAME", help="testing: run one search engine alone (jsearch, careerjet, asa, workable, hn, staffing) with a few searches and print what it found")
     p.add_argument("--recheck", action="store_true", help="testing: re-check careers sites on newly readable systems")
@@ -4030,6 +4081,9 @@ def main() -> int:
         print(f"  {len(rows)} rows, {sum(1 for r in rows if r.get('cls'))} judged in {time.time() - t0:.0f}s")
         for r in rows[:6]:
             print(f"    {r['title'][:50]:50} {json.dumps(r.get('cls'))[:150]}")
+        return 0
+    if a.check_links:
+        check_links(verbose=True)
         return 0
     if a.staffing_scan:
         if os.getenv("RADAR_SCAN_PAGES"):
