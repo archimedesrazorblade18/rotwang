@@ -4208,6 +4208,7 @@ def main() -> int:
         s = requests.Session()
         for spec in a.find_test:
             name, _, force = spec.partition("=")
+            name = name.replace("_", " ")          # spaces can't pass through the workflow's arguments
             k = company_key(name)
             c = reg.get(k) or next((v for v in reg.values() if v["name"].lower().startswith(name.lower())), {})
             print(f"\n== {name}: registry {c.get('name')!r} status={c.get('status')} website={c.get('website')} "
