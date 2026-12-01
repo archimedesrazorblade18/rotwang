@@ -846,12 +846,14 @@ function renderCommand(){
       <button class="btn small" data-followed="${esc(a.id)}">Done</button></span></div>`).join("")
     : `<p class="note" style="font-size:14px">${apps.some(a => ["applied","interview","offer"].includes(a.status)) ? "Nothing to chase right now. Follow-ups show up here a week after each step." : "When you mark a role as applied, a reminder to follow up shows up here a week later."}</p>`;
   // best new contracts
-  const best = roles.filter(r => r.kind === "contract" && CORE.test(r.title) && !S.apps[r.id] && !S.hidden[r.id] && !JUNK_HOST.test(r.url))
-                    .sort((a, b) => (b.fit || 0) - (a.fit || 0) || (b.hourly || 0) - (a.hourly || 0)).slice(0, 6);
+  const keyScore = r => (r.fit || 0) + (r.direct ? 15 : 0) + (r.kind === "contract" ? 8 : 0) + Math.min(r.hourly || 0, 150) / 15
+                        + (r.sector === "health" ? 4 : 0) - (isStaffing(r) ? 4 : 0);
+  const best = roles.filter(r => CORE.test(r.title) && !S.apps[r.id] && !S.hidden[r.id] && !JUNK_HOST.test(r.url))
+                    .sort((a, b) => keyScore(b) - keyScore(a)).slice(0, 6);
   $("#best").innerHTML = best.length ? best.map(r => `
     <div class="item"><a class="t" href="#" data-role="${esc(r.id)}">${esc(r.title)}</a>
       <span class="c">${esc(r.company)} · ${esc(shortLoc(r))}${cvsList().length ? " · CV: " + esc(bestCV(r, cvsList()).cv.role) : ""}</span>
-      <span class="r">${r.hourly ? `<span class="rate">$${r.hourly}</span>` : ""}<button class="btn small" data-save="${esc(r.id)}">Save</button></span></div>`).join("")
+      <span class="r">${r.kind === "pitch" ? '<span class="tag">Pitch</span>' : ""}${r.hourly ? `<span class="rate">$${r.hourly}</span>` : ""}<button class="btn small" data-save="${esc(r.id)}">Save</button></span></div>`).join("")
     : `<p class="note" style="font-size:14px">Nothing new in your lane right now. The radar runs again Monday morning.</p>`;
   // weeks
   const weeks = [], start = new Date(today + "T12:00:00"); start.setDate(start.getDate() - ((start.getDay() + 6) % 7));

@@ -147,7 +147,8 @@
    "biopharma"
   ],
   "country": "US",
-  "careers_checked": "2026-11-25"
+  "careers_checked": "",
+  "website": "abivax.com"
  },
  "abvcbiopharma": {
   "name": "Abvc Biopharma",
@@ -595,9 +596,8 @@
    "biotech"
   ],
   "country": "US",
-  "careers_checked": "2026-11-25",
+  "careers_checked": "",
   "website": "agios.com",
-  "careers": "https://www.agios.com/patients-partners/partner-opportunities/",
   "careers_system": "taleo"
  },
  "akaritherapeutics": {
@@ -1216,8 +1216,8 @@
    "biopharma"
   ],
   "country": "US",
-  "careers_checked": "2026-11-25",
-  "website": "annexon.com"
+  "careers_checked": "",
+  "website": "annexonbio.com"
  },
  "annovisbio": {
   "name": "Annovis Bio",
@@ -3212,7 +3212,7 @@
    "biopharma"
   ],
   "country": "US",
-  "careers_checked": "2026-11-25",
+  "careers_checked": "",
   "website": "cervomed.com"
  },
  "chemomabtherapeutics": {
@@ -9230,7 +9230,8 @@
   "country": "US",
   "clearances": 1,
   "specialty": "Neurology",
-  "careers_checked": "2026-11-25"
+  "careers_checked": "",
+  "website": "pacira.com"
  },
  "palatintechnologies": {
   "name": "Palatin Technologies",
@@ -9518,7 +9519,8 @@
    "pharma"
   ],
   "country": "US",
-  "careers_checked": "2026-11-25"
+  "careers_checked": "",
+  "website": "pharvaris.com"
  },
  "phathompharmaceuticals": {
   "name": "Phathom Pharmaceuticals",
@@ -9950,7 +9952,8 @@
    "pharma"
   ],
   "country": "US",
-  "careers_checked": "2026-11-25"
+  "careers_checked": "",
+  "website": "proqr.com"
  },
  "protagenictherapeuticsnew": {
   "name": "Protagenic Therapeutics Inc.\\new",
@@ -11573,7 +11576,7 @@
    "biotech"
   ],
   "country": "US",
-  "careers_checked": "2026-11-25",
+  "careers_checked": "",
   "website": "structuretx.com"
  },
  "summittherapeutics": {
@@ -14564,7 +14567,8 @@
    "biopharma"
   ],
   "country": "US",
-  "careers_checked": "2026-11-25"
+  "careers_checked": "",
+  "website": "cellectis.com"
  },
  "centurytherapeutics": {
   "name": "Century Therapeutics",
@@ -15195,8 +15199,8 @@
    "pharma"
   ],
   "country": "US",
-  "careers_checked": "2026-11-25",
-  "website": "exelixis.ch"
+  "careers_checked": "",
+  "website": "exelixis.com"
  },
  "exozymes": {
   "name": "Exozymes",
@@ -41834,8 +41838,8 @@
    "biopharma",
    "biotech"
   ],
-  "careers_checked": "2026-11-25",
-  "website": "rethinkplgg.com"
+  "careers_checked": "",
+  "website": "dayonebio.com"
  },
  "colabsmedical": {
   "name": "CoLabs Medical",
@@ -44464,7 +44468,8 @@
   "sectors": [
    "biopharma"
   ],
-  "careers_checked": "2026-11-25"
+  "careers_checked": "",
+  "website": "pharvaris.com"
  },
  "adcentrxtherapeutics": {
   "name": "Adcentrx Therapeutics",
@@ -59661,7 +59666,8 @@
    "biopharma",
    "biotech"
   ],
-  "careers_checked": "2026-11-25"
+  "careers_checked": "",
+  "website": "arcellx.com"
  },
  "aventyn": {
   "name": "Aventyn",
@@ -201450,7 +201456,8 @@
    "biotech"
   ],
   "checked": "2026-11-30",
-  "careers_checked": "2026-11-25"
+  "careers_checked": "",
+  "website": "ventyxbio.com"
  },
  "otsuka": {
   "name": "Otsuka",

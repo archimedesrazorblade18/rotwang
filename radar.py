@@ -1576,11 +1576,17 @@ CAREERS_RETRY_DAYS = 60
 CAREERS_FIRST = {"pharma", "biopharma", "biotech", "diagnostics", "cro", "healthai", "research"}
 
 
+CAREERS_RETRY_BIO = os.getenv("RADAR_CAREERS_RETRY_BIO", "") == "1"   # look again at every unread drug and biotech company
+_BIO = {"biopharma", "biotech", "pharma", "diagnostics", "cro", "healthai"}
+
+
 def _careers_todo(reg: dict) -> list[str]:
     retry = (datetime.now(timezone.utc) - timedelta(days=CAREERS_RETRY_DAYS)).strftime("%Y-%m-%d")
     todo = []
     for k, c in reg.items():
-        if (c.get("careers_checked") or "") >= retry:
+        again = (CAREERS_RETRY_BIO and set(c.get("sectors") or []) & _BIO and c.get("status") != "watching"
+                 and (c.get("careers_checked") or "") < TODAY)
+        if (c.get("careers_checked") or "") >= retry and not again:
             continue
         if c.get("status") == "watching" and c.get("ats") != "page":
             continue                               # a plain careers page is looked at again
@@ -1674,6 +1680,10 @@ def find_careers_pages(reg: dict, limit: int = 0, verbose: bool = False) -> int:
         c = reg[k]
         try:
             dom, home = (c.get("website"), None) if c.get("website") else careers.find_website(s, c["name"])
+            if CAREERS_RETRY_BIO and dom and not c.get("careers"):
+                d2, h2 = careers.find_website(s, c["name"])     # the stored site led nowhere: it may be a namesake
+                if d2 and d2 != dom:
+                    dom, home = d2, h2
             if not dom:
                 return k, None, "nosite"
             hit = careers.find_careers(s, c["name"], dom, home or "")
@@ -3211,6 +3221,25 @@ def link_state(s, url: str) -> str:
     return "ok"
 
 
+_TRUSTED_HOSTS = re.compile(r"greenhouse\.io|lever\.co|ashbyhq\.com|myworkdayjobs\.com|smartrecruiters\.com|workable\.com|"
+                            r"icims\.com|bamboohr\.com|paylocity\.com|ultipro\.com|ukg\.net|oraclecloud\.com|adp\.com|"
+                            r"successfactors|ycombinator\.com|linkedin\.com|ziprecruiter\.com|indeed\.com|glassdoor\.com", re.I)
+
+
+def dead_links(current: list) -> set:
+    """Keys of roles found on job-search sites whose posting is dead or expired.
+    Company job systems are read live each week, so only the rest is checked."""
+    todo = [r for r in current if r.get("url") and not _TRUSTED_HOSTS.search(r["url"])]
+    if not todo or os.getenv("RADAR_LINKCHECK", "1") != "1":
+        return set()
+    s = radar_session()
+    with ThreadPoolExecutor(max_workers=16) as ex:
+        states = list(ex.map(lambda r: link_state(s, r["url"]), todo))
+    gone = {r["key"] for r, st in zip(todo, states) if st == "gone"}
+    print(f"  Links: {len(todo)} postings from job-search sites checked, {len(gone)} dead or expired dropped")
+    return gone
+
+
 def check_links(verbose: bool = False) -> dict:
     data = load_json(HERE / "data.json", {})
     roles = data.get("roles", [])
@@ -3859,8 +3888,9 @@ def write_html(reg: dict, current: list[dict]) -> None:
 def write_app_data(reg: dict, current: list[dict]) -> None:
     """docs/data.json — everything the installed app shows, as one small file."""
     roles = []
+    dead = dead_links(current)
     for r in current:
-        if not r.get("us", True) or _NEVER.search(r.get("title") or ""):
+        if not r.get("us", True) or _NEVER.search(r.get("title") or "") or r.get("key") in dead:
             continue
         c = reg.get(r.get("ck"), {})
         roles.append({

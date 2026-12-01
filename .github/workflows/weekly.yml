@@ -5,6 +5,10 @@ on:
     - cron: "17 11 * * 1"      # every Monday, 11:17 UTC (early morning in the US)
   workflow_dispatch:            # the "Run workflow" button
     inputs:
+      retry_biotech:
+        description: "Look again at every drug and biotech company whose careers page isn't read yet"
+        type: boolean
+        default: false
       careers_minutes:
         description: "Minutes for finding company careers pages"
         required: false
@@ -46,6 +50,7 @@ jobs:
           PYTHONUTF8: "1"
           RADAR_RESOLVE: "1600"
           RADAR_CAREERS_MIN: ${{ inputs.careers_minutes || '15' }}
+          RADAR_CAREERS_RETRY_BIO: ${{ inputs.retry_biotech && '1' || '' }}
           RADAR_GOOGLE: ${{ inputs.google || 'search' }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           JSEARCH_API_KEY: ${{ secrets.JSEARCH_API_KEY }}
