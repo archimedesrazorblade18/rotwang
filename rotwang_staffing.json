@@ -30,7 +30,8 @@
   },
   "Planet Pharma": {
    "url": "https://careers.planet-pharma.com/",
-   "search": "https://careers.planet-pharma.com/jm-ajax/get_listings/?search_keywords={q}"
+   "search": "https://careers.planet-pharma.com/jm-ajax/get_listings/?search_keywords={q}",
+   "sitemap": true
   },
   "Harnham": {
    "url": "https://www.harnham.com/job-search/",
@@ -49,7 +50,10 @@
    }
   },
   "Dexian": {
-   "url": "https://dexian.com/jobs/"
+   "url": "https://dexian.com/jobs/",
+   "sitemap": {
+    "skip": "test-do-not-use"
+   }
   },
   "Michael Page": {
    "url": "https://www.michaelpage.com/jobs",
@@ -63,7 +67,8 @@
   },
   "The Fountain Group": {
    "url": "https://www.thefountaingroup.com/search",
-   "search": "https://www.thefountaingroup.com/search?keywords={q}"
+   "search": "https://www.thefountaingroup.com/search?keywords={q}",
+   "sitemap": true
   },
   "Integrated Resources": {
    "url": "https://careers.irionline.com/job/",
@@ -71,52 +76,31 @@
   },
   "Proclinical": {
    "url": "https://www.proclinical.com/jobs",
-   "search": "https://www.proclinical.com/jobs?keywords={q}"
+   "search": "https://www.proclinical.com/jobs?keywords={q}",
+   "sitemap": true
   },
   "Real Staffing": {
-   "url": "https://www.realstaffing.com/en-us/find-a-job/all-jobs/"
+   "url": "https://www.realstaffing.com/en-us/find-a-job/all-jobs/",
+   "sitemap": {
+    "filter": "/en-us/"
+   }
   },
   "System One": {
    "url": "https://www.systemone.com/careers/"
   },
   "Randstad": {
-   "url": "https://www.randstadusa.com/jobs/",
-   "api": {
-    "method": "POST",
-    "url": "https://www.randstadusa.com/api/search/search-results",
-    "body": {
-     "data": {
-      "currentRoute": {
-       "path": "/jobs/:searchParams*",
-       "url": "/jobs/q-{q}/",
-       "isExact": true,
-       "params": {
-        "searchParams": "q-{q}"
-       },
-       "routeName": "search"
-      },
-      "currentLanguage": "en",
-      "searchParams": {
-       "isInternal": false,
-       "keyword": "{q}"
-      },
-      "cookies": {
-       "searchData": {
-        "originalLocation": "https://www.randstadusa.com/jobs/q-{q}/"
-       }
-      }
-     }
-    }
-   }
+   "url": "https://www.randstadusa.com/jobs/"
   },
   "Orbis Clinical": {
    "url": "https://stoneharborstaffing.com/jobs/"
   },
   "Hobson Prior": {
-   "url": "https://www.r-dpartners.com/jobs/"
+   "url": "https://www.r-dpartners.com/jobs/",
+   "sitemap": true
   },
   "Smith Arnold Partners": {
-   "url": "https://smitharnold.com/search-jobs/"
+   "url": "https://smitharnold.com/search-jobs/",
+   "sitemap": true
   },
   "Robert Half": {
    "url": "https://www.roberthalf.com/us/en/jobs",
@@ -129,136 +113,15 @@
    "url": "https://careers.penfieldsearch.com/"
   },
   "Advanced Clinical": {
-   "url": "https://careers.advancedclinical.com/jobs",
-   "api": {
-    "method": "POST",
-    "url": "https://careers.advancedclinical.com/graphql",
-    "body": {
-     "operationName": "searchJobs",
-     "variables": {
-      "hasPositionTitle": false,
-      "hasEmploymentType": false,
-      "hasJobCategory": false,
-      "hasClassificationType": false,
-      "hasGradeLevel": false,
-      "hasRecruiter": false,
-      "hasHiringManager": false,
-      "hasUserDefined1": false,
-      "hasUserDefined2": false,
-      "hasUserDefined3": false,
-      "hasUserDefined4": false,
-      "hasUserDefined5": false,
-      "hasUserDefined6": false,
-      "hasUserDefined7": false,
-      "hasUserDefined8": false,
-      "hasUserDefined9": false,
-      "hasUserDefined10": false,
-      "hasUserDefined11": false,
-      "hasUserDefined12": false,
-      "hasUserDefined13": false,
-      "hasUserDefined14": false,
-      "hasUserDefined15": false,
-      "hasUserDefined16": false,
-      "hasUserDefined17": false,
-      "hasUserDefined18": false,
-      "hasUserDefined19": false,
-      "hasUserDefined20": false,
-      "hasUserDefined21": false,
-      "hasUserDefined22": false,
-      "hasUserDefined23": false,
-      "hasUserDefined24": false,
-      "hasUserDefined25": false,
-      "hasUserDefined26": false,
-      "hasUserDefined27": false,
-      "hasUserDefined28": false,
-      "hasUserDefined29": false,
-      "hasUserDefined30": false,
-      "hasUserDefined31": false,
-      "hasUserDefined32": false,
-      "hasUserDefined33": false,
-      "hasUserDefined34": false,
-      "hasUserDefined35": false,
-      "hasUserDefined36": false,
-      "hasUserDefined37": false,
-      "hasUserDefined38": false,
-      "hasUserDefined39": false,
-      "hasUserDefined40": false,
-      "hasUserDefined41": false,
-      "hasUserDefined42": false,
-      "hasUserDefined43": false,
-      "hasUserDefined44": false,
-      "hasUserDefined45": false,
-      "hasUserDefinedBit1": false,
-      "hasUserDefinedDecimal1": false,
-      "hasUserDefinedDecimal2": false,
-      "hasUserDefinedDecimal3": false,
-      "hasUserDefinedDecimal4": false,
-      "hasUserDefinedDecimal5": false,
-      "hasUserDefinedDecimal6": false,
-      "hasUserDefinedDecimal7": false,
-      "hasUserDefinedDecimal8": false,
-      "hasUserDefinedDecimal9": false,
-      "hasUserDefinedDecimal10": false,
-      "hasUserDefinedDecimal11": false,
-      "hasUserDefinedDecimal12": false,
-      "hasUserDefinedDecimal13": false,
-      "hasUserDefinedDecimal14": false,
-      "hasUserDefinedDecimal15": false,
-      "hasUserDefinedDecimal16": false,
-      "hasUserDefinedDecimal17": false,
-      "hasUserDefinedDecimal18": false,
-      "hasUserDefinedDecimal19": false,
-      "hasUserDefinedDecimal20": false,
-      "hasUserDefinedDecimal21": false,
-      "hasUserDefinedDecimal22": false,
-      "hasUserDefinedDecimal23": false,
-      "hasUserDefinedDecimal24": false,
-      "hasUserDefinedDecimal25": false,
-      "hasUserDefinedDecimal50": false,
-      "hasUserDefinedDecimal51": false,
-      "hasUserDefinedSmallText1": false,
-      "hasUserDefinedSmallText2": false,
-      "hasUserDefinedSmallText3": false,
-      "hasUserDefinedSmallText4": false,
-      "hasUserDefinedSmallText5": false,
-      "hasUserDefinedMediumText1": false,
-      "hasUserDefinedMediumText2": false,
-      "hasUserDefinedMediumText3": false,
-      "hasUserDefinedMediumText4": false,
-      "hasUserDefinedMediumText5": false,
-      "hasUserDefinedLargeText1": false,
-      "hasUserDefinedLargeText2": false,
-      "hasUserDefinedLargeText3": false,
-      "hasUserDefinedLargeText4": false,
-      "hasUserDefinedLargeText5": false,
-      "hasCurrencyCode": false,
-      "hasNumPositionsOpen": false,
-      "hasSalaryRange": false,
-      "hasPrimaryLocation": false,
-      "query": "{q}",
-      "first": 50,
-      "start": 0,
-      "filters": {
-       "location": [],
-       "workplaceType": [],
-       "jobCategory": [],
-       "positionType": []
-      }
-     },
-     "extensions": {
-      "trustedDocument": {
-       "id": "search-jobs"
-      }
-     }
-    }
-   }
+   "url": "https://careers.advancedclinical.com/jobs"
   },
   "Barrington James": {
    "url": "https://careers.barringtonjames.com/"
   },
   "Zachary Piper": {
    "url": "https://careers.zacharypiper.com/",
-   "search": "https://careers.zacharypiper.com/api/requisitions/search?keywords={q}"
+   "search": "https://careers.zacharypiper.com/api/requisitions/search?keywords={q}",
+   "sitemap": true
   },
   "Piper Companies": {
    "url": "https://careers.pipercompanies.com/",
@@ -275,55 +138,38 @@
    "url": "https://jobs.burtchworks.com/s/"
   },
   "Yoh": {
-   "url": "https://jobs.yoh.com/"
+   "url": "https://jobs.yoh.com/",
+   "sitemap": true
   },
   "Hirewell": {
    "url": "https://www.hirewell.com/jobs"
   },
   "Meet Life Sciences": {
    "url": "https://www.meetlifesciences.com/job-search/",
-   "api": {
-    "method": "POST",
-    "url": "https://gateway.wearevennture.co.uk/job-search?local=uk&organisation=",
-    "items": "jobs",
-    "body": {
-     "queryString": "{q}",
-     "enableSpellCheck": true,
-     "userId": "{rand}",
-     "sessionId": "{rand}",
-     "location": {
-      "telecommute": 0,
-      "address": "",
-      "distanceInMiles": 0
-     },
-     "commute": null,
-     "histograms": [],
-     "sectors": [],
-     "customStringAttributes1": [],
-     "customStringAttributes2": [],
-     "customStringAttributes3": [],
-     "customStringAttributes4": [],
-     "pageSize": 100
-    }
-   }
+   "sitemap": true
   },
   "Phaidon International": {
    "url": "https://www.phaidoninternational.com/jobs"
   },
   "Jobot": {
-   "url": "https://jobot.com/search"
+   "url": "https://jobot.com/search",
+   "sitemap": true
   },
   "Motion Recruitment": {
    "url": "https://motionrecruitment.com/tech-jobs"
   },
   "Apex Systems": {
-   "url": "https://www.apexsystems.com/search-results-usa"
+   "url": "https://www.apexsystems.com/search-results-usa",
+   "sitemap": {
+    "filter": "_usa/"
+   }
   },
   "Solomon Page": {
    "url": "https://opportunities.solomonpage.com/",
    "api": {
     "url": "https://opportunities.solomonpage.com/api/jobs?v=2&f=m",
-    "all": true
+    "all": true,
+    "link": "https://opportunities.solomonpage.com/job/{id}"
    }
   },
   "Experis": {
@@ -356,57 +202,11 @@
   },
   "Nes Fircroft": {
    "url": "https://www.nesfircroft.com/job-search/",
-   "api": {
-    "method": "POST",
-    "url": "https://gateway.wearevennture.co.uk/job-search?local=uk&organisation=",
-    "items": "jobs",
-    "body": {
-     "queryString": "{q}",
-     "enableSpellCheck": true,
-     "userId": "{rand}",
-     "sessionId": "{rand}",
-     "location": {
-      "telecommute": 0,
-      "address": "",
-      "distanceInMiles": 0
-     },
-     "commute": null,
-     "histograms": [],
-     "sectors": [],
-     "customStringAttributes1": [],
-     "customStringAttributes2": [],
-     "customStringAttributes3": [],
-     "customStringAttributes4": [],
-     "pageSize": 100
-    }
-   }
+   "sitemap": true
   },
   "Warman O'Brien": {
    "url": "https://www.warmanobrien.com/job-search/",
-   "api": {
-    "method": "POST",
-    "url": "https://gateway.wearevennture.co.uk/job-search?local=uk&organisation=",
-    "items": "jobs",
-    "body": {
-     "queryString": "{q}",
-     "enableSpellCheck": true,
-     "userId": "{rand}",
-     "sessionId": "{rand}",
-     "location": {
-      "telecommute": 0,
-      "address": "",
-      "distanceInMiles": 0
-     },
-     "commute": null,
-     "histograms": [],
-     "sectors": [],
-     "customStringAttributes1": [],
-     "customStringAttributes2": [],
-     "customStringAttributes3": [],
-     "customStringAttributes4": [],
-     "pageSize": 100
-    }
-   }
+   "sitemap": true
   },
   "CyberCoders": {
    "url": "https://www.cybercoders.com/",
@@ -416,14 +216,38 @@
     "link": "https://www.cybercoders.com/{JobURL}",
     "type": "TaxTerm"
    }
+  },
+  "EPM Scientific": {
+   "url": "https://www.epmscientific.com/",
+   "sitemap": {
+    "filter": "/job/"
+   }
+  },
+  "Selby Jennings": {
+   "url": "https://www.selbyjennings.com/",
+   "sitemap": {
+    "filter": "/job/"
+   }
+  },
+  "Sci.bio": {
+   "url": "https://www.sci.bio/",
+   "sitemap": true
+  },
+  "Akkodis": {
+   "url": "https://www.akkodis.com/en-us",
+   "sitemap": {
+    "filter": "/en-us/"
+   }
+  },
+  "Klein Hersh": {
+   "url": "https://www.kleinhersh.com/",
+   "sitemap": true
   }
  },
  "name_only": [
   "Medix",
   "GForce Life Sciences",
   "Black Diamond Networks",
-  "EPM Scientific",
-  "Selby Jennings",
   "Kforce",
   "Russell Tobin",
   "Artech",
@@ -437,31 +261,23 @@
   "Sunrise Systems",
   "Katalyst Healthcares",
   "The Lotus Group",
-  "Klein Hersh",
   "US Tech Solutions",
   "Compunnel",
   "Collabera",
   "Adecco",
   "Hays",
-  "Akkodis",
-  "Astrix",
-  "Sci.bio"
+  "Astrix"
  ],
  "candidates": {
-  "EPM Scientific": "https://www.epmscientific.com/",
-  "Selby Jennings": "https://www.selbyjennings.com/",
   "Hays": "https://www.hays.com/en-us",
   "Medix": "https://medixteam.com/",
   "Kforce": "https://www.kforce.com/",
   "Astrix": "https://astrixinc.com/",
-  "Klein Hersh": "https://www.kleinhersh.com/",
-  "Akkodis": "https://www.akkodis.com/en-us",
   "Collabera": "https://collabera.com/",
   "Compunnel": "https://www.compunnel.com/",
   "Adecco": "https://www.adeccousa.com/",
   "GForce Life Sciences": "https://gforcelifesciences.com/",
   "Black Diamond Networks": "https://www.blackdiamondnetworks.com/",
-  "Sci.bio": "https://sci.bio/",
   "Clinical Professionals": "https://www.clinicalprofessionals.co.uk/"
  }
 }

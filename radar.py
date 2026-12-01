@@ -3579,18 +3579,24 @@ def _pick(item: dict, keys: list, want=None):
 
 def _feed_items(d):
     """The largest list of job-like records anywhere in a JSON answer."""
-    best = []
+    best, best_score = [], -1
     stack = [d]
     while stack:
         x = stack.pop()
         if isinstance(x, list):
             if x and all(isinstance(i, dict) for i in x[:5]) and any(_pick(i, _F_TITLE) for i in x[:5]):
-                if len(x) > len(best):
-                    best = x
+                jobish = any(_pick(i, _F_TITLE[:-1]) for i in x[:5])     # a real title key, not just "name"
+                score = len(x) + (100000 if jobish else 0)
+                if score > best_score:
+                    best, best_score = x, score
             stack.extend(i for i in x[:50] if isinstance(i, (dict, list)))
         elif isinstance(x, dict):
             stack.extend(v for v in x.values() if isinstance(v, (dict, list)))
     return best
+
+
+def loc_key(it: dict) -> str:
+    return _flat(_pick(it, _F_LOC)).lower()
 
 
 def _dig(d, path: str):
@@ -3674,7 +3680,8 @@ def staffing_api_jobs(reg: dict, prof: dict, verbose: bool = False) -> list[dict
                     link = urljoin(api.get("base") or site or url, str(v)) if isinstance(v, (str, int)) and str(v) else ""
                 if not link:
                     link = (api.get("fallback") or site).replace("{q}", quote_plus(term or title))
-                key = (title.lower(), link)
+                jid = _pick(it, ["id", "Id", "requisitionId", "jobId", "jobOrderId", "reference", "atsReference"])
+                key = ("id", str(jid)) if isinstance(jid, (str, int)) and str(jid) else (title.lower(), loc_key(it))
                 if key in seen:
                     continue
                 seen.add(key)
@@ -3698,6 +3705,53 @@ def staffing_api_jobs(reg: dict, prof: dict, verbose: bool = False) -> list[dict
             out += rows
             report.append(f"{name} {len(rows)}/{listed}" if ok else f"{name} unreachable")
     print(f"  Staffing feeds: {len(plans)} firms searched, {len(out)} candidates (kept/returned)")
+    print(f"    {', '.join(report)}")
+    return out
+
+
+def staffing_sitemap_jobs(reg: dict, prof: dict) -> list[dict]:
+    """Staffing firms that publish every open job in their sitemap (for
+    search engines): all listed job pages are taken, the ones whose title is
+    in the lane are opened for their details (a page that won't open keeps
+    the title from its address). Nothing depends on guessing a keyword."""
+    conf = load_json(STAFFING_FILE, {}).get("firms", {})
+    only = [x.lower() for x in os.getenv("RADAR_STAFF_ONLY", "").split(",") if x]
+    plans = [(n, f) for n, f in conf.items() if isinstance(f, dict) and f.get("sitemap")
+             and (not only or any(o in n.lower() for o in only))]
+    if not plans:
+        return []
+    firm_keys = {company_key(n) for n in list(conf) + _feed_firms()}
+
+    def one(plan):
+        name, f = plan
+        sm = f["sitemap"] if isinstance(f["sitemap"], dict) else {}
+        s = radar_session()
+        try:
+            urls = _sitemap_urls(s, f["url"], sm.get("maps"))
+        except Exception:
+            return name, 0, 0, []
+        jobs = [u for u in urls if _SITEMAP_JOB.search(u) and (not sm.get("filter") or re.search(sm["filter"], u, re.I))
+                and not (sm.get("skip") and re.search(sm["skip"], u, re.I))]
+        lane = [u for u in jobs if quant_title(_slug_title(u)) or strict_title(_slug_title(u)) or leadership_title(_slug_title(u))]
+        rows = []
+        for u in lane[:int(sm.get("open", 40))]:
+            d = _job_detail(s, u) if not sm.get("no_open") else {}
+            title = d.get("title") or _slug_title(u)
+            row = _engine_role(reg, prof, title, name, d.get("loc", ""), d.get("pay", ""), d.get("jtype", ""), u,
+                               d.get("posted", ""), d.get("body", ""),
+                               bool(d.get("remote")) or bool(re.search(r"\bremote\b", f"{title} {u} {d.get('loc', '')}", re.I)),
+                               "staffing site", "", firm_keys)
+            if row:
+                rows.append(row)
+            time.sleep(0.3)
+        return name, len(jobs), len(lane), rows
+
+    out, report = [], []
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for name, n_jobs, n_lane, rows in ex.map(one, plans):
+            out += rows
+            report.append(f"{name} {len(rows)}/{n_lane}/{n_jobs}")
+    print(f"  Staffing sitemaps: {len(plans)} firms, {len(out)} candidates (kept / lane titles / all jobs listed)")
     print(f"    {', '.join(report)}")
     return out
 
@@ -3764,7 +3818,8 @@ def staffing_jobs(reg: dict, prof: dict) -> list[dict]:
             report.append(f"{name} {len(rows)}" if ok else f"{name} unreachable")
     print(f"  Staffing sites: {len(plans)} firms searched, {len(out)} candidates")
     print(f"    {', '.join(report)}")
-    return out + staffing_api_jobs(reg, prof, verbose=bool(os.getenv("RADAR_DEBUG_API")))
+    return (out + staffing_api_jobs(reg, prof, verbose=bool(os.getenv("RADAR_DEBUG_API")))
+            + staffing_sitemap_jobs(reg, prof))
 
 
 def open_feeds(reg: dict, prof: dict) -> list[dict]:
