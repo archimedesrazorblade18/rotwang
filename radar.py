@@ -3741,7 +3741,7 @@ def staffing_sitemap_jobs(reg: dict, prof: dict) -> list[dict]:
                 and not (sm.get("skip") and re.search(sm["skip"], u, re.I))]
         lane = [u for u in jobs if quant_title(_slug_title(u)) or strict_title(_slug_title(u)) or leadership_title(_slug_title(u))]
         rows = []
-        for u in lane[:int(sm.get("open", 40))]:
+        for u in lane[:int(sm.get("open", 150))]:
             try:
                 d = _job_detail(s, u) if not sm.get("no_open") else {}
             except Exception:
