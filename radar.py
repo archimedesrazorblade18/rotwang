@@ -304,9 +304,25 @@ _US = re.compile(r"\b(remote|anywhere|united states|usa|u\.s\.|us\b|[A-Z]{2}\b, 
                  r"pennsylvania|illinois|washington|maryland|connecticut|florida|georgia)", re.I)
 
 
+_US_PLACE = re.compile(r"\b(united states|usa|u\.s\.|us\b|[A-Z]{2}\b, ?(us|usa)|"
+                       r"california|new york|boston|massachusetts|new jersey|north carolina|texas|"
+                       r"pennsylvania|illinois|washington|maryland|connecticut|florida|georgia)", re.I)
 _US_STATE = re.compile(
     r"(^|[,\s(])(AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|"
     r"NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)\b")
+
+
+_NON_US_PLACE = re.compile(
+    r"\b(europe|emea|apac|latam|uk|united kingdom|england|scotland|wales|ireland|london|cambridge,? uk|"
+    r"germany|deutschland|france|switzerland|schweiz|suisse|belgium|netherlands|spain|italy|poland|"
+    r"denmark|sweden|norway|finland|austria|india|china|japan|singapore|australia|canada|mexico|brazil|"
+    r"philippines|basel|zurich|munich|berlin|paris|dublin|madrid|milan|toronto|bangalore|bengaluru|"
+    r"hyderabad|chennai|pune|mumbai|trivandrum|intl)\b", re.I)
+
+
+def _abroad(title: str, location: str) -> bool:
+    """The title or place names a country outside the US, and the place doesn't name a US one."""
+    return bool(_NON_US_PLACE.search(f"{title} {location}")) and not (_US_PLACE.search(location) or _US_STATE.search(location))
 
 
 def us_or_remote(location: str) -> bool:
@@ -2388,7 +2404,7 @@ def apply_verdicts(rows: list[dict]) -> list[dict]:
             if "us_or_remote" in v:
                 # a reading can't overrule a plainly US location ("onsite Connecticut")
                 loc = (r.get("location") or "").strip()
-                r["us"] = bool(v["us_or_remote"]) or bool(loc and (_US.search(loc) or _US_STATE.search(loc)))
+                r["us"] = bool(v["us_or_remote"]) or bool(loc and (_US_PLACE.search(loc) or _US_STATE.search(loc)))
             r["why"] = v.get("why", "")
             r["seniority"] = v.get("seniority", "")
             if leadership_title(r["title"]) and _CORE_LEAD.search(r["title"] or ""):
@@ -4378,7 +4394,8 @@ def write_app_data(reg: dict, current: list[dict]) -> None:
     roles = []
     dead = dead_links(current)
     for r in current:
-        if not r.get("us", True) or _NEVER.search(r.get("title") or "") or r.get("key") in dead:
+        if (not r.get("us", True) or _NEVER.search(r.get("title") or "") or r.get("key") in dead
+                or _abroad(r.get("title") or "", r.get("location") or "")):
             continue
         c = reg.get(r.get("ck"), {})
         roles.append({
