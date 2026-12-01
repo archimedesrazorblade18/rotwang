@@ -13,6 +13,8 @@ import html as _html
 import json
 import re
 import socket
+import threading
+import time
 from urllib.parse import urljoin, urlparse, quote
 
 import rotwang as rw
@@ -26,14 +28,14 @@ T = (6, 15)
 
 _LEGAL = {"inc", "incorporated", "corp", "corporation", "co", "company", "ltd", "limited",
           "llc", "plc", "sa", "ag", "nv", "se", "bv", "gmbh", "holdings", "holding",
-          "group", "the", "lp", "de", "kk", "and"}
+          "group", "the", "lp", "de", "kk", "and", "public"}
 # Words that don't identify a company on their own
 _GENERIC = {"bio", "biosciences", "bioscience", "biotherapeutics", "therapeutics", "pharma",
             "pharmaceuticals", "pharmaceutical", "medical", "health", "healthcare", "labs",
             "laboratories", "laboratory", "diagnostics", "sciences", "science", "technologies",
             "technology", "biotech", "biologics", "oncology", "genomics", "international",
             "global", "us", "usa", "america", "americas", "systems", "solutions", "research",
-            "clinical", "medicines", "innovations", "partners", "services", "devices"}
+            "clinical", "medicines", "innovations", "partners", "services", "devices", "therapies"}
 _PARKED = re.compile(r"domain (is )?for sale|buy this domain|hugedomains|sedo\.com|dan\.com|"
                      r"godaddy\.com/domainsearch|parkingcrew|this domain (may be|is) for sale|"
                      r"afternic|domain has expired|namecheap", re.I)
@@ -41,7 +43,7 @@ _PARKED = re.compile(r"domain (is )?for sale|buy this domain|hugedomains|sedo\.c
 
 def words(name: str) -> list[str]:
     return [w for w in re.split(r"[^a-z0-9]+", (name or "").lower().replace("&", " "))
-            if w and w not in _LEGAL]
+            if len(w) > 1 and w not in _LEGAL]          # "S.A" leaves single letters
 
 
 def distinct(name: str) -> list[str]:
@@ -78,9 +80,11 @@ def domain_guesses(name: str) -> list[str]:
     if not ws:
         return []
     joined, first = "".join(ws), (ds[0] if ds else ws[0])
-    out = [f"{joined}.com", f"{'-'.join(ws)}.com"]
+    # The bare first word comes early (nektar.com, abivax.com): it used to sit
+    # eleventh and fall outside the ten addresses tried.
+    out = [f"{joined}.com", f"{first}.com", f"{'-'.join(ws)}.com"]
     if len(ws) > 1:
-        for suf in ("bio", "tx", "therapeutics", "pharma", "rx", "inc", "dx", "labs", ""):
+        for suf in ("bio", "tx", "therapeutics", "pharma", "rx", "inc", "dx", "labs"):
             out.append(f"{first}{suf}.com")
     out += [f"{joined}.bio", f"{first}.bio", f"{joined}.co", f"{first}.io"]
     seen, res = set(), []
@@ -124,9 +128,53 @@ def is_company_page(html: str, name: str, domain: str = "") -> bool:
     return bool(domain) and key[0] in domain.lower() and full_in_body
 
 
+_WIKI_H = {"User-Agent": "rotwang-radar/1.0 (https://github.com/archimedesrazorblade18/rotwang; "
+                         "weekly job search, one request at a time)", "Accept": "application/json"}
+_WIKI_LOCK = threading.Lock()
+
+
+def _wiki(s, url):
+    with _WIKI_LOCK:                              # Wikimedia asks for one request at a time
+        try:
+            r = s.get(url, headers=_WIKI_H, timeout=T)
+        except Exception:
+            r = None
+        time.sleep(0.3)
+    return r if r is not None and r.ok else None
+
+
+def wikidata_sites(s, name: str) -> list[str]:
+    """The official website Wikidata records for companies of this name."""
+    q = " ".join(words(name))
+    if not q:
+        return []
+    try:
+        r = _wiki(s, "https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json"
+                     f"&language=en&type=item&limit=4&search={quote(q)}")
+        ids = [x.get("id") for x in ((r.json() or {}).get("search") or [])] if r is not None else []
+        ids = [i for i in ids if i]
+        if not ids:
+            return []
+        r = _wiki(s, "https://www.wikidata.org/w/api.php?action=wbgetentities&format=json"
+                     f"&props=claims&ids={'|'.join(ids)}")
+        ents = ((r.json() or {}).get("entities") or {}) if r is not None else {}
+    except ValueError:
+        return []
+    out = []
+    for i in ids:
+        for cl in ((ents.get(i) or {}).get("claims") or {}).get("P856", []):
+            v = ((cl.get("mainsnak") or {}).get("datavalue") or {}).get("value")
+            h = (urlparse(v).hostname or "").lower().removeprefix("www.") if isinstance(v, str) else ""
+            if h and h not in out:
+                out.append(h)
+    return out
+
+
 def find_website(s, name: str):
     """(domain, homepage html) or (None, None). The name's own .com first, then
-    the domain Clearbit gives for exactly this name, then common patterns."""
+    the domain Clearbit gives for exactly this name, then the official website
+    Wikidata records, then common patterns. Every candidate must pass
+    is_company_page, so a namesake's site is never taken."""
     ws = words(name)
     primary = [f"{''.join(ws)}.com"] if ws else []
     clear = []
@@ -139,11 +187,15 @@ def find_website(s, name: str):
                     clear.append(d)
         except ValueError:
             pass
+    try:
+        wiki = wikidata_sites(s, name)
+    except Exception:
+        wiki = []
     cands = []
-    for d in primary + clear + domain_guesses(name):
+    for d in primary + clear + wiki[:3] + domain_guesses(name):
         if d not in cands:
             cands.append(d)
-    for i, d in enumerate(cands[:10]):
+    for i, d in enumerate(cands[:12]):
         if not _resolves(d):
             continue
         r = _get(s, f"https://{d}/") or _get(s, f"https://www.{d}/")
@@ -251,6 +303,13 @@ def detect(page: str, page_url: str = ""):
                 dom = re.search(r'["\']domain["\']\s*[:=]\s*["\']([a-z0-9.-]+\.[a-z]{2,})', t, re.I)
                 return ats, f"{tok}|{dom.group(1) if dom else ''}"
             return ats, tok
+    # Taleo Business Edition: readable through its RSS feed
+    tb = re.search(r"https?://([a-z0-9]+\.tbe\.taleo\.net)/([a-z0-9]+)/ats/[^\s\"'<>]*", t, re.I)
+    if tb:
+        org = re.search(r"[?&]org=([A-Za-z0-9_]+)", tb.group(0))
+        cws = re.search(r"[?&]cws=(\d+)", tb.group(0))
+        if org:
+            return "taleotbe", f"{tb.group(1).lower()}/{tb.group(2).lower()}|{org.group(1)}|{cws.group(1) if cws else '1'}"
     # JSON-LD job postings in the page itself
     if re.search(r'"@type"\s*:\s*"JobPosting"', t):
         return "jsonld", page_url
@@ -324,6 +383,8 @@ def find_careers(s, name: str, domain: str, home: str = ""):
         if re.search(r"404|not[-_ ]found", final, re.I) or re.search(r"page not found|404", _title(page)):
             continue
         hit = detect(final, final) or detect(page, final)
+        if hit and hit[0] == "icims" and jibe_host(s, final):
+            return {"careers": final, "ats": "jibe", "token": jibe_host(s, final)}
         if hit and not hit[0].startswith("unread"):
             return {"careers": final, "ats": hit[0], "token": hit[1]}
         if hit:
@@ -358,6 +419,10 @@ def find_system(s, url: str):
     if r is None:
         return None
     hit = detect(r.text, r.url)
+    if hit and hit[0] == "icims":
+        j = jibe_host(s, r.url)
+        if j:
+            return "jibe", j, r.url
     if hit and not hit[0].startswith("unread"):
         return hit[0], hit[1], r.url
     own = (urlparse(r.url).hostname or "").removeprefix("www.")
@@ -915,7 +980,71 @@ def read_sfxml(s, name, tok):
     return out, True
 
 
-READERS = {"bamboohr": read_bamboohr, "breezy": read_breezy, "pinpoint": read_pinpoint,
+def read_jibe(s, name, host):
+    """iCIMS career sites built on Jibe (careers.<company>.com/jobs): the page
+    loads its jobs from /api/jobs on the same site. The iCIMS host behind it
+    may sit behind a human-verification wall; this site usually doesn't."""
+    out, total, page = [], None, 1
+    while page <= 15:
+        r = _get(s, f"https://{host}/api/jobs?page={page}&sortBy=posted_date&descending=true&internal=false", True)
+        if r is None:
+            return out, page > 1
+        try:
+            d = r.json() or {}
+        except ValueError:
+            return out, page > 1
+        jobs = d.get("jobs") or []
+        total = d.get("totalCount", total)
+        for j in jobs:
+            j = j.get("data") or j
+            loc = j.get("full_location") or j.get("short_location") or ", ".join(
+                v for v in [j.get("city"), j.get("state")] if v)
+            slug = j.get("slug") or j.get("req_id")
+            body = re.sub(r"<[^>]+>", " ", j.get("description") or "")
+            out.append(_role(name, "iCIMS", j.get("title"), f"https://{host}/jobs/{slug}?lang=en-us",
+                             loc, j.get("employment_type") or "", bool(j.get("location_type") == "REMOTE"),
+                             j.get("posted_date") or j.get("create_date") or "", body[:4000]))
+        if not jobs or (total is not None and len(out) >= int(total)):
+            break
+        page += 1
+    return out, True
+
+
+def jibe_host(s, page_url: str):
+    """The Jibe site behind an iCIMS careers page, if there is one."""
+    host = (urlparse(page_url or "").hostname or "").lower()
+    if not host or host.endswith("icims.com"):
+        return None
+    r = _get(s, f"https://{host}/api/jobs?page=1", True)
+    try:
+        d = r.json() if r is not None else None
+    except ValueError:
+        return None
+    return host if isinstance(d, dict) and isinstance(d.get("jobs"), list) and "totalCount" in d else None
+
+
+def read_taleo_tbe(s, name, tok):
+    """Taleo Business Edition (xxx.tbe.taleo.net): every careers site there
+    publishes an RSS feed of its open jobs."""
+    base, org, cws = (tok.split("|") + ["", "1"])[:3]
+    r = _get(s, f"https://{base}/ats/servlet/Rss?org={org}&cws={cws or '1'}")
+    if r is None or "<rss" not in r.text[:2000]:
+        return [], False
+    out = []
+    for item in re.findall(r"<item>(.*?)</item>", r.text, re.S):
+        def tag(n):
+            m = re.search(rf"<{n}>(.*?)</{n}>", item, re.S)
+            v = m.group(1) if m else ""
+            v = re.sub(r"^<!\[CDATA\[|\]\]>$", "", v.strip())
+            return _html.unescape(v)
+        body = re.sub(r"<[^>]+>", " ", tag("description"))
+        loc = tag("taleo:location") or tag("taleo:city")
+        out.append(_role(name, "Taleo", tag("title"), tag("link"), loc, "",
+                         "remote" in f"{tag('title')} {loc}".lower(), "", body[:4000]))
+    return out, True
+
+
+READERS = {"bamboohr": read_bamboohr, "jibe": read_jibe, "taleotbe": read_taleo_tbe, "breezy": read_breezy, "pinpoint": read_pinpoint,
            "teamtailor": read_teamtailor, "jazzhr": read_jazzhr, "jobvite": read_jobvite,
            "rippling": read_rippling, "icims": read_icims, "ukg": read_ukg, "oracle": read_oracle,
            "eightfold": read_eightfold, "adp": read_adp, "jsonld": read_jsonld,

@@ -1607,7 +1607,9 @@ def _careers_todo(reg: dict) -> list[str]:
     return todo
 
 
-RECHECK_SYSTEMS = {"phenom", "successfactors"}      # systems that became readable on 26 Nov 2026
+# Systems that became readable: Phenom and SuccessFactors on 26 Nov 2026;
+# iCIMS sites built on Jibe and Taleo Business Edition on 1 Dec 2026.
+RECHECK_SYSTEMS = {"phenom", "successfactors", "icims", "taleo"}
 
 
 def recheck_systems(reg: dict, verbose: bool = False) -> int:
@@ -1621,7 +1623,7 @@ def recheck_systems(reg: dict, verbose: bool = False) -> int:
         return 0
     s = requests.Session()
     s.mount("https://", HTTPAdapter(pool_maxsize=20, max_retries=0))
-    print(f"  Re-checking {len(todo)} careers sites on Phenom and SuccessFactors…")
+    print(f"  Re-checking {len(todo)} careers sites on systems ROTWANG has learned to read…")
     added = 0
 
     def one(c):
