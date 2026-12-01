@@ -31,8 +31,12 @@ SEARCH_SEL = ", ".join([
     'input[placeholder*="keyword" i]', 'input[placeholder*="search" i]', 'input[placeholder*="title" i]',
     'input[placeholder*="skill" i]', 'input[aria-label*="search" i]', 'input[aria-label*="keyword" i]',
     'input[id*="keyword" i]', 'input[id*="search" i]', 'input[id*="query" i]'])
-BLOCK = re.compile(r"just a moment|attention required|access denied|verify you are human|captcha|"
-                   r"challenges\.cloudflare\.com|cf-turnstile|are you a robot|request blocked", re.I)
+# A real wall: the page title says so, or a challenge page stands in for the site.
+# (Many sites load Google reCAPTCHA only for their contact forms; that is no wall.)
+BLOCK_TITLE = re.compile(r"just a moment|attention required|access denied|verify you are human|are you a robot|"
+                         r"request blocked|security check|captcha", re.I)
+BLOCK_PAGE = re.compile(r"cdn-cgi/challenge-platform|cf-chl-|cf-turnstile|/_Incapsula_Resource|px-captcha|"
+                        r"geo\.captcha-delivery\.com|hcaptcha\.com/1/api", re.I)
 JOBS_NAV = re.compile(r"^\s*(find (a )?jobs?|search (all )?jobs|job search|jobs|current (jobs|openings|vacancies)|"
                       r"open (positions|roles|jobs)|view (all )?jobs|opportunities|browse jobs|vacancies)\s*$", re.I)
 URL_TRIES = ["?keywords={q}", "?keyword={q}", "?q={q}", "?s={q}", "?search={q}", "?query={q}", "?kw={q}",
@@ -150,9 +154,11 @@ async def one(browser, name, url):
         except Exception:
             pass
         html = await body_text(page)
-        if BLOCK.search(html[:60000]) or (resp and resp.status in (403, 429)):
+        ttl = await page.title()
+        wall = BLOCK_TITLE.search(ttl or "") or (BLOCK_PAGE.search(html[:80000]) and len(await links(page)) < 3)
+        if wall or (resp and resp.status in (403, 429)):
             rec["blocked"] = True
-            rec["why"] = (BLOCK.search(html[:60000]) or [f"HTTP {resp.status if resp else '?'}"])[0]
+            rec["why"] = (wall.group(0) if hasattr(wall, "group") else f"HTTP {resp.status if resp else '?'} / challenge page")
             return rec
         await dismiss(page)
         rec["title"] = (await page.title())[:80]
