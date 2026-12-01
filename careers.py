@@ -309,7 +309,8 @@ def detect(page: str, page_url: str = ""):
         org = re.search(r"[?&]org=([A-Za-z0-9_]+)", tb.group(0))
         cws = re.search(r"[?&]cws=(\d+)", tb.group(0))
         if org:
-            return "taleotbe", f"{tb.group(1).lower()}/{tb.group(2).lower()}|{org.group(1)}|{cws.group(1) if cws else '1'}"
+            host = re.sub(r"^static", "", tb.group(1).lower())      # staticphg.tbe… serves files only
+            return "taleotbe", f"{host}/{tb.group(2).lower()}|{org.group(1)}|{cws.group(1) if cws else '1'}"
     # JSON-LD job postings in the page itself
     if re.search(r'"@type"\s*:\s*"JobPosting"', t):
         return "jsonld", page_url
@@ -338,7 +339,9 @@ _SKIP_HREF = re.compile(r"\.(pdf|jpg|png|svg|zip|docx?)$|^mailto:|^tel:|linkedin
 
 
 def _links(page: str, base: str):
-    for m in re.finditer(r"<a\b[^>]*href=[\"']([^\"'#]+)[\"'][^>]*>(.*?)</a>", page or "", re.I | re.S):
+    # Menus kept as JSON inside the page escape their quotes and slashes
+    page = (page or "").replace('\\"', '"').replace("\\/", "/")
+    for m in re.finditer(r"<a\b[^>]*href=[\"']([^\"'#]+)[\"'][^>]*>(.*?)</a>", page, re.I | re.S):
         href, label = m.group(1).strip(), re.sub(r"<[^>]+>", " ", m.group(2))
         if _SKIP_HREF.search(href):
             continue
@@ -363,14 +366,15 @@ def find_careers(s, name: str, domain: str, home: str = ""):
             if url not in cands:
                 cands.append(url)
     for p in ("careers", "careers/", "company/careers", "about/careers", "about-us/careers",
-              "join-us", "jobs", "careers/open-positions"):
+              "join-us", "jobs", "careers/open-positions", "join-us/careers", "careers/job-openings",
+              "careers/open-roles", "work-with-us"):
         u = urljoin(base, p)
         if u not in cands:
             cands.append(u)
     found_page, unread = None, None
     tried = 0
     for url in cands:
-        if tried >= 6:
+        if tried >= 8:
             break
         tried += 1
         hit = detect(url, url)                    # the link itself may be the system
