@@ -3486,13 +3486,181 @@ def _job_detail(s, url: str) -> dict:
     return {"body": t[:4000]}
 
 
+# Field names that job feeds use, most common first
+_F_TITLE = ["title", "jobTitle", "job_title", "JobTitle", "positionTitle", "PositionTitle", "post_title",
+            "displayTitle", "jobName", "name"]
+_F_LINK = ["detailsUrl", "jobUrl", "JobURL", "url", "Url", "link", "href", "permalink", "canonicalUrl",
+           "jobDetailsUrl", "applyUrl", "slug", "path"]
+_F_LOC = ["location", "Location", "workAddress", "full_location", "displayLocation", "jobLocation", "locations",
+          "city", "City", "CityState", "primaryLocation"]
+_F_TYPE = ["employmentType", "jobType", "jobtype", "JobType", "type", "TaxTerm", "jobTypes", "positionType",
+           "contractType", "employment_type"]
+_F_PAY = ["payRate", "salaryText", "rate", "pay", "salary", "compensation", "Salary"]
+_F_POSTED = ["postedDate", "datePosted", "DatePost", "postDate", "posted", "added", "createdDate", "created",
+             "date", "publishedDate"]
+_F_DESC = ["description", "Description", "descriptionHTML", "descriptionHtml", "ShortDescription", "searchSnippet",
+           "summary", "jobDescription", "teaser", "snippet"]
+
+
+def _flat(v) -> str:
+    """A feed value as plain text: places joined, lists shortened, markup removed."""
+    if v is None:
+        return ""
+    if isinstance(v, dict):
+        parts = [v.get(k) for k in ("city", "City", "locality", "addressLocality", "state", "State", "region",
+                                    "stateCode", "addressRegion", "country", "name", "displayName", "value", "text")]
+        return ", ".join(dict.fromkeys(str(x) for x in parts if isinstance(x, (str, int)) and str(x).strip()))
+    if isinstance(v, list):
+        return "; ".join(x for x in (_flat(i) for i in v[:4]) if x)
+    t = str(v)
+    if "<" in t and ">" in t:
+        import html as _h
+        t = _h.unescape(re.sub(r"<[^>]+>", " ", t))
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def _pick(item: dict, keys: list, want=None):
+    low = {str(k).lower(): k for k in item}
+    for k in keys:
+        if k.lower() in low:
+            v = item[low[k.lower()]]
+            if v not in (None, "", [], {}):
+                return v
+    return want
+
+
+def _feed_items(d):
+    """The largest list of job-like records anywhere in a JSON answer."""
+    best = []
+    stack = [d]
+    while stack:
+        x = stack.pop()
+        if isinstance(x, list):
+            if x and all(isinstance(i, dict) for i in x[:5]) and any(_pick(i, _F_TITLE) for i in x[:5]):
+                if len(x) > len(best):
+                    best = x
+            stack.extend(i for i in x[:50] if isinstance(i, (dict, list)))
+        elif isinstance(x, dict):
+            stack.extend(v for v in x.values() if isinstance(v, (dict, list)))
+    return best
+
+
+def _dig(d, path: str):
+    for part in [p for p in (path or "").split(".") if p]:
+        d = d.get(part) if isinstance(d, dict) else (d[int(part)] if isinstance(d, list) and part.isdigit() and int(part) < len(d) else None)
+    return d
+
+
+def staffing_api_jobs(reg: dict, prof: dict, verbose: bool = False) -> list[dict]:
+    """Staffing firms whose job search runs on a data feed behind the page
+    (found with discover.py): each keyword goes to the feed the way the
+    site's own search box sends it, and every job that comes back is kept
+    if its title is in the lane. Firms set "all": true publish every open
+    job in one feed and are read whole."""
+    conf = load_json(STAFFING_FILE, {}).get("firms", {})
+    only = [x.lower() for x in os.getenv("RADAR_STAFF_ONLY", "").split(",") if x]
+    plans = [(n, f) for n, f in conf.items() if isinstance(f, dict) and f.get("api")
+             and (not only or any(o in n.lower() for o in only))]
+    if not plans:
+        return []
+    firm_keys = {company_key(n) for n in list(conf) + _feed_firms()}
+    from urllib.parse import quote_plus, urljoin, urlparse
+
+    def one(plan):
+        name, f = plan
+        api = f["api"]
+        s = radar_session()
+        site = f.get("url") or ""
+        origin = "{0.scheme}://{0.netloc}".format(urlparse(site)) if site else ""
+        hdr = dict(careers.UA)
+        hdr.update({"Accept": "application/json, text/plain, */*"})
+        if origin:
+            hdr.update({"Origin": origin, "Referer": site})
+        hdr.update(api.get("headers") or {})
+        terms = [""] if api.get("all") else STAFF_TERMS
+        seen, rows, listed, calls, ok = set(), [], 0, 0, 0
+        for term in terms:
+            url = api["url"].replace("{q}", quote_plus(term))
+            body = api.get("body")
+            if isinstance(body, (dict, list)):
+                body = json.dumps(body)
+            if body:
+                body = body.replace("{q}", json.dumps(term)[1:-1]).replace("{rand}", os.urandom(16).hex())
+            try:
+                if api.get("method", "GET").upper() == "POST":
+                    r = s.post(url, data=(body or "").encode(), timeout=(8, 40),
+                               headers={**hdr, "Content-Type": api.get("content_type", "application/json")})
+                else:
+                    r = s.get(url, headers=hdr, timeout=(8, 40))
+            except Exception:
+                continue
+            calls += 1
+            if not r.ok:
+                continue
+            try:
+                d = r.json()
+            except ValueError:
+                continue
+            ok += 1
+            items = _dig(d, api["items"]) if api.get("items") else _feed_items(d)
+            if not isinstance(items, list):
+                items = []
+            listed += len(items)
+            if verbose and items and term in ("", STAFF_TERMS[0], STAFF_TERMS[1]):
+                print(f"      {name} [{term or 'all'}] {len(items)} items; first: "
+                      + json.dumps({k: (str(v)[:70]) for k, v in list(items[0].items())[:30]})[:1400])
+            for it in items:
+                if not isinstance(it, dict):
+                    continue
+                title = _flat(_pick(it, [api["title"]] if api.get("title") else _F_TITLE))
+                if not title:
+                    continue
+                link = ""
+                if api.get("link"):
+                    try:
+                        link = api["link"].format(**{k: v for k, v in it.items() if isinstance(v, (str, int))})
+                    except (KeyError, IndexError, ValueError):
+                        link = ""
+                if not link:
+                    v = _pick(it, _F_LINK)
+                    link = urljoin(api.get("base") or site or url, str(v)) if isinstance(v, (str, int)) and str(v) else ""
+                if not link:
+                    link = (api.get("fallback") or site).replace("{q}", quote_plus(term or title))
+                key = (title.lower(), link)
+                if key in seen:
+                    continue
+                seen.add(key)
+                loc = _flat(_pick(it, [api["loc"]] if api.get("loc") else _F_LOC))
+                jtype = _flat(_pick(it, [api["type"]] if api.get("type") else _F_TYPE))
+                pay = _flat(_pick(it, _F_PAY))
+                posted = _flat(_pick(it, _F_POSTED))[:10]
+                desc = _flat(_pick(it, [api["desc"]] if api.get("desc") else _F_DESC))
+                remote = bool(re.search(r"\bremote\b", f"{title} {loc} {_flat(_pick(it, ['remote', 'isRemote', 'workRemote', 'remoteWorking', 'workplaceType']))}", re.I)) \
+                    or _pick(it, ["isRemote", "workRemote", "remote"]) is True
+                row = _engine_role(reg, prof, title, name, loc, pay, jtype, link, posted, desc, remote,
+                                   "staffing site", "", firm_keys)
+                if row:
+                    rows.append(row)
+            time.sleep(0.3)
+        return name, calls, ok, listed, rows
+
+    out, report = [], []
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        for name, calls, ok, listed, rows in ex.map(one, plans):
+            out += rows
+            report.append(f"{name} {len(rows)}/{listed}" if ok else f"{name} unreachable")
+    print(f"  Staffing feeds: {len(plans)} firms searched, {len(out)} candidates (kept/returned)")
+    print(f"    {', '.join(report)}")
+    return out
+
+
 def staffing_jobs(reg: dict, prof: dict) -> list[dict]:
     """Staffing firms' own job search, word by word (biostatistics,
     programming, AI): the matching jobs, each opened to read the posting."""
     conf = load_json(STAFFING_FILE, {}).get("firms", {})
-    plans = [(n, f["search"]) for n, f in conf.items() if isinstance(f, dict) and f.get("search")]
-    if not plans:
-        return []
+    only = [x.lower() for x in os.getenv("RADAR_STAFF_ONLY", "").split(",") if x]
+    plans = [(n, f["search"]) for n, f in conf.items() if isinstance(f, dict) and f.get("search")
+             and (not only or any(o in n.lower() for o in only))]
     firm_keys = {company_key(n) for n in list(conf) + _feed_firms()}
     from urllib.parse import quote_plus, urlparse
 
@@ -3514,7 +3682,8 @@ def staffing_jobs(reg: dict, prof: dict) -> list[dict]:
             page = r.text
             if page.lstrip().startswith("{"):        # WordPress job boards answer with JSON holding the list
                 try:
-                    page = r.json().get("html") or ""
+                    jj = r.json()
+                    page = jj.get("html") or jj.get("template") or "" if isinstance(jj, dict) else ""
                 except ValueError:
                     pass
             for u, label in careers._links(page, r.url):
@@ -3547,7 +3716,7 @@ def staffing_jobs(reg: dict, prof: dict) -> list[dict]:
             report.append(f"{name} {len(rows)}" if ok else f"{name} unreachable")
     print(f"  Staffing sites: {len(plans)} firms searched, {len(out)} candidates")
     print(f"    {', '.join(report)}")
-    return out
+    return out + staffing_api_jobs(reg, prof, verbose=bool(os.getenv("RADAR_DEBUG_API")))
 
 
 def open_feeds(reg: dict, prof: dict) -> list[dict]:
@@ -4324,6 +4493,10 @@ def main() -> int:
             staffing_scan()
         staffing_systems(reg, verbose=True)
         return 0
+    if a.engine_test and ":" in a.engine_test:
+        a.engine_test, _, only = a.engine_test.partition(":")
+        os.environ["RADAR_STAFF_ONLY"] = only
+        os.environ["RADAR_DEBUG_API"] = "1"
     if a.engine_test:
         global JSEARCH_PER_RUN
         JSEARCH_PER_RUN = int(os.getenv("RADAR_TEST_SEARCHES", "3"))
@@ -4335,7 +4508,7 @@ def main() -> int:
             global CONTRACT_QUERIES, TECH_CONTRACT_QUERIES, ENERGY_CONTRACT_QUERIES
             CONTRACT_QUERIES, TECH_CONTRACT_QUERIES, ENERGY_CONTRACT_QUERIES = CONTRACT_QUERIES[:3], [], []
         rows = fn(reg, prof)
-        for r in rows[:25]:
+        for r in rows[:80]:
             print(f"    {'C' if r.get('contract') else '-'} {str(r.get('hourly') or ''):>4} "
                   f"{r['title'][:55]:55} | {r.get('company', '')[:24]:24} | {r.get('source', '')[-28:]}")
         bodies = [len(r.get("body") or "") for r in rows]
