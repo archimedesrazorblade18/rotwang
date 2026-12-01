@@ -1997,7 +1997,7 @@
   "token": "https://avenuetx.com/contact-us/careers/",
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
-  "fails": 0,
+  "fails": 1,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -4043,7 +4043,7 @@
    "ctgov",
    "curated"
   ],
-  "status": "stale",
+  "status": "watching",
   "trials": 4,
   "ticker": "CYTK",
   "added": "2026-09-26",
@@ -4058,7 +4058,7 @@
   "token": "cytokinetics",
   "resolved": "2026-12-01",
   "verified": "2026-12-01",
-  "fails": 3
+  "fails": 1
  },
  "cytomedtherapeutics": {
   "name": "CytoMed Therapeutics",
@@ -5304,7 +5304,7 @@
   "resolved": "2026-09-26",
   "fails": 0,
   "swept": "2026-12-01",
-  "open": 6,
+  "open": 5,
   "verified": "2026-09-26",
   "sectors": [
    "pharma",
@@ -8120,7 +8120,7 @@
    "sec",
    "ctgov"
   ],
-  "status": "watching",
+  "status": "stale",
   "trials": 4,
   "ticker": "MLTX",
   "added": "2026-09-26",
@@ -8138,7 +8138,7 @@
   "token": "https://moonlaketx.com/careers",
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
-  "fails": 2,
+  "fails": 3,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -8165,7 +8165,7 @@
   "token": "https://www.mustangbio.com/careers/",
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
-  "fails": 0,
+  "fails": 1,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -11466,7 +11466,7 @@
   "token": "https://shuttlepharma.com/about-us/",
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
-  "fails": 1,
+  "fails": 0,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -24802,7 +24802,7 @@
   "token": "https://manage.wn.com/employment/?from=https://wn.com/Tanabe",
   "resolved": "2026-12-01",
   "verified": "2026-12-01",
-  "fails": 2,
+  "fails": 0,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -44107,7 +44107,7 @@
   "token": "https://www.innocarepharma.com/career",
   "resolved": "2026-12-01",
   "verified": "2026-12-01",
-  "fails": 0,
+  "fails": 1,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -49017,7 +49017,7 @@
   "token": "https://www.lgchem.com:443/main/index",
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
-  "fails": 0,
+  "fails": 1,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -53031,7 +53031,9 @@
   "resolved": "2026-12-01",
   "verified": "2026-12-01",
   "fails": 0,
-  "found_by": "careers page"
+  "found_by": "careers page",
+  "swept": "2026-12-01",
+  "open": 0
  },
  "ibaprotontherapy": {
   "name": "IBA Proton Therapy",
@@ -85486,7 +85488,9 @@
   "resolved": "2026-11-26",
   "verified": "2026-11-26",
   "fails": 0,
-  "found_by": "careers page"
+  "found_by": "careers page",
+  "swept": "2026-12-01",
+  "open": 0
  },
  "shofudental": {
   "name": "Shofu Dental",
@@ -88334,7 +88338,9 @@
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
   "fails": 0,
-  "found_by": "careers page"
+  "found_by": "careers page",
+  "swept": "2026-12-01",
+  "open": 3
  },
  "reveallasers": {
   "name": "Reveal Lasers",
@@ -91303,7 +91309,9 @@
   "resolved": "2026-11-26",
   "verified": "2026-11-26",
   "fails": 0,
-  "found_by": "careers page"
+  "found_by": "careers page",
+  "swept": "2026-12-01",
+  "open": 0
  },
  "shanghaiheartcaremedicaltechnology": {
   "name": "Shanghai Heartcare Medical Technology",
@@ -92185,7 +92193,7 @@
   "token": "https://ivybiomedical.com/careers.html",
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
-  "fails": 1,
+  "fails": 2,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -92563,7 +92571,7 @@
   "token": "https://lnkbiomed.com/m61.php",
   "resolved": "2026-11-26",
   "verified": "2026-11-26",
-  "fails": 1,
+  "fails": 2,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -94339,7 +94347,7 @@
   "token": "https://hardydiagnostics.com/job-openings",
   "resolved": "2026-12-01",
   "verified": "2026-12-01",
-  "fails": 1,
+  "fails": 0,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -113261,7 +113269,7 @@
   "token": "https://www.lincotek.com/group/work-with-us/",
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
-  "fails": 1,
+  "fails": 0,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -135655,7 +135663,7 @@
   "sources": [
    "fda"
   ],
-  "status": "watching",
+  "status": "stale",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -135673,7 +135681,7 @@
   "token": "https://iaidonline.org/careers",
   "resolved": "2026-11-26",
   "verified": "2026-11-26",
-  "fails": 2,
+  "fails": 3,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -168961,7 +168969,7 @@
   "fails": 0,
   "found_by": "careers page",
   "swept": "2026-12-01",
-  "open": 3
+  "open": 0
  },
  "veranexswitzerland": {
   "name": "Veranex Switzerland",
@@ -206399,16 +206407,18 @@
  "scibio": {
   "name": "Sci.bio",
   "sources": [
-   "curated"
+   "curated",
+   "feed"
   ],
-  "status": "none",
+  "status": "feed",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
   "sectors": [
    "agency"
   ],
-  "checked": "2026-11-30"
+  "checked": "2026-11-30",
+  "staff_checked": "2026-12-01"
  },
  "medix": {
   "name": "Medix",
@@ -206509,16 +206519,18 @@
  "epmscientific": {
   "name": "EPM Scientific",
   "sources": [
-   "curated"
+   "curated",
+   "feed"
   ],
-  "status": "none",
+  "status": "feed",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
   "sectors": [
    "agency"
   ],
-  "checked": "2026-11-30"
+  "checked": "2026-11-30",
+  "staff_checked": "2026-12-01"
  },
  "barringtonjames": {
   "name": "Barrington James",
@@ -206641,16 +206653,18 @@
  "kleinhersh": {
   "name": "Klein Hersh",
   "sources": [
-   "curated"
+   "curated",
+   "feed"
   ],
-  "status": "none",
+  "status": "feed",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
   "sectors": [
    "agency"
   ],
-  "checked": "2026-11-30"
+  "checked": "2026-11-30",
+  "staff_checked": "2026-12-01"
  },
  "sterlinglifesciences": {
   "name": "Sterling Life Sciences",
@@ -206950,7 +206964,8 @@
   "sectors": [
    "agency"
   ],
-  "checked": "2026-11-19"
+  "checked": "2026-11-19",
+  "staff_checked": "2026-12-01"
  },
  "lorien": {
   "name": "Lorien",
@@ -207417,7 +207432,8 @@
    "agency",
    "tech"
   ],
-  "checked": "2026-11-19"
+  "checked": "2026-11-19",
+  "staff_checked": "2026-12-01"
  },
  "aequor": {
   "name": "Aequor",
@@ -207638,9 +207654,10 @@
  "selbyjennings": {
   "name": "Selby Jennings",
   "sources": [
-   "curated"
+   "curated",
+   "feed"
   ],
-  "status": "none",
+  "status": "feed",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -207648,7 +207665,8 @@
    "agency",
    "energy"
   ],
-  "checked": "2026-11-30"
+  "checked": "2026-11-30",
+  "staff_checked": "2026-12-01"
  },
  "oxfordglobalresources": {
   "name": "Oxford Global Resources",
@@ -218908,16 +218926,18 @@
  "nesfircroft": {
   "name": "NES Fircroft",
   "sources": [
-   "curated"
+   "curated",
+   "feed"
   ],
-  "status": "none",
+  "status": "feed",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-16",
   "sectors": [
    "energy"
   ],
-  "checked": "2026-11-25"
+  "checked": "2026-11-25",
+  "staff_checked": "2026-12-01"
  },
  "airswift": {
   "name": "Airswift",
@@ -219709,7 +219729,7 @@
   "token": "https://moleculight.com/careers/",
   "resolved": "2026-11-26",
   "verified": "2026-11-26",
-  "fails": 0,
+  "fails": 1,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -227939,7 +227959,7 @@
   "verified": "2026-11-25",
   "fails": 0,
   "swept": "2026-12-01",
-  "open": 26
+  "open": 25
  },
  "block": {
   "name": "Block",
@@ -228753,7 +228773,7 @@
   "verified": "2026-11-25",
   "fails": 0,
   "swept": "2026-12-01",
-  "open": 13
+  "open": 12
  },
  "crowdstrike": {
   "name": "CrowdStrike",
@@ -228802,7 +228822,7 @@
   "verified": "2026-11-25",
   "fails": 0,
   "swept": "2026-12-01",
-  "open": 15
+  "open": 16
  },
  "fastly": {
   "name": "Fastly",
@@ -230658,7 +230678,7 @@
   "verified": "2026-11-25",
   "fails": 0,
   "swept": "2026-12-01",
-  "open": 7
+  "open": 6
  },
  "rippling": {
   "name": "Rippling",
@@ -231072,7 +231092,7 @@
   "verified": "2026-11-25",
   "fails": 0,
   "swept": "2026-12-01",
-  "open": 37
+  "open": 38
  },
  "benchling": {
   "name": "Benchling",
@@ -232027,7 +232047,7 @@
   "sources": [
    "curated"
   ],
-  "status": "watching",
+  "status": "stale",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-25",
@@ -232039,7 +232059,7 @@
   "token": "ateam",
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
-  "fails": 2,
+  "fails": 3,
   "swept": "2026-12-01",
   "open": 0
  },
@@ -233806,7 +233826,7 @@
   "verified": "2026-11-25",
   "fails": 0,
   "swept": "2026-12-01",
-  "open": 11
+  "open": 10
  },
  "datatonic": {
   "name": "Datatonic",
@@ -234255,7 +234275,7 @@
   "careers": "https://careers.teksystems.com/us/en",
   "careers_system": "phenom",
   "swept": "2026-12-01",
-  "open": 0
+  "open": 2
  },
  "randstaddigital": {
   "name": "Randstad Digital",
@@ -234274,16 +234294,18 @@
  "akkodis": {
   "name": "Akkodis",
   "sources": [
-   "curated"
+   "curated",
+   "feed"
   ],
-  "status": "none",
+  "status": "feed",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-25",
   "sectors": [
    "tech"
   ],
-  "checked": "2026-11-25"
+  "checked": "2026-11-25",
+  "staff_checked": "2026-12-01"
  },
  "burtchworks": {
   "name": "Burtch Works",
