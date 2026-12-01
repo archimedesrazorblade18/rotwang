@@ -1,0 +1,31 @@
+name: Discover staffing searches
+
+# A manual test run: opens each staffing firm's job page in a headless
+# browser, runs a keyword search like a person would, and reports how the
+# site answers (results address or data feed). Saves nothing to the repo.
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Firm names to test (blank = all)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright==1.49.1 && python -m playwright install --with-deps chromium
+      - name: Run
+        env:
+          ONLY: ${{ inputs.only }}
+          PYTHONUTF8: "1"
+        run: python discover.py $ONLY

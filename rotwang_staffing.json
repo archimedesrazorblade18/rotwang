@@ -181,5 +181,25 @@
   "Akkodis",
   "Astrix",
   "Sci.bio"
- ]
+ ],
+ "candidates": {
+  "Warman O'Brien": "https://www.warmanobrien.com/",
+  "Nes Fircroft": "https://www.nesfircroft.com/jobs/",
+  "EPM Scientific": "https://www.epmscientific.com/",
+  "Selby Jennings": "https://www.selbyjennings.com/",
+  "Hays": "https://www.hays.com/en-us",
+  "Medix": "https://medixteam.com/",
+  "Kforce": "https://www.kforce.com/",
+  "Astrix": "https://astrixinc.com/",
+  "Klein Hersh": "https://www.kleinhersh.com/",
+  "CyberCoders": "https://www.cybercoders.com/",
+  "Akkodis": "https://www.akkodis.com/en-us",
+  "Collabera": "https://collabera.com/",
+  "Compunnel": "https://www.compunnel.com/",
+  "Adecco": "https://www.adeccousa.com/",
+  "GForce Life Sciences": "https://gforcelifesciences.com/",
+  "Black Diamond Networks": "https://www.blackdiamondnetworks.com/",
+  "Sci.bio": "https://sci.bio/",
+  "Clinical Professionals": "https://www.clinicalprofessionals.co.uk/"
+ }
 }
