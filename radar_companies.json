@@ -34933,8 +34933,8 @@
   "careers_system": "page",
   "swept": "2026-12-01",
   "open": 0,
-  "part_of": "Airtable",
-  "wrong_board": "page|https://airtable.com/appu3iiw7zgcxrl8n/shrcrhw3ea2hqpkih"
+  "wrong_board": "page|https://airtable.com/appu3iiw7zgcxrl8n/shrcrhw3ea2hqpkih",
+  "board_of": "Airtable"
  },
  "34livespbc": {
   "name": "34 Lives PBC",
@@ -49802,7 +49802,7 @@
   "swept": "2026-12-01",
   "open": 8,
   "wrong_board": "greenhouse|bridgebio",
-  "part_of": "BridgeBio Pharma"
+  "board_of": "BridgeBio Pharma"
  },
  "bectondickinson": {
   "name": "Becton Dickinson",
@@ -59664,8 +59664,8 @@
   "careers_system": "page",
   "swept": "2026-12-01",
   "open": 0,
-  "part_of": "Grifols",
-  "wrong_board": "page|https://grifols.jobs/jobs/?q=gigagen"
+  "wrong_board": "page|https://grifols.jobs/jobs/?q=gigagen",
+  "board_of": "Grifols"
  },
  "eaglepharmaceuticals": {
   "name": "Eagle Pharmaceuticals",
@@ -71546,8 +71546,8 @@
   "careers_system": "page",
   "swept": "2026-12-01",
   "open": 0,
-  "part_of": "LinkedIn",
-  "wrong_board": "page|https://www.linkedin.com/company/brainsway/jobs/"
+  "wrong_board": "page|https://www.linkedin.com/company/brainsway/jobs/",
+  "board_of": "LinkedIn"
  },
  "researchinsight": {
   "name": "Research Insight",
@@ -75407,8 +75407,8 @@
   "found_by": "careers page",
   "swept": "2026-11-30",
   "open": 1,
-  "part_of": "Danaher",
-  "wrong_board": "workday|danaher.wd1.myworkdayjobs.com|danaher|danaherjobs"
+  "wrong_board": "workday|danaher.wd1.myworkdayjobs.com|danaher|danaherjobs",
+  "board_of": "Danaher"
  },
  "heidelbergpharma": {
   "name": "Heidelberg Pharma",
@@ -77087,8 +77087,8 @@
   "careers_system": "page",
   "swept": "2026-12-01",
   "open": 0,
-  "part_of": "Datavant",
-  "wrong_board": "page|https://www.datavant.com/about/careers"
+  "wrong_board": "page|https://www.datavant.com/about/careers",
+  "board_of": "Datavant"
  },
  "datavant": {
   "name": "Datavant",
@@ -77255,8 +77255,8 @@
   "found_by": "careers page",
   "swept": "2026-12-01",
   "open": 8,
-  "part_of": "Biohub",
-  "wrong_board": "greenhouse|biohub"
+  "wrong_board": "greenhouse|biohub",
+  "board_of": "Biohub"
  },
  "chaidiscovery": {
   "name": "Chai Discovery",
@@ -80165,8 +80165,8 @@
   "careers_system": "page",
   "swept": "2026-12-01",
   "open": 0,
-  "part_of": "BioSpace",
-  "wrong_board": "page|https://www.biospace.com/job-trends/biospace-2027-best-places-to-work-shines-light-on-most-admired-employers"
+  "wrong_board": "page|https://www.biospace.com/job-trends/biospace-2027-best-places-to-work-shines-light-on-most-admired-employers",
+  "board_of": "BioSpace"
  },
  "harvardbioscience": {
   "name": "Harvard Bioscience",
@@ -81788,8 +81788,8 @@
   "found_by": "careers page",
   "swept": "2026-12-01",
   "open": 0,
-  "part_of": "Syncardia Systems",
-  "wrong_board": "paylocity|5c77ef3f-59b3-4a48-9dea-25e0d1e142cb"
+  "wrong_board": "paylocity|5c77ef3f-59b3-4a48-9dea-25e0d1e142cb",
+  "board_of": "Syncardia Systems"
  },
  "polypid": {
   "name": "PolyPid",
@@ -109080,8 +109080,8 @@
   "found_by": "careers page",
   "swept": "2026-12-01",
   "open": 20,
-  "part_of": "GE Healthcare",
-  "wrong_board": "phenom|careers.gehealthcare.com|global/en"
+  "wrong_board": "phenom|careers.gehealthcare.com|global/en",
+  "board_of": "GE Healthcare"
  },
  "eufotonsrl": {
   "name": "Eufoton S.R.L",
@@ -113609,8 +113609,8 @@
   "careers_system": "page",
   "swept": "2026-12-01",
   "open": 0,
-  "part_of": "Radformation",
-  "wrong_board": "page|https://www.radformation.com/careers"
+  "wrong_board": "page|https://www.radformation.com/careers",
+  "board_of": "Radformation"
  },
  "healgen": {
   "name": "Healgen",
@@ -120915,8 +120915,8 @@
   "careers_system": "page",
   "swept": "2026-12-01",
   "open": 0,
-  "part_of": "Baxter",
-  "wrong_board": "page|https://pro.baxter.com/careers"
+  "wrong_board": "page|https://pro.baxter.com/careers",
+  "board_of": "Baxter"
  },
  "idevision": {
   "name": "Ide Vision",
@@ -124896,8 +124896,8 @@
   "found_by": "careers page",
   "swept": "2026-12-01",
   "open": 1,
-  "part_of": "Reveal Pharma",
-  "wrong_board": "jobvite|reveal"
+  "wrong_board": "jobvite|reveal",
+  "board_of": "Reveal Pharma"
  },
  "korot": {
   "name": "Korot",
@@ -147170,8 +147170,8 @@
   "careers_system": "page",
   "swept": "2026-12-01",
   "open": 0,
-  "part_of": "Silk Road Medical",
-  "wrong_board": "page|https://jobs.silkroad.com/jmt/jmtcareers"
+  "wrong_board": "page|https://jobs.silkroad.com/jmt/jmtcareers",
+  "board_of": "Silk Road Medical"
  },
  "dehasmedicalsystems": {
   "name": "Dehas Medical Systems",
@@ -147988,8 +147988,8 @@
   "careers_system": "page",
   "swept": "2026-12-01",
   "open": 0,
-  "part_of": "Lumibird",
-  "wrong_board": "page|https://lumibird.factorial.fr/"
+  "wrong_board": "page|https://lumibird.factorial.fr/",
+  "board_of": "Lumibird"
  },
  "hmcpremedicalspa": {
   "name": "HMC Premedical S.p.A",
@@ -168036,8 +168036,8 @@
   "careers_system": "page",
   "swept": "2026-12-01",
   "open": 0,
-  "part_of": "AbbVie",
-  "wrong_board": "page|https://careers.abbvie.com/"
+  "wrong_board": "page|https://careers.abbvie.com/",
+  "board_of": "AbbVie"
  },
  "incrediwear": {
   "name": "Incrediwear",
@@ -205021,7 +205021,7 @@
   "found_by": "careers page",
   "swept": "2026-12-01",
   "open": 2,
-  "part_of": "Zimmer Biomet"
+  "board_of": "Zimmer Biomet"
  },
  "levitamagnetics": {
   "name": "Levita Magnetics",
@@ -208778,8 +208778,8 @@
   "careers_system": "page",
   "swept": "2026-12-01",
   "open": 4,
-  "part_of": "Wolfram Research",
-  "wrong_board": "page|https://www.wolfram.com/company/careers/?source=nav"
+  "wrong_board": "page|https://www.wolfram.com/company/careers/?source=nav",
+  "board_of": "Wolfram Research"
  },
  "westat": {
   "name": "Westat",

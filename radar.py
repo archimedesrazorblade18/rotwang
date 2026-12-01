@@ -3706,7 +3706,7 @@ def fold_subsidiaries(reg: dict) -> int:
             by_core.setdefault(core, []).append(k)
     folded = 0
 
-    def fold(k, p, why):
+    def fold(k, p, why, owned=True):
         nonlocal folded
         c, par = reg[k], reg[p]
         board = f"{c.get('ats')}|{str(c.get('token', '')).lower()}"
@@ -3714,7 +3714,10 @@ def fold_subsidiaries(reg: dict) -> int:
             par.update({x: c.get(x) for x in ("ats", "token", "careers", "careers_system")})
             par.update({"status": "watching", "checked": TODAY, "site_by": par.get("site_by") or "fold"})
             par.pop("wrong_board", None)
-        c.update({"status": "mismatch", "part_of": par["name"], "checked": TODAY, "wrong_board": board})
+        c.update({"status": "mismatch", "checked": TODAY, "wrong_board": board})
+        # Same website = part of the parent for good. Same board only = maybe a
+        # wrong board (Mathematica on Wolfram's), so it stays up for a re-check.
+        c["part_of" if owned else "board_of"] = par["name"]
         folded += 1
         log(f"folded {c['name']} into {par['name']} ({why})")
 
@@ -3738,7 +3741,7 @@ def fold_subsidiaries(reg: dict) -> int:
             hits = [h for h in hits if _plain_name(reg[h]["name"])
                     and (_words(reg[h]["name"]) or [""])[0] != first]
             if len(hits) == 1:
-                fold(k, hits[0], f"its job board is {reg[hits[0]]['name']}'s")
+                fold(k, hits[0], f"its job board is {reg[hits[0]]['name']}'s", owned=False)
                 continue
         # 2. Its website is another company's website, and that name fits it better
         site = _site_root(c.get("website") or "")
