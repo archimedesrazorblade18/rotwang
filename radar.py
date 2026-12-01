@@ -4245,6 +4245,7 @@ def main() -> int:
     p.add_argument("--recheck", action="store_true", help="testing: re-check careers sites on newly readable systems")
     p.add_argument("--peek", nargs="+", metavar="URL", help="testing: show how a careers page lists jobs")
     p.add_argument("--dump", nargs="+", metavar="URL", help="testing: show what a careers site is built on")
+    p.add_argument("--fetch", nargs="+", metavar="[POST::]URL[::BODY]", help="testing: show the start of what an address answers")
     p.add_argument("--find-test", nargs="+", metavar="NAME[=domain]",
                    help="testing: find the website, careers page and job system for named companies, step by step")
     p.add_argument("--read", nargs="+", metavar="ATS:TOKEN", help="testing: run a reader, e.g. phenom:careers.roche.com|global/en")
@@ -4399,6 +4400,24 @@ def main() -> int:
             lim = {k.replace("anthropic-ratelimit-", ""): v for k, v in r.headers.items()
                    if k.lower().startswith("anthropic-ratelimit-") and k.lower().endswith("-limit")}
             print(f"  Anthropic per-minute limits: {lim}")
+        return 0
+    if a.fetch:
+        s = requests.Session()
+        for spec in a.fetch:
+            parts = spec.split("::")
+            meth, url, body = ("POST", parts[1], parts[2] if len(parts) > 2 else "") if parts[0] == "POST" else ("GET", parts[0], "")
+            hdr = dict(careers.UA)
+            hdr.update({"Accept": "application/json, text/plain, */*"})
+            try:
+                if meth == "POST":
+                    hdr["Content-Type"] = "application/json"
+                    r = s.post(url, data=body.replace("_", " ") if "{" not in body else body, headers=hdr, timeout=30)
+                else:
+                    r = s.get(url, headers=hdr, timeout=30)
+                print(f"== {meth} {url} [{r.status_code}] {r.headers.get('content-type', '')[:50]} {len(r.text)} chars")
+                print("   " + r.text[:2500].replace("\n", " "))
+            except Exception as e:
+                print(f"== {meth} {url}: {e.__class__.__name__} {e}")
         return 0
     if a.dump:
         s = requests.Session()
