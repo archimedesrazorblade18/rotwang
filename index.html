@@ -960,7 +960,7 @@ function renderDetail(){
   if (!r){ d.classList.remove("open"); d.innerHTML = `<p class="placeholder">Pick a role to see the details and open the posting.</p>`; return }
   const a = S.apps[r.id], q = encodeURIComponent(`${r.title} ${r.company}`), cq = encodeURIComponent(r.company.replace(/\s*\(.*\)/, ""));
   const how = r.direct ? `Company careers site${r.source ? " (" + esc(r.source) + ")" : ""}` : r.agency ? `Recruiter listing${r.source ? ", found on " + esc(r.source) : ""}` : `Found on ${esc(r.source || "a job index")}`;
-  const eng = { contract:"Contract", contract_to_hire:"Contract to hire", freelance:"Freelance", hourly:"Hourly", part_time_contract:"Part-time contract", permanent:"Posted as permanent", unclear:"Not stated" }[r.engagement] || "Contract";
+  const eng = { contract:"Contract", contract_to_hire:"Contract to hire", freelance:"Freelance", hourly:"Hourly", part_time_contract:"Part-time contract", permanent:"Posted as permanent", unclear:"Not stated", "agency (type not stated)":"Staffing firm · type not stated" }[r.engagement] || "Contract";
   d.innerHTML = `
     <button class="btn quiet close" id="closeDetail">Back to the list</button>
     <div><span class="sect">${SECTOR[r.sector] || ""}</span><h1>${esc(r.title)}</h1><p class="co">${esc(r.company)}</p></div>

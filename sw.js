@@ -1,5 +1,5 @@
 // Keeps the app opening when offline. The job list itself is always fetched fresh.
-const SHELL = "rotwang-shell-v3";
+const SHELL = "rotwang-shell-v4";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon.svg", "globe-dots.json", "icon-192.png", "icon-512.png",
   "unbounded-latin-600-normal.woff2", "instrument-sans-latin-400-normal.woff2",
   "instrument-sans-latin-500-normal.woff2", "instrument-sans-latin-600-normal.woff2"];

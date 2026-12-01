@@ -2377,12 +2377,17 @@ def apply_verdicts(rows: list[dict]) -> list[dict]:
                 r["sector"] = sec
             r["contract"] = (v.get("engagement") or "") in CONTRACT_KINDS
             r["engagement"] = v.get("engagement") or ""
+            if r.get("agency") and r["engagement"] in ("unclear", "") and v.get("lane"):
+                # A staffing firm's posting that doesn't say: most of their work is contract,
+                # so it goes on the contract list marked unconfirmed rather than being dropped.
+                r["contract"], r["engagement"] = True, "agency (type not stated)"
             lo, hi = v.get("hourly_low"), v.get("hourly_high")
             if isinstance(lo, (int, float)) or isinstance(hi, (int, float)):
                 h = round(((lo or hi) + (hi or lo)) / 2)
                 r["hourly"] = h if 0 < h <= 400 else r.get("hourly")
             if "us_or_remote" in v:
-                r["us"] = bool(v["us_or_remote"])
+                # a reading can't overrule a plainly US location ("onsite Connecticut")
+                r["us"] = bool(v["us_or_remote"]) or us_or_remote(r.get("location") or "")
             r["why"] = v.get("why", "")
             r["seniority"] = v.get("seniority", "")
             if leadership_title(r["title"]) and _CORE_LEAD.search(r["title"] or ""):
