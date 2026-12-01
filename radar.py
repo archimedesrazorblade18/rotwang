@@ -3383,7 +3383,55 @@ _STAFF_SYSTEMS = {"workday", "greenhouse", "lever", "ashby", "smartrecruiters", 
                   "successfactors", "sfxml", "icims", "isolved", "bamboohr", "jazzhr", "breezy", "paylocity", "ukg",
                   "adp", "jobvite", "teamtailor", "rippling", "personio", "oracle", "eightfold", "radancy",
                   "trinet", "jobscore", "pinpoint", "haley"}
-_JOB_HREF = re.compile(r"/(?:jobs?|job-details?|job-listing|careers?/job|position|opening|vacanc(?:y|ies))/[^?#]{4,}", re.I)
+_JOB_HREF = re.compile(r"/(?:jobs?|job-details?|job-listing|careers?/job|position|opening|vacanc(?:y|ies)|details|jb|requisitions?)/[^?#]{4,}", re.I)
+_SITEMAP_JOB = re.compile(r"/(?:jobs?|job-details?|job-listings?|vacanc(?:y|ies)|positions?|openings?|details|jb|"
+                          r"careers?/jobs?|requisitions?|job-opportunities)/[^?#\s]{6,}", re.I)
+
+
+def _sitemap_urls(s, site: str, maps=None, limit=4000) -> list[str]:
+    """Every address a site's sitemaps list (robots.txt and /sitemap.xml, one
+    level of sitemap indexes followed, preferring job and vacancy sitemaps)."""
+    from urllib.parse import urlparse
+    root = "{0.scheme}://{0.netloc}".format(urlparse(site))
+    todo = list(maps or [])
+    if not todo:
+        try:
+            r = s.get(root + "/robots.txt", headers=careers.UA, timeout=(6, 15))
+            if r.ok:
+                todo += re.findall(r"(?im)^\s*sitemap:\s*(\S+)", r.text)
+        except Exception:
+            pass
+        todo += [root + "/sitemap.xml", root + "/sitemap_index.xml"]
+    seen, out = set(), []
+    while todo and len(seen) < 25 and len(out) < limit:
+        u = todo.pop(0)
+        if u in seen:
+            continue
+        seen.add(u)
+        try:
+            r = s.get(u, headers=careers.UA, timeout=(6, 25))
+        except Exception:
+            continue
+        if not r.ok or "<loc>" not in r.text:
+            continue
+        locs = [x.strip() for x in re.findall(r"<loc>\s*([^<]+?)\s*</loc>", r.text)]
+        if "<sitemapindex" in r.text[:2000]:
+            subs = sorted(locs, key=lambda x: 0 if re.search(r"job|vacanc|position|listing|career|requisition", x, re.I) else 1)
+            todo = [x for x in subs if re.search(r"job|vacanc|position|listing|career|requisition", x, re.I)] + todo
+        else:
+            out += locs
+    return list(dict.fromkeys(out))[:limit]
+
+
+def _slug_title(u: str) -> str:
+    """A readable title from a job address's last words (…/senior-biostatistician-remote-jid-123)."""
+    from urllib.parse import urlparse, unquote
+    parts = [p for p in unquote(urlparse(u).path).split("/") if p]
+    best = max(parts[-2:] or [""], key=lambda p: len(re.sub(r"[^a-z]", "", p.lower())))
+    t = re.sub(r"[-_]+", " ", best)
+    t = re.sub(r"\b(jid|id|job|ref)?\s*\d{3,}\b", " ", t, flags=re.I)
+    t = re.sub(r"\s+(in|jobs in)\s+.*$", "", t, flags=re.I)
+    return re.sub(r"\s+", " ", t).strip().title()
 
 
 def staffing_summary(reg: dict, roles: list) -> list:
@@ -4414,6 +4462,7 @@ def main() -> int:
     p.add_argument("--recheck", action="store_true", help="testing: re-check careers sites on newly readable systems")
     p.add_argument("--peek", nargs="+", metavar="URL", help="testing: show how a careers page lists jobs")
     p.add_argument("--dump", nargs="+", metavar="URL", help="testing: show what a careers site is built on")
+    p.add_argument("--sitemap-scan", action="store_true", help="testing: count the job pages each staffing firm's sitemaps list")
     p.add_argument("--fetch", nargs="+", metavar="[POST::]URL[::BODY]", help="testing: show the start of what an address answers")
     p.add_argument("--find-test", nargs="+", metavar="NAME[=domain]",
                    help="testing: find the website, careers page and job system for named companies, step by step")
@@ -4573,6 +4622,26 @@ def main() -> int:
             lim = {k.replace("anthropic-ratelimit-", ""): v for k, v in r.headers.items()
                    if k.lower().startswith("anthropic-ratelimit-") and k.lower().endswith("-limit")}
             print(f"  Anthropic per-minute limits: {lim}")
+        return 0
+    if a.sitemap_scan:
+        conf = load_json(STAFFING_FILE, {})
+        firms = [(n, f["url"] if isinstance(f, dict) else f) for n, f in conf.get("firms", {}).items()]
+        firms += list(conf.get("candidates", {}).items())
+
+        def scan(item):
+            n, u = item
+            s = radar_session()
+            try:
+                urls = _sitemap_urls(s, u)
+            except Exception as e:
+                return n, u, [], f"{e.__class__.__name__}"
+            jobs = [x for x in urls if _SITEMAP_JOB.search(x)]
+            return n, u, jobs, f"{len(urls)} addresses"
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            for n, u, jobs, note in ex.map(scan, firms):
+                lane = [j for j in jobs if quant_title(_slug_title(j)) or strict_title(_slug_title(j)) or leadership_title(_slug_title(j))]
+                print(f"  {n[:26]:26} {len(jobs):5} job pages, {len(lane):3} in lane ({note}) "
+                      + " | ".join(_slug_title(j)[:50] for j in (lane or jobs)[:4]) + (" | " + jobs[0][:110] if jobs else ""))
         return 0
     if a.fetch:
         s = requests.Session()
