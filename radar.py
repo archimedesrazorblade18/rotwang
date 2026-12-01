@@ -1238,9 +1238,9 @@ def resolve(reg: dict, budget: int, quiet=False) -> int:
     # verdict (e.g. reached during a rate-limit stretch) clears itself.
     cutoff_cur = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%d")
     todo = [k for k, c in reg.items()
-            if c["status"] in ("unresolved", "error")
+            if not c.get("part_of") and (c["status"] in ("unresolved", "error")
             or (c["status"] in ("none", "stale", "mismatch")
-                and c.get("checked", "0") < (cutoff_cur if "curated" in c.get("sources", []) else cutoff))]
+                and c.get("checked", "0") < (cutoff_cur if "curated" in c.get("sources", []) else cutoff)))]
     # Hand-picked targets first — they are the likeliest to have a readable
     # board. Then trial sponsors, smaller before larger: a 3-trial biotech buys
     # contract help; a 400-trial pharma has an in-house department.
@@ -1584,6 +1584,8 @@ def _careers_todo(reg: dict) -> list[str]:
     retry = (datetime.now(timezone.utc) - timedelta(days=CAREERS_RETRY_DAYS)).strftime("%Y-%m-%d")
     todo = []
     for k, c in reg.items():
+        if c.get("part_of"):
+            continue                               # hires on its parent's site
         again = (CAREERS_RETRY_BIO and set(c.get("sectors") or []) & _BIO and c.get("status") != "watching"
                  and (c.get("careers_checked") or "") < TODAY)
         if (c.get("careers_checked") or "") >= retry and not again:
@@ -3616,24 +3618,181 @@ def open_feeds(reg: dict, prof: dict) -> list[dict]:
     return out
 
 
+# Address parts that never name an employer
+_NOT_NAMES = {"com", "net", "org", "io", "co", "uk", "de", "ch", "jobs", "job", "careers", "career",
+              "www", "apply", "us", "en", "global", "search", "searchjobs", "myworkdayjobs",
+              "icims", "greenhouse", "lever", "talent", "recruiting", "hcmui", "candidateexperience",
+              "sites", "fa", "oraclecloud", "ocs", "external", "home", "site", "work", "join",
+              "portal", "hire", "hiring", "people", "team", "recruit", "app", "apps", "boards",
+              "jobboards", "applytojob", "workable", "ashbyhq", "bamboohr", "paylocity", "jobvite",
+              "smartrecruiters", "breezy", "recruitee", "teamtailor", "personio", "rippling"}
+
+
+_BOARD_SUFFIX = {"careers", "career", "jobs", "tx", "inc", "group", "hr", "usa", "us", "global", "corp"}
+
+
+def _labels(*parts) -> set[str]:
+    """The parts of a board's address that can name an employer: host names
+    split at the dots (hyphens dropped), and plain board names. Paths are
+    ignored, and so is a Workday tenant when a site name follows it
+    (Genentech hires on Roche's tenant under its own site)."""
+    out = set()
+    for p in parts:
+        bits = str(p or "").lower().split("|")
+        if len(bits) >= 3 and "myworkdayjobs" in bits[0]:
+            bits = bits[2:]
+        for b in bits:
+            if "/" in b or "." in b:
+                b = re.sub(r"^https?://", "", b).split("/")[0].split(":")[0]
+                out |= {x.replace("-", "") for x in b.split(".")}
+            else:
+                out.add(re.sub(r"[^a-z0-9]+", "", b))
+    return {x for x in out if len(x) >= 3} - _NOT_NAMES - {f"wd{i}" for i in range(1, 13)}
+
+
+def _plain_name(name: str) -> bool:
+    """A name that can stand for one employer on its own: no lone letters
+    ("A.Team", "K Health") and not just a common word."""
+    raw = re.split(r"[^a-z0-9]+", (name or "").lower())
+    if any(len(w) == 1 for w in raw if w):
+        return False
+    full = "".join(w for w in _words(name) if len(w) > 1)
+    common = careers._GENERIC | _FILLER | _NOT_NAMES | {"education", "medium", "standard", "team",
+                                                       "people", "portal", "lambda", "atlas", "pearl"}
+    return len(full) >= 5 and full not in common
+
+
+def _spells(name: str, labels: set[str]) -> int:
+    """How plainly an address names this company: 2 = its whole name is one
+    part of the address (careers.roche.com → Roche), 1 = its distinctive
+    name is (bridgebio → BridgeBio Pharma), 0 = not at all."""
+    ws = _words(name)
+    full = "".join(w for w in ws if len(w) > 1)
+    if len(full) >= 4 and full in labels:
+        return 2
+    if len(full) >= 5 and any(l.startswith(full) and l[len(full):] in _BOARD_SUFFIX for l in labels):
+        return 2                                  # modernatx, ulsolutionscareers
+    core = "".join(careers.distinct(name))
+    return 1 if len(core) >= 4 and core in labels else 0
+
+
+def _site_root(url: str) -> str:
+    h = _host(str(url or "")).lower().split(":")[0]
+    h = h[4:] if h.startswith("www.") else h
+    return h
+
+
+def fold_subsidiaries(reg: dict) -> int:
+    """A company whose website or job board belongs to another company in the
+    list is part of it (EyeBio now lives at merck.com, Spark at gene.com, Aspa
+    hires on BridgeBio's board). Reading it under its own name would label
+    the parent's jobs with the wrong employer, so it is folded into the
+    parent, which keeps (or takes over) the board."""
+    by_site: dict[str, list[str]] = {}
+    by_full: dict[str, str] = {}
+    by_core: dict[str, list[str]] = {}
+    for k, c in reg.items():
+        if c.get("website"):
+            by_site.setdefault(_site_root(c["website"]), []).append(k)
+        ws = _words(c["name"])
+        full = "".join(w for w in ws if len(w) > 1)
+        if len(full) >= 4:
+            # one name per spelling; the watched or oldest entry wins
+            old = by_full.get(full)
+            if old is None or (reg[old].get("status") != "watching" and c.get("status") == "watching"):
+                by_full[full] = k
+        core = "".join(careers.distinct(c["name"]))
+        if len(core) >= 4:
+            by_core.setdefault(core, []).append(k)
+    folded = 0
+
+    def fold(k, p, why):
+        nonlocal folded
+        c, par = reg[k], reg[p]
+        board = f"{c.get('ats')}|{str(c.get('token', '')).lower()}"
+        if par.get("status") == "mismatch" and par.get("wrong_board") == board:
+            par.update({x: c.get(x) for x in ("ats", "token", "careers", "careers_system")})
+            par.update({"status": "watching", "checked": TODAY, "site_by": par.get("site_by") or "fold"})
+            par.pop("wrong_board", None)
+        c.update({"status": "mismatch", "part_of": par["name"], "checked": TODAY, "wrong_board": board})
+        folded += 1
+        log(f"folded {c['name']} into {par['name']} ({why})")
+
+    for k, c in list(reg.items()):
+        if c.get("status") != "watching" or not c.get("token"):
+            continue
+        # 1. Another company's whole name is a part of this board's address
+        labels = _labels(c.get("token"), _host(str(c.get("careers") or "")))
+        if _spells(c["name"], labels) == 0:
+            first = (_words(c["name"]) or [""])[0]
+            hits = {by_full[l] for l in labels if l in by_full and by_full[l] != k}
+            if not hits:
+                board = f"{c.get('ats')}|{str(c.get('token', '')).lower()}"
+                for l in labels:
+                    cand = [o for o in by_core.get(l, []) if o != k]
+                    if len(cand) > 1:      # BridgeBio Pharma lost this board to Aspa before
+                        cand = [o for o in cand if reg[o].get("wrong_board") == board] or cand
+                    if len(l) >= 6 and len(cand) == 1:
+                        hits.add(cand[0])
+            # "Zimmer Medizinsysteme" on zimmer.de is its own board, not Zimmer's
+            hits = [h for h in hits if _plain_name(reg[h]["name"])
+                    and (_words(reg[h]["name"]) or [""])[0] != first]
+            if len(hits) == 1:
+                fold(k, hits[0], f"its job board is {reg[hits[0]]['name']}'s")
+                continue
+        # 2. Its website is another company's website, and that name fits it better
+        site = _site_root(c.get("website") or "")
+        others = [o for o in by_site.get(site, []) if o != k] if site else []
+        if others:
+            parts = site.split(".")
+            root = parts[-2] if len(parts) >= 2 else site
+            if len(parts) >= 3 and root in ("co", "com", "ac", "org", "ne", "or"):
+                root = parts[-3]
+            fits = lambda o: _spells(reg[o]["name"], {root}) or (
+                len(root) >= 4 and "".join(_words(reg[o]["name"])).startswith(root))
+            if not fits(k):
+                best = [o for o in others if fits(o)]
+                if len(best) == 1:
+                    fold(k, best[0], f"its website {site} is {reg[best[0]]['name']}'s")
+    return folded
+
+
 def dedupe_boards(reg: dict) -> int:
     """One board claimed by several similar names ("Applied Therapeutics",
     "Applied Medical"…) would show every job several times. Keep the single
     best claim — the name that spells the board's address, else the oldest —
     and mark the rest as mismatches."""
     by_board: dict[str, list[str]] = {}
+    lost: dict[str, list[str]] = {}
     for k, c in reg.items():
-        if c.get("status") == "watching" and c.get("ats") and c.get("token"):
-            by_board.setdefault(f"{c['ats']}|{str(c['token']).lower()}", []).append(k)
+        if not (c.get("ats") and c.get("token")):
+            continue
+        b = f"{c['ats']}|{str(c['token']).lower()}"
+        if c.get("status") == "watching":
+            by_board.setdefault(b, []).append(k)
+        elif c.get("status") == "mismatch" and c.get("wrong_board") == b and not c.get("part_of"):
+            lost.setdefault(b, []).append(k)
     dropped = 0
+    for board in list(by_board):
+        # a claim dropped earlier comes back if its whole name is the board's address
+        back = [k for k in lost.get(board, [])
+                if _spells(reg[k]["name"], _labels(reg[k]["token"], _host(str(reg[k].get("careers") or "")))) == 2]
+        if back and all(_spells(reg[w]["name"], _labels(reg[w]["token"], _host(str(reg[w].get("careers") or "")))) < 2
+                        for w in by_board[board]):
+            by_board[board] += back
     for board, keys in by_board.items():
         if len(keys) < 2:
             continue
         def score(k):
             c = reg[k]
-            return (_is_strong(c["name"], c["token"]), "curated" in c.get("sources", []),
+            return (_spells(c["name"], _labels(c["token"], _host(str(c.get("careers") or "")))),
+                    _is_strong(c["name"], c["token"]), "curated" in c.get("sources", []),
                     len(c.get("sources", [])), c.get("resolved", "") == "" or c.get("resolved", "~"))
         keep = max(keys, key=score)
+        if reg[keep].get("status") != "watching":
+            reg[keep]["status"] = "watching"
+            reg[keep].pop("wrong_board", None)
+            log(f"board {board} goes back to {reg[keep]['name']}")
         for k in keys:
             if k != keep:
                 reg[k].update({"status": "mismatch", "wrong_board": board, "checked": TODAY})
@@ -3643,6 +3802,9 @@ def dedupe_boards(reg: dict) -> int:
 
 
 def sweep(reg: dict, prof: dict) -> tuple[list[dict], list[dict], int]:
+    fold = fold_subsidiaries(reg)
+    if fold:
+        print(f"  {fold} companies folded into their parent (they hire on the parent's site)")
     dup = dedupe_boards(reg)
     if dup:
         print(f"  {dup} duplicate claims on shared boards removed")
