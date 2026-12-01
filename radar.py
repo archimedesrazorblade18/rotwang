@@ -4044,6 +4044,8 @@ def main() -> int:
     p.add_argument("--engine-test", metavar="NAME", help="testing: run one search engine alone (jsearch, careerjet, asa, workable, hn, staffing) with a few searches and print what it found")
     p.add_argument("--recheck", action="store_true", help="testing: re-check careers sites on newly readable systems")
     p.add_argument("--peek", nargs="+", metavar="URL", help="testing: show how a careers page lists jobs")
+    p.add_argument("--find-test", nargs="+", metavar="NAME[=domain]",
+                   help="testing: find the website, careers page and job system for named companies, step by step")
     p.add_argument("--read", nargs="+", metavar="ATS:TOKEN", help="testing: run a reader, e.g. phenom:careers.roche.com|global/en")
     p.add_argument("--careers", type=int, metavar="N",
                    help="look for the careers pages of N companies and show what was found")
@@ -4201,6 +4203,34 @@ def main() -> int:
         s = requests.Session()
         for u in a.peek:
             print(careers.peek(s, u))
+        return 0
+    if a.find_test:
+        s = requests.Session()
+        for spec in a.find_test:
+            name, _, force = spec.partition("=")
+            k = company_key(name)
+            c = reg.get(k) or next((v for v in reg.values() if v["name"].lower().startswith(name.lower())), {})
+            print(f"\n== {name}: registry {c.get('name')!r} status={c.get('status')} website={c.get('website')} "
+                  f"careers={c.get('careers')} system={c.get('careers_system')}")
+            try:
+                dom, home = (force, None) if force else careers.find_website(s, c.get("name") or name)
+                print(f"   website found: {dom}")
+                dom = dom or c.get("website")
+                if not dom:
+                    continue
+                for u in (f"https://{dom}/", f"https://{dom}/careers"):
+                    print("   " + careers.peek(s, u + "##zzzz"))
+                hit = careers.find_careers(s, c.get("name") or name, dom, home or "")
+                print(f"   careers: {hit}")
+                if hit and hit.get("ats") and not str(hit["ats"]).startswith("unread"):
+                    roles, ok = read_board(s, dict(c, name=c.get("name") or name, ats=hit["ats"], token=hit["token"]))
+                    print(f"   read: ok={ok} {len(roles)} jobs: {'; '.join(r.title for r in roles[:4])[:150]}")
+                    if not ok:
+                        print("   " + careers.peek(s, hit["careers"]))
+                elif hit:
+                    print("   " + careers.page_hosts(s, hit["careers"]))
+            except Exception as e:
+                print(f"   error {e.__class__.__name__}: {e}")
         return 0
     if a.read:
         s = requests.Session()
