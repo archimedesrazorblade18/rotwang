@@ -1679,16 +1679,24 @@ def find_careers_pages(reg: dict, limit: int = 0, verbose: bool = False) -> int:
             return k, None, "time"
         c = reg[k]
         try:
-            dom, home = (c.get("website"), None) if c.get("website") else careers.find_website(s, c["name"])
-            if CAREERS_RETRY_BIO and dom and not c.get("careers"):
-                d2, h2 = careers.find_website(s, c["name"])     # the stored site led nowhere: it may be a namesake
-                if d2 and d2 != dom:
-                    dom, home = d2, h2
-            if not dom:
+            # The stored website first. When it led nowhere before, look the
+            # name up again too: the stored one may be a namesake. A website set
+            # by hand is never replaced, and a new one is kept only if it has a
+            # careers page.
+            tries = [(c["website"], None)] if c.get("website") else []
+            if not tries or (CAREERS_RETRY_BIO and not c.get("careers") and c.get("site_by") != "hand"):
+                d2, h2 = careers.find_website(s, c["name"])
+                if d2 and all(d2 != d for d, _ in tries):
+                    tries.append((d2, h2))
+            if not tries:
                 return k, None, "nosite"
-            hit = careers.find_careers(s, c["name"], dom, home or "")
+            hit = None
+            for dom, home in tries:
+                hit = careers.find_careers(s, c["name"], dom, home or "")
+                if hit:
+                    break
             if not hit:
-                return k, {"website": dom}, "nopage"
+                return k, {"website": tries[0][0]}, "nopage"
             if hit.get("ats") == "workday":
                 hit["ok"], hit["n"] = True, 0      # read in the sweep's Workday window
             elif hit.get("ats") and not str(hit["ats"]).startswith("unread"):
