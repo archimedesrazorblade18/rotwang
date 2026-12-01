@@ -537,6 +537,55 @@ def peek(s, url: str) -> str:
     return "\n".join(out)
 
 
+_VENDORS = ["bullhorn", "jobdiva", "crelate", "loxo", "ceipal", "avionte", "recruitcrm", "zohorecruit", "zoho",
+            "jobadder", "vincere", "manatal", "breezy", "workable", "greenhouse", "lever.co", "wp-job-manager",
+            "job_listing", "wpjb", "jobboard", "__NEXT_DATA__", "_nuxt", "wix", "squarespace", "webflow",
+            "hubspot", "elementor", "smartrecruiters", "icims", "jazzhr", "bamboohr", "applytojob", "recruitee",
+            "teamtailor", "pinpoint", "rippling", "gem.com", "jobscore", "tracker-rms", "erecruit", "talentlink",
+            "matador", "oscp", "public-rest", "bhsjobs", "jobsoid", "recruiterflow", "paradox", "joveo"]
+
+
+def dump(s, url: str) -> str:
+    """For testing: what a careers site is built on (scripts, data feeds, job links, vendors)."""
+    try:
+        r = s.get(url, headers=UA, timeout=T, allow_redirects=True)
+    except Exception as e:
+        return f"{url}: {e.__class__.__name__}"
+    t = r.text or ""
+    out = [f"== {url} -> {r.url} [{r.status_code}] {len(t)} chars {_title(t)[:80]!r}"]
+    gen = re.findall(r'<meta[^>]+name=["\']generator["\'][^>]+content=["\']([^"\']+)', t, re.I)
+    if gen:
+        out.append(f"  generator: {gen[:3]}")
+    srcs = list(dict.fromkeys(re.findall(r'<script[^>]+src=["\']([^"\']+)', t, re.I)))
+    out.append(f"  scripts ({len(srcs)}): " + " | ".join(srcs[:40]))
+    fr = re.findall(r'<iframe[^>]+src=["\']([^"\']+)', t, re.I)
+    if fr:
+        out.append(f"  iframes: {fr[:10]}")
+    hrefs = list(dict.fromkeys(h for h in re.findall(r'href=["\']([^"\'#]+)', t, re.I)
+                               if re.search(r"job|career|position|opening|apply|search", h, re.I)))
+    out.append(f"  job-ish links ({len(hrefs)}): " + " | ".join(hrefs[:60]))
+    apis = list(dict.fromkeys(re.findall(r'https?://[^"\'\s<>\\)]+(?:api|json|graphql|feed|rss|xml|rest)[^"\'\s<>\\)]*', t, re.I)))
+    out.append(f"  data URLs ({len(apis)}): " + " | ".join(apis[:40]))
+    low = t.lower()
+    v = {k: low.count(k) for k in _VENDORS if k.lower() in low}
+    out.append(f"  vendor words: {v}")
+    out.append(f"  JSON-LD JobPosting: {t.count('JobPosting')}")
+    i = low.find("/job")
+    if i >= 0:
+        out.append("  around first /job: " + re.sub(r"\s+", " ", t[max(0, i - 300): i + 500]))
+    base = re.match(r"https?://[^/]+", r.url or url).group(0)
+    for path in ("/sitemap.xml", "/sitemap_index.xml", "/feed/", "/jobs/feed/", "/?feed=job_feed",
+                 "/wp-json/wp/v2/job-listings?per_page=5", "/wp-json/", "/robots.txt"):
+        try:
+            x = s.get(base + path, headers=UA, timeout=T, allow_redirects=True)
+            xt = x.text or ""
+            out.append(f"  {path} [{x.status_code}] {len(xt)} chars, <loc> {xt.count('<loc>')}, <item> {xt.count('<item>')}"
+                       + (f" :: {re.sub(r'\\s+', ' ', xt[:300])}" if x.status_code == 200 and path in ("/robots.txt", "/wp-json/wp/v2/job-listings?per_page=5", "/sitemap_index.xml", "/sitemap.xml") else ""))
+        except Exception as e:
+            out.append(f"  {path}: {e.__class__.__name__}")
+    return "\n".join(out)
+
+
 # ── Readers ──────────────────────────────────────────────────────────────────
 # Each returns (roles, ok). ok=False means the system didn't answer.
 

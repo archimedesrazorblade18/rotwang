@@ -4244,6 +4244,7 @@ def main() -> int:
     p.add_argument("--engine-test", metavar="NAME", help="testing: run one search engine alone (jsearch, careerjet, asa, workable, hn, staffing) with a few searches and print what it found")
     p.add_argument("--recheck", action="store_true", help="testing: re-check careers sites on newly readable systems")
     p.add_argument("--peek", nargs="+", metavar="URL", help="testing: show how a careers page lists jobs")
+    p.add_argument("--dump", nargs="+", metavar="URL", help="testing: show what a careers site is built on")
     p.add_argument("--find-test", nargs="+", metavar="NAME[=domain]",
                    help="testing: find the website, careers page and job system for named companies, step by step")
     p.add_argument("--read", nargs="+", metavar="ATS:TOKEN", help="testing: run a reader, e.g. phenom:careers.roche.com|global/en")
@@ -4398,6 +4399,11 @@ def main() -> int:
             lim = {k.replace("anthropic-ratelimit-", ""): v for k, v in r.headers.items()
                    if k.lower().startswith("anthropic-ratelimit-") and k.lower().endswith("-limit")}
             print(f"  Anthropic per-minute limits: {lim}")
+        return 0
+    if a.dump:
+        s = requests.Session()
+        for u in a.dump:
+            print(careers.dump(s, u))
         return 0
     if a.peek:
         s = requests.Session()
