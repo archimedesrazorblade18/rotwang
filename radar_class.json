@@ -2507,17 +2507,6 @@
   "convertible": false,
   "why": "Applied AI engineer building LLM pipelines and evaluation harnesses for health programs"
  },
- "a2b10d8be95f77a3": {
-  "lane": false,
-  "sector": "other",
-  "engagement": "unclear",
-  "hourly_low": null,
-  "hourly_high": null,
-  "us_or_remote": true,
-  "seniority": "lead",
-  "convertible": false,
-  "why": "Enterprise data governance leadership for federal program; not hands-on AI or statistics"
- },
  "5c7f74dc086b69f4": {
   "lane": false,
   "sector": "other",
@@ -2627,17 +2616,6 @@
   "seniority": "individual",
   "convertible": false,
   "why": "AI/ML developer building LLM and machine learning models in Python"
- },
- "202c195234b15b18": {
-  "lane": false,
-  "sector": "other",
-  "engagement": "unclear",
-  "hourly_low": null,
-  "hourly_high": null,
-  "us_or_remote": true,
-  "seniority": "individual",
-  "convertible": false,
-  "why": "AI product management; backlog and stakeholder work, not hands-on AI"
  },
  "1eb37ab0b2eaa5db": {
   "lane": false,
@@ -7787,17 +7765,6 @@
   "convertible": false,
   "why": "ML engineer on ranking, retrieval and user-signal models"
  },
- "ede8e272f4989e8e": {
-  "lane": false,
-  "sector": "tech",
-  "engagement": "unclear",
-  "hourly_low": null,
-  "hourly_high": null,
-  "us_or_remote": false,
-  "seniority": "individual",
-  "convertible": false,
-  "why": "AI strategy and operations analyst; process adoption, not modeling"
- },
  "0071a792201191c3": {
   "lane": true,
   "sector": "tech",
@@ -8017,17 +7984,6 @@
   "seniority": "individual",
   "convertible": false,
   "why": "Machine learning solutions architect, LATAM remote; not US."
- },
- "c3437cc4a30d7b6a": {
-  "lane": false,
-  "sector": "tech",
-  "engagement": "unclear",
-  "hourly_low": null,
-  "hourly_high": null,
-  "us_or_remote": true,
-  "seniority": "associate_director",
-  "convertible": false,
-  "why": "Enterprise AI portfolio management, not hands-on AI or statistics."
  },
  "df2a8db0aeb6de19": {
   "lane": false,
@@ -8424,17 +8380,6 @@
   "seniority": "individual",
   "convertible": false,
   "why": "Hands-on statistical genetics association and meta-analysis work on biobank data."
- },
- "2b9f58de5bf98ed8": {
-  "lane": false,
-  "sector": "health",
-  "engagement": "permanent",
-  "hourly_low": null,
-  "hourly_high": null,
-  "us_or_remote": true,
-  "seniority": "lead",
-  "convertible": false,
-  "why": "AI use-case program management for nonclinical writing, not hands-on AI work."
  },
  "7c4e1b822f02619e": {
   "lane": true,
@@ -9107,17 +9052,6 @@
   "convertible": false,
   "why": "Clinical data management role, not statistics"
  },
- "c99d836fee4fa415": {
-  "lane": false,
-  "sector": "health",
-  "engagement": "permanent",
-  "hourly_low": null,
-  "hourly_high": null,
-  "us_or_remote": true,
-  "seniority": "associate_director",
-  "convertible": false,
-  "why": "Enterprise technology and AI strategy leadership, not hands-on AI"
- },
  "f16da52f3af54fea": {
   "lane": true,
   "sector": "health",
@@ -9701,28 +9635,6 @@
   "convertible": false,
   "why": "AI product engineering role at a biotech company."
  },
- "2d7a9a865482bdac": {
-  "lane": false,
-  "sector": "health",
-  "engagement": "unclear",
-  "hourly_low": null,
-  "hourly_high": null,
-  "us_or_remote": true,
-  "seniority": "individual",
-  "convertible": false,
-  "why": "AI strategy role, not clearly hands-on modeling or engineering."
- },
- "4aac28b45aff1775": {
-  "lane": false,
-  "sector": "health",
-  "engagement": "unclear",
-  "hourly_low": null,
-  "hourly_high": null,
-  "us_or_remote": false,
-  "seniority": "individual",
-  "convertible": false,
-  "why": "AI strategy for technical operations and finance; not hands-on analytics."
- },
  "f874eeb1b216da57": {
   "lane": false,
   "sector": "health",
@@ -9821,17 +9733,6 @@
   "seniority": "associate_director",
   "convertible": true,
   "why": "Statistical programming lead role with director level possible."
- },
- "3571d74e27ba15ee": {
-  "lane": false,
-  "sector": "health",
-  "engagement": "permanent",
-  "hourly_low": null,
-  "hourly_high": null,
-  "us_or_remote": true,
-  "seniority": "senior_director",
-  "convertible": false,
-  "why": "AI strategy and applications leadership, not clearly hands-on analytics."
  },
  "adabf3fcfe5e6529": {
   "lane": true,
@@ -13166,17 +13067,6 @@
   "convertible": false,
   "why": "Senior AI platform engineering; pay midpoint about $188K."
  },
- "5b906ac7a2f78f54": {
-  "lane": false,
-  "sector": "health",
-  "engagement": "permanent",
-  "hourly_low": 110.58,
-  "hourly_high": 134.62,
-  "us_or_remote": true,
-  "seniority": "individual",
-  "convertible": false,
-  "why": "AI product management, not hands-on AI or statistics work"
- },
  "ff9a2f97a7fe0a50": {
   "lane": false,
   "sector": "health",
@@ -14266,17 +14156,6 @@
   "convertible": true,
   "why": "Lead statistician for client trials embedded at biotech; no pay stated"
  },
- "48d9f194123b3691": {
-  "lane": false,
-  "sector": "tech",
-  "engagement": "unclear",
-  "hourly_low": null,
-  "hourly_high": null,
-  "us_or_remote": false,
-  "seniority": "associate_director",
-  "convertible": false,
-  "why": "AI strategy leadership role; management rather than hands-on AI work"
- },
  "b6d25e0a7449f371": {
   "lane": true,
   "sector": "health",
@@ -14485,17 +14364,6 @@
   "seniority": "individual",
   "convertible": false,
   "why": "Informatica data engineering, not statistics or ML"
- },
- "aa73d0d911f9b8c2": {
-  "lane": false,
-  "sector": "health",
-  "engagement": "unclear",
-  "hourly_low": null,
-  "hourly_high": null,
-  "us_or_remote": true,
-  "seniority": "director",
-  "convertible": false,
-  "why": "AI strategy and business development leadership, not hands-on analytics or ML work"
  },
  "d4208d7feac65109": {
   "lane": false,
@@ -20030,17 +19898,6 @@
   "convertible": true,
   "why": "Director-level AI engineering leader; director in AI, Toronto-based"
  },
- "9de88117ba8c4d05": {
-  "lane": false,
-  "sector": "tech",
-  "engagement": "permanent",
-  "hourly_low": null,
-  "hourly_high": null,
-  "us_or_remote": true,
-  "seniority": "individual",
-  "convertible": false,
-  "why": "Innovation lead role in Office of CTO; product and innovation management, not hands-on AI"
- },
  "4009f49d1fa5f9e3": {
   "lane": true,
   "sector": "tech",
@@ -21207,17 +21064,6 @@
   "convertible": false,
   "why": "Forecasting and capacity modeling for support workforce; Toronto"
  },
- "8b6cf199f2601630": {
-  "lane": false,
-  "sector": "tech",
-  "engagement": "permanent",
-  "hourly_low": null,
-  "hourly_high": null,
-  "us_or_remote": true,
-  "seniority": "director",
-  "convertible": false,
-  "why": "AI strategy and planning role, program-level rather than hands-on modeling"
- },
  "02c1ef1e8021e991": {
   "lane": true,
   "sector": "tech",
@@ -21327,17 +21173,6 @@
   "seniority": "lead",
   "convertible": false,
   "why": "Staff ML engineering for fraud and abuse models; location unstated"
- },
- "94b8b8a4d5ef2bd9": {
-  "lane": false,
-  "sector": "tech",
-  "engagement": "permanent",
-  "hourly_low": null,
-  "hourly_high": null,
-  "us_or_remote": true,
-  "seniority": "director",
-  "convertible": false,
-  "why": "Commercial and go-to-market leadership for AI products, not hands-on AI work"
  },
  "75c76cc54ec51ced": {
   "lane": true,
@@ -22075,17 +21910,6 @@
   "seniority": "individual",
   "convertible": true,
   "why": "Agent systems engineer running ML experiments and evaluations; pay above $200k"
- },
- "0217d74e491852f3": {
-  "lane": false,
-  "sector": "tech",
-  "engagement": "permanent",
-  "hourly_low": 145.19,
-  "hourly_high": 161.06,
-  "us_or_remote": true,
-  "seniority": "lead",
-  "convertible": false,
-  "why": "Manager role leading a team, not hands-on AI engineering"
  },
  "eac76550b2d05bfd": {
   "lane": true,
@@ -24089,17 +23913,6 @@
   "convertible": false,
   "why": "AI functions platform engineering at LLM inference scale; Warsaw-based"
  },
- "766025e1c62713b2": {
-  "lane": false,
-  "sector": "tech",
-  "engagement": "permanent",
-  "hourly_low": null,
-  "hourly_high": null,
-  "us_or_remote": false,
-  "seniority": "associate_director",
-  "convertible": false,
-  "why": "Consulting delivery management with utilization target, not hands-on AI"
- },
  "7a8ef736fc3eac64": {
   "lane": true,
   "sector": "tech",
@@ -24826,17 +24639,6 @@
   "convertible": false,
   "why": "Developer platform and API engineering, not ML or statistics"
  },
- "c4442d95441760af": {
-  "lane": false,
-  "sector": "tech",
-  "engagement": "permanent",
-  "hourly_low": 122.6,
-  "hourly_high": 139.42,
-  "us_or_remote": true,
-  "seniority": "lead",
-  "convertible": false,
-  "why": "Engineering management of mobile AI team, not hands-on AI work"
- },
  "07b6302d2080e23a": {
   "lane": false,
   "sector": "tech",
@@ -25474,17 +25276,6 @@
   "seniority": "individual",
   "convertible": false,
   "why": "Hands-on AI systems architect role; no pay stated."
- },
- "e42edc643f6cae5a": {
-  "lane": false,
-  "sector": "tech",
-  "engagement": "permanent",
-  "hourly_low": null,
-  "hourly_high": null,
-  "us_or_remote": true,
-  "seniority": "director",
-  "convertible": false,
-  "why": "Product management leadership for AI agents, not hands-on AI work."
  },
  "0e3a9521262e927c": {
   "lane": true,
@@ -28742,17 +28533,6 @@
   "convertible": true,
   "why": "Tech lead for applied AI search; pay at least $300K"
  },
- "d91a67a86ab4dc49": {
-  "lane": false,
-  "sector": "tech",
-  "engagement": "permanent",
-  "hourly_low": 86.54,
-  "hourly_high": 144.23,
-  "us_or_remote": true,
-  "seniority": "lead",
-  "convertible": false,
-  "why": "Product management role, not hands-on AI or statistics"
- },
  "ed9db4952d91ea7a": {
   "lane": true,
   "sector": "tech",
@@ -29181,17 +28961,6 @@
   "seniority": "lead",
   "convertible": false,
   "why": "Engineering management of data products, not statistical work"
- },
- "f8d21cb11bb4b167": {
-  "lane": false,
-  "sector": "other",
-  "engagement": "permanent",
-  "hourly_low": null,
-  "hourly_high": null,
-  "us_or_remote": true,
-  "seniority": "lead",
-  "convertible": false,
-  "why": "AI strategy and enablement management, not hands-on modeling"
  },
  "8610b06b559b4a03": {
   "lane": true,
@@ -32801,28 +32570,6 @@
   "convertible": true,
   "why": "Head-level AI leader building AI tools; director-plus AI role."
  },
- "b131377048efa2f4": {
-  "lane": false,
-  "sector": "other",
-  "engagement": "permanent",
-  "hourly_low": null,
-  "hourly_high": null,
-  "us_or_remote": true,
-  "seniority": "vp_head",
-  "convertible": false,
-  "why": "Second-line risk review and governance of AI assets, not hands-on AI work."
- },
- "4c0293ce92fb6c0a": {
-  "lane": false,
-  "sector": "other",
-  "engagement": "permanent",
-  "hourly_low": null,
-  "hourly_high": null,
-  "us_or_remote": true,
-  "seniority": "vp_head",
-  "convertible": false,
-  "why": "Second-line risk review and governance of AI assets, not hands-on AI work."
- },
  "1091323d48f88eff": {
   "lane": true,
   "sector": "other",
@@ -32943,17 +32690,6 @@
   "seniority": "vp_head",
   "convertible": true,
   "why": "Head of AI and data analytics; director-plus, $250k salary."
- },
- "7fd66df8bc2e526e": {
-  "lane": false,
-  "sector": "other",
-  "engagement": "permanent",
-  "hourly_low": 108.17,
-  "hourly_high": 144.23,
-  "us_or_remote": true,
-  "seniority": "vp_head",
-  "convertible": false,
-  "why": "AI underwriting product leadership, not hands-on AI or statistical work."
  },
  "830f3931ccce65e9": {
   "lane": true,
@@ -36068,17 +35804,6 @@
   "convertible": false,
   "why": "Senior AI platform Python engineer contract; only estimated pay"
  },
- "69f2b7f6d5bf2cc3": {
-  "lane": false,
-  "sector": "tech",
-  "engagement": "permanent",
-  "hourly_low": null,
-  "hourly_high": null,
-  "us_or_remote": true,
-  "seniority": "director",
-  "convertible": false,
-  "why": "AI strategy and program leadership, not hands-on modeling or engineering"
- },
  "470b125259ff8f38": {
   "lane": false,
   "sector": "tech",
@@ -36089,17 +35814,6 @@
   "seniority": "lead",
   "convertible": false,
   "why": "Databricks data platform engineering, not centred on ML or AI models"
- },
- "b1fe7b66093db784": {
-  "lane": false,
-  "sector": "other",
-  "engagement": "permanent",
-  "hourly_low": null,
-  "hourly_high": null,
-  "us_or_remote": true,
-  "seniority": "vp_head",
-  "convertible": false,
-  "why": "AI product leadership role, not hands-on AI or statistical work"
  },
  "20de7afe1a36098e": {
   "lane": false,
@@ -36474,17 +36188,6 @@
   "seniority": "lead",
   "convertible": false,
   "why": "Principal statistician for quantum materials validation; individual contributor"
- },
- "2c5c3f34fec18066": {
-  "lane": false,
-  "sector": "other",
-  "engagement": "permanent",
-  "hourly_low": 120.19,
-  "hourly_high": 168.27,
-  "us_or_remote": true,
-  "seniority": "vp_head",
-  "convertible": false,
-  "why": "AI product management, not hands-on AI or statistics work"
  },
  "6347125c9128d553": {
   "lane": true,
@@ -38443,17 +38146,6 @@
   "seniority": "individual",
   "convertible": false,
   "why": "Hands-on LLM/RAG AI engineer, NYC permanent, $150-175k"
- },
- "ca214bc18874d32c": {
-  "lane": false,
-  "sector": "other",
-  "engagement": "permanent",
-  "hourly_low": 72.12,
-  "hourly_high": 91.35,
-  "us_or_remote": true,
-  "seniority": "director",
-  "convertible": false,
-  "why": "Construction technology and AI strategy, program management focus"
  },
  "bc91e71b88fa10ff": {
   "lane": true,
@@ -41117,17 +40809,6 @@
   "convertible": false,
   "why": "Advanced statistical models and RWE/HEOR analyses in R and SAS"
  },
- "fe9ceada91c7704b": {
-  "lane": false,
-  "sector": "health",
-  "engagement": "permanent",
-  "hourly_low": null,
-  "hourly_high": null,
-  "us_or_remote": true,
-  "seniority": "individual",
-  "convertible": false,
-  "why": "AI strategy consulting role, not hands-on modeling or engineering"
- },
  "3a5f6c2ec3b24835": {
   "lane": true,
   "sector": "health",
@@ -42480,17 +42161,6 @@
   "seniority": "individual",
   "convertible": false,
   "why": "Senior biostatistics at a CRO; approves SAPs, not sole company statistician"
- },
- "ec9e41f50fb07571": {
-  "lane": false,
-  "sector": "tech",
-  "engagement": "unclear",
-  "hourly_low": null,
-  "hourly_high": null,
-  "us_or_remote": false,
-  "seniority": "individual",
-  "convertible": false,
-  "why": "Program management of AI initiatives, not hands-on AI work"
  },
  "5722a927f846850d": {
   "lane": true,

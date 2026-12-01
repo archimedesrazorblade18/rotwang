@@ -2149,7 +2149,28 @@ def keep_role(r, prof: dict, company: str, ck: str, agency: bool = False,
             "remote": r.remote, "fit": r.fit, "posted": r.posted, "lane": bool(lane),
             "us": bool(r.remote) or us_or_remote(r.location),
             "agency": agency, "company": company, "ck": ck, "sk": sector_known,
-            "body": (r.body or "")[:1800]}
+            "body": _excerpt(r.body or "")}
+
+
+# Where a posting's real content starts. Many open with a long "Who we are" and
+# values block, so the first 1,800 characters never reached the duties or the
+# skills (Kymera's AI role was judged on its company blurb alone).
+_ROLE_START = re.compile(r"(how you.ll make an impact|what you.ll do|what you will do|responsibilit|"
+                         r"the role\b|about the role|role overview|position summary|job summary|"
+                         r"key duties|your impact|in this role|the opportunity)", re.I)
+_BOILER = re.compile(r"(equal (employment )?opportunity|e-?verify|reasonable accommodation|without regard to|"
+                     r"we are proud to be an equal|privacy notice|recruitment agencies)", re.I)
+
+
+def _excerpt(body: str, n: int = 3200) -> str:
+    """What Claude reads of a posting: a short opening, then the duties and
+    skills, with the legal boilerplate taken out. Pay lines are kept."""
+    paras = [p for p in re.split(r"\n\s*\n|(?<=[.!?])\s{2,}", body) if not _BOILER.search(p)]
+    text = "\n\n".join(p.strip() for p in paras if p.strip())
+    m = _ROLE_START.search(text)
+    if m and m.start() > 500:
+        text = text[:300].rstrip() + " … " + text[m.start():]
+    return text[:n]
 
 
 # ── the classifier: Claude reads each job ────────────────────────────────────
@@ -2166,6 +2187,10 @@ For each posting, read the title AND the description and return one JSON object 
                           // engineering, MLOps for models, AI data scientists, AI architects and
                           // hands-on AI consultants. NOT AI work: annotation, labelling, "AI trainer",
                           // model rating or evaluation gigs, AI sales, AI product or program management.
+                          // AI LEADERS DO count when they also build or direct AI solutions: head of AI,
+                          // director of AI / data science, "AI strategy & applications" roles that
+                          // prototype, build or ship AI tools, or own AI platforms and governance at a
+                          // biotech, pharma or health company (e.g. a company's first AI leader).
                           // In energy that means: statistics, data science, ML / AI, forecasting (load,
                           // price, generation, weather), risk / reliability / asset-failure modeling,
                           // optimization / operations research, trading or market quantitative analysis,
