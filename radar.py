@@ -2387,7 +2387,8 @@ def apply_verdicts(rows: list[dict]) -> list[dict]:
                 r["hourly"] = h if 0 < h <= 400 else r.get("hourly")
             if "us_or_remote" in v:
                 # a reading can't overrule a plainly US location ("onsite Connecticut")
-                r["us"] = bool(v["us_or_remote"]) or us_or_remote(r.get("location") or "")
+                loc = (r.get("location") or "").strip()
+                r["us"] = bool(v["us_or_remote"]) or bool(loc and (_US.search(loc) or _US_STATE.search(loc)))
             r["why"] = v.get("why", "")
             r["seniority"] = v.get("seniority", "")
             if leadership_title(r["title"]) and _CORE_LEAD.search(r["title"] or ""):
