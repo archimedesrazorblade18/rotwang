@@ -206343,7 +206343,7 @@
    "curated",
    "feed"
   ],
-  "status": "feed",
+  "status": "watching",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -206351,7 +206351,16 @@
    "agency"
   ],
   "checked": "2026-11-19",
-  "staff_checked": "2026-11-30"
+  "staff_checked": "2026-11-30",
+  "ats": "haley",
+  "token": "careers.penfieldsearch.com",
+  "careers": "https://careers.penfieldsearch.com/",
+  "careers_system": "haley",
+  "found_by": "staffing site",
+  "resolved": "2026-12-01",
+  "verified": "2026-12-01",
+  "fails": 0,
+  "site_by": "hand"
  },
  "planetpharma": {
   "name": "Planet Pharma",
@@ -206367,8 +206376,7 @@
    "agency",
    "tech"
   ],
-  "checked": "2026-11-19",
-  "staff_checked": "2026-11-30"
+  "checked": "2026-11-19"
  },
  "scibio": {
   "name": "Sci.bio",
@@ -206477,8 +206485,7 @@
   "sectors": [
    "agency"
   ],
-  "checked": "2026-11-19",
-  "staff_checked": "2026-11-30"
+  "checked": "2026-11-19"
  },
  "epmscientific": {
   "name": "EPM Scientific",
@@ -206507,8 +206514,7 @@
   "sectors": [
    "agency"
   ],
-  "checked": "2026-11-30",
-  "staff_checked": "2026-11-30"
+  "checked": "2026-11-30"
  },
  "hobsonprior": {
   "name": "Hobson Prior",
@@ -206523,8 +206529,7 @@
   "sectors": [
    "agency"
   ],
-  "checked": "2026-11-30",
-  "staff_checked": "2026-11-30"
+  "checked": "2026-11-30"
  },
  "rbwconsulting": {
   "name": "RBW Consulting",
@@ -206595,8 +206600,7 @@
   "sectors": [
    "agency"
   ],
-  "checked": "2026-11-30",
-  "staff_checked": "2026-11-30"
+  "checked": "2026-11-30"
  },
  "ipharmconsulting": {
   "name": "i-Pharm Consulting",
@@ -206682,8 +206686,7 @@
   "sectors": [
    "agency"
   ],
-  "checked": "2026-11-30",
-  "staff_checked": "2026-11-30"
+  "checked": "2026-11-30"
  },
  "yoh": {
   "name": "Yoh",
@@ -206699,8 +206702,7 @@
    "agency",
    "tech"
   ],
-  "checked": "2026-11-30",
-  "staff_checked": "2026-11-30"
+  "checked": "2026-11-30"
  },
  "systemone": {
   "name": "System One",
@@ -206717,8 +206719,7 @@
    "energy"
   ],
   "checked": "2026-11-19",
-  "wrong_board": "greenhouse:system",
-  "staff_checked": "2026-11-30"
+  "wrong_board": "greenhouse:system"
  },
  "talentburst": {
   "name": "TalentBurst",
@@ -206749,8 +206750,7 @@
    "agency",
    "energy"
   ],
-  "checked": "2026-11-19",
-  "staff_checked": "2026-11-30"
+  "checked": "2026-11-19"
  },
  "insightglobal": {
   "name": "Insight Global",
@@ -206772,8 +206772,7 @@
   "verified": "2026-11-07",
   "fails": 0,
   "swept": "2026-12-01",
-  "open": 1,
-  "staff_checked": "2026-11-30"
+  "open": 1
  },
  "kellyscience": {
   "name": "Kelly Science",
@@ -206823,8 +206822,7 @@
   "verified": "2026-11-07",
   "fails": 0,
   "swept": "2026-12-01",
-  "open": 3,
-  "staff_checked": "2026-11-30"
+  "open": 3
  },
  "sthree": {
   "name": "SThree",
@@ -207032,8 +207030,7 @@
   "fails": 0,
   "swept": "2026-11-23",
   "open": 0,
-  "wrong_board": "greenhouse|apex",
-  "staff_checked": "2026-11-30"
+  "wrong_board": "greenhouse|apex"
  },
  "judge": {
   "name": "The Judge Group",
@@ -207079,8 +207076,7 @@
   "sectors": [
    "agency"
   ],
-  "checked": "2026-11-19",
-  "staff_checked": "2026-11-30"
+  "checked": "2026-11-19"
  },
  "axelonservices": {
   "name": "Axelon Services",
@@ -207123,8 +207119,7 @@
   "sectors": [
    "agency"
   ],
-  "checked": "2026-11-30",
-  "staff_checked": "2026-11-30"
+  "checked": "2026-11-30"
  },
  "mindlance": {
   "name": "Mindlance",
@@ -207295,8 +207290,7 @@
    "agency",
    "tech"
   ],
-  "checked": "2026-11-30",
-  "staff_checked": "2026-11-30"
+  "checked": "2026-11-30"
  },
  "hays": {
   "name": "Hays",
@@ -207357,8 +207351,7 @@
    "agency",
    "tech"
   ],
-  "checked": "2026-11-19",
-  "staff_checked": "2026-11-30"
+  "checked": "2026-11-19"
  },
  "jobot": {
   "name": "Jobot",
@@ -207374,8 +207367,7 @@
    "agency",
    "tech"
   ],
-  "checked": "2026-11-30",
-  "staff_checked": "2026-11-30"
+  "checked": "2026-11-30"
  },
  "cybercoders": {
   "name": "CyberCoders",
@@ -207412,8 +207404,7 @@
   "verified": "2026-11-07",
   "fails": 0,
   "swept": "2026-12-01",
-  "open": 1,
-  "staff_checked": "2026-11-30"
+  "open": 1
  },
  "compunnel": {
   "name": "Compunnel",
@@ -207662,8 +207653,7 @@
   "sectors": [
    "agency"
   ],
-  "checked": "2026-11-30",
-  "staff_checked": "2026-11-30"
+  "checked": "2026-11-30"
  },
  "blackdiamondnetworks": {
   "name": "Black Diamond Networks",
@@ -207692,8 +207682,7 @@
   "sectors": [
    "agency"
   ],
-  "checked": "2026-11-30",
-  "staff_checked": "2026-11-30"
+  "checked": "2026-11-30"
  },
  "joule": {
   "name": "Joule",
@@ -234272,8 +234261,7 @@
   "sectors": [
    "tech"
   ],
-  "checked": "2026-11-25",
-  "staff_checked": "2026-11-30"
+  "checked": "2026-11-25"
  },
  "smithhanleyassociates": {
   "name": "Smith Hanley Associates",
@@ -234289,8 +234277,7 @@
    "tech",
    "agency"
   ],
-  "checked": "2026-11-25",
-  "staff_checked": "2026-11-30"
+  "checked": "2026-11-25"
  },
  "analyticrecruiting": {
   "name": "Analytic Recruiting",
@@ -234334,8 +234321,7 @@
   "sectors": [
    "tech"
   ],
-  "checked": "2026-11-25",
-  "staff_checked": "2026-11-30"
+  "checked": "2026-11-25"
  },
  "aquent": {
   "name": "Aquent",
@@ -234399,8 +234385,7 @@
   "sectors": [
    "tech"
   ],
-  "checked": "2026-11-25",
-  "staff_checked": "2026-11-30"
+  "checked": "2026-11-25"
  },
  "intelliswift": {
   "name": "Intelliswift",
@@ -234499,8 +234484,7 @@
   "sectors": [
    "tech"
   ],
-  "checked": "2026-11-25",
-  "staff_checked": "2026-11-30"
+  "checked": "2026-11-25"
  },
  "xcede": {
   "name": "Xcede",
@@ -234571,8 +234555,7 @@
   "sectors": [
    "tech"
   ],
-  "checked": "2026-11-25",
-  "staff_checked": "2026-11-30"
+  "checked": "2026-11-25"
  },
  "beaconhill": {
   "name": "Beacon Hill",
@@ -234587,8 +234570,7 @@
   "sectors": [
    "tech"
   ],
-  "checked": "2026-11-25",
-  "staff_checked": "2026-11-30"
+  "checked": "2026-11-25"
  },
  "eliassen": {
   "name": "Eliassen Group",
@@ -234618,8 +234600,7 @@
   "sectors": [
    "tech"
   ],
-  "checked": "2026-11-25",
-  "staff_checked": "2026-11-30"
+  "checked": "2026-11-25"
  },
  "vaco": {
   "name": "Vaco",
@@ -235878,8 +235859,7 @@
   "trials": 0,
   "ticker": "",
   "added": "2026-11-25",
-  "sectors": [],
-  "staff_checked": "2026-11-30"
+  "sectors": []
  },
  "washingtonuniversityinstlouis": {
   "name": "Washington University in St. Louis",
@@ -240985,8 +240965,7 @@
   "trials": 0,
   "ticker": "",
   "added": "2026-11-30",
-  "sectors": [],
-  "staff_checked": "2026-11-30"
+  "sectors": []
  },
  "adeccous": {
   "name": "Adecco US, Inc.",
@@ -243228,8 +243207,7 @@
   "added": "2026-11-30",
   "sectors": [
    "agency"
-  ],
-  "staff_checked": "2026-11-30"
+  ]
  },
  "randstad": {
   "name": "Randstad",
@@ -243242,8 +243220,7 @@
   "added": "2026-11-30",
   "sectors": [
    "agency"
-  ],
-  "staff_checked": "2026-11-30"
+  ]
  },
  "smitharnoldpartners": {
   "name": "Smith Arnold Partners",
@@ -243256,8 +243233,7 @@
   "added": "2026-11-30",
   "sectors": [
    "agency"
-  ],
-  "staff_checked": "2026-11-30"
+  ]
  },
  "pipercompanies": {
   "name": "Piper Companies",
@@ -243270,8 +243246,7 @@
   "added": "2026-11-30",
   "sectors": [
    "agency"
-  ],
-  "staff_checked": "2026-11-30"
+  ]
  },
  "hirewell": {
   "name": "Hirewell",
@@ -243284,8 +243259,7 @@
   "added": "2026-11-30",
   "sectors": [
    "agency"
-  ],
-  "staff_checked": "2026-11-30"
+  ]
  },
  "meetlifesciences": {
   "name": "Meet Life Sciences",
@@ -243298,8 +243272,7 @@
   "added": "2026-11-30",
   "sectors": [
    "agency"
-  ],
-  "staff_checked": "2026-11-30"
+  ]
  },
  "jbsinternational": {
   "name": "JBS International",

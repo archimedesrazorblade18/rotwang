@@ -12,6 +12,7 @@ from __future__ import annotations
 import html as _html
 import json
 import os
+from concurrent.futures import ThreadPoolExecutor
 import re
 import socket
 import threading
@@ -287,6 +288,11 @@ def detect(page: str, page_url: str = ""):
                       t, re.I)
         if b:
             return "phenom", f"{b.group(1).lower()}|{b.group(2).lower()}"
+    # Haley Marketing job boards (careers.<staffing firm>.com/jb/<title>/<id>), fed from Bullhorn
+    if page_url and re.search(r"cdn\.haleymarketing|products/job-board/perl|arg=jb_details|/jb/[A-Za-z0-9-]+/\d{5,}", t):
+        host = (urlparse(page_url).hostname or "").lower()
+        if host:
+            return "haley", host
     if page_url and re.search(r"rmkcdn\.successfactors\.com|/platform/csb/", t):
         host = (urlparse(page_url).hostname or "").lower()
         if host and "successfactors" not in host:
@@ -1131,7 +1137,62 @@ def read_taleo_tbe(s, name, tok):
     return out, True
 
 
-READERS = {"bamboohr": read_bamboohr, "jibe": read_jibe, "taleotbe": read_taleo_tbe, "breezy": read_breezy, "pinpoint": read_pinpoint,
+def _haley_sitemaps(s, host):
+    """Every job sitemap a Haley job board publishes (robots.txt names it)."""
+    maps = [f"https://{host}/sitemap.xml"]
+    r = _get(s, f"https://{host}/robots.txt")
+    if r is not None:
+        maps += re.findall(r"(?im)^\s*sitemap:\s*(\S+)", r.text)
+    return list(dict.fromkeys(m.replace("http://", "https://", 1) for m in maps))
+
+
+def read_haley(s, name, host):
+    """Haley Marketing job boards (Penfield Search Partners and other staffing
+    firms): the board's sitemap lists every open posting, and each posting
+    page carries its full details as JobPosting data. Every listed posting
+    becomes a role, so none can go missing; a page that won't open still
+    gives its title and place from its address."""
+    jobs = {}
+    for sm in _haley_sitemaps(s, host):
+        r = _get(s, sm)
+        if r is None:
+            continue
+        for u in re.findall(r"<loc>\s*([^<\s]+/jb/[^<\s]+)\s*</loc>", r.text):
+            m = re.search(r"/jb/([^/]+)/(\d+)", u)
+            if m:
+                jobs.setdefault(m.group(2), (u.replace("http://", "https://", 1), m.group(1)))
+    if not jobs:
+        return [], False
+
+    def one(item):
+        jid, (url, slug) = item
+        title, _, place = slug.replace("-", " ").partition(" Jobs in ")
+        loc, etype, posted, body, remote = place, "", "", "", "remote" in slug.lower()
+        r = _get(s, url)
+        full = False
+        if r is not None:
+            for j in _jsonld_jobs(r.text):
+                title = j.get("title") or title
+                a = ((j.get("jobLocation") or {}) if isinstance(j.get("jobLocation"), dict) else {}).get("address") or {}
+                loc = ", ".join(v for v in [a.get("addressLocality"), a.get("addressRegion")] if isinstance(v, str) and v) or loc
+                et = j.get("employmentType") or ""
+                etype = " ".join(et) if isinstance(et, list) else str(et)
+                posted = j.get("datePosted") or ""
+                body = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", j.get("description") or ""))).strip()
+                remote = remote or j.get("jobLocationType") == "TELECOMMUTE" or "remote" in title.lower()
+                full = True
+                break
+        return full, _role(name, "Haley job board", title, url, loc, etype, remote, posted, body[:4000])
+
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        res = list(ex.map(one, sorted(jobs.items())))
+    out = [r for _, r in res]
+    print(f"    {name}: {len(jobs)} postings listed on {host}, {len(out)} on the radar's list, "
+          f"{sum(f for f, _ in res)} read in full")
+    return out, True
+
+
+READERS = {"haley": read_haley, "bamboohr": read_bamboohr, "jibe": read_jibe, "taleotbe": read_taleo_tbe, "breezy": read_breezy, "pinpoint": read_pinpoint,
            "teamtailor": read_teamtailor, "jazzhr": read_jazzhr, "jobvite": read_jobvite,
            "rippling": read_rippling, "icims": read_icims, "ukg": read_ukg, "oracle": read_oracle,
            "eightfold": read_eightfold, "adp": read_adp, "jsonld": read_jsonld,

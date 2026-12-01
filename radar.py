@@ -3382,7 +3382,7 @@ STAFF_TERMS = ["biostatistician", "biostatistics", "statistician", "statistical 
 _STAFF_SYSTEMS = {"workday", "greenhouse", "lever", "ashby", "smartrecruiters", "workable", "recruitee", "phenom",
                   "successfactors", "sfxml", "icims", "isolved", "bamboohr", "jazzhr", "breezy", "paylocity", "ukg",
                   "adp", "jobvite", "teamtailor", "rippling", "personio", "oracle", "eightfold", "radancy",
-                  "trinet", "jobscore", "pinpoint"}
+                  "trinet", "jobscore", "pinpoint", "haley"}
 _JOB_HREF = re.compile(r"/(?:jobs?|job-details?|job-listing|careers?/job|position|opening|vacanc(?:y|ies))/[^?#]{4,}", re.I)
 
 
@@ -4447,7 +4447,7 @@ def main() -> int:
             t0 = time.time()
             roles, ok = read_board(s, {"ats": ats, "token": tok, "name": tok.split("|")[0], "sectors": ["pharma"]})
             print(f"  {spec}: ok={ok} {len(roles)} roles in {time.time() - t0:.0f}s")
-            for r in roles[:8]:
+            for r in roles[:60]:
                 print(f"      {r.title[:60]:60} | {r.location[:24]:24} | {r.url[:90]}")
         return 0
     if a.hosts:
