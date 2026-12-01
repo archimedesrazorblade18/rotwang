@@ -119,7 +119,9 @@ def is_company_page(html: str, name: str, domain: str = "") -> bool:
     if not key:
         return False
     title = _title(html)
-    body = re.sub(r"[^a-z0-9]+", " ", re.sub(r"<[^>]+>", " ", html[:150000].lower()))
+    # Inline styles and scripts can fill the first 150,000 characters (Nektar's do)
+    text = re.sub(r"<(style|script)\b.*?</\1>", " ", html, flags=re.I | re.S)
+    body = re.sub(r"[^a-z0-9]+", " ", re.sub(r"<[^>]+>", " ", text[:150000].lower()))
     squashed = re.sub(r"[^a-z0-9]", "", title)
     full = " ".join(ws)
     in_title = all(w in squashed for w in key)
