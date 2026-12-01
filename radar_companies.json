@@ -1997,7 +1997,7 @@
   "token": "https://avenuetx.com/contact-us/careers/",
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
-  "fails": 1,
+  "fails": 0,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -4058,7 +4058,7 @@
   "token": "cytokinetics",
   "resolved": "2026-12-01",
   "verified": "2026-12-01",
-  "fails": 1
+  "fails": 2
  },
  "cytomedtherapeutics": {
   "name": "CytoMed Therapeutics",
@@ -8165,7 +8165,7 @@
   "token": "https://www.mustangbio.com/careers/",
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
-  "fails": 1,
+  "fails": 0,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -24802,7 +24802,7 @@
   "token": "https://manage.wn.com/employment/?from=https://wn.com/Tanabe",
   "resolved": "2026-12-01",
   "verified": "2026-12-01",
-  "fails": 0,
+  "fails": 1,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -38329,7 +38329,7 @@
   "fails": 0,
   "found_by": "careers page",
   "swept": "2026-12-01",
-  "open": 3
+  "open": 2
  },
  "gen1elifesciences": {
   "name": "GEn1E Lifesciences",
@@ -44107,7 +44107,7 @@
   "token": "https://www.innocarepharma.com/career",
   "resolved": "2026-12-01",
   "verified": "2026-12-01",
-  "fails": 1,
+  "fails": 0,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -49017,7 +49017,7 @@
   "token": "https://www.lgchem.com:443/main/index",
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
-  "fails": 1,
+  "fails": 0,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -55976,7 +55976,7 @@
   "found_by": "careers page",
   "wrong_board": "workday|abbott.wd5.myworkdayjobs.com|abbott|abbottcareers",
   "swept": "2026-12-01",
-  "open": 26
+  "open": 29
  },
  "evolveimmuneunited": {
   "name": "EvolveImmune United",
@@ -65653,7 +65653,7 @@
   "token": "https://geneditbio.com/careers",
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
-  "fails": 0,
+  "fails": 1,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -92175,7 +92175,7 @@
   "sources": [
    "fda"
   ],
-  "status": "watching",
+  "status": "stale",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -92193,7 +92193,7 @@
   "token": "https://ivybiomedical.com/careers.html",
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
-  "fails": 2,
+  "fails": 3,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -92571,7 +92571,7 @@
   "token": "https://lnkbiomed.com/m61.php",
   "resolved": "2026-11-26",
   "verified": "2026-11-26",
-  "fails": 2,
+  "fails": 0,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -93774,7 +93774,9 @@
   "resolved": "2026-11-26",
   "verified": "2026-11-26",
   "fails": 0,
-  "found_by": "careers page"
+  "found_by": "careers page",
+  "swept": "2026-12-01",
+  "open": 0
  },
  "hsiner": {
   "name": "Hsiner",
@@ -100094,7 +100096,9 @@
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
   "fails": 0,
-  "found_by": "careers page"
+  "found_by": "careers page",
+  "swept": "2026-12-01",
+  "open": 0
  },
  "aitaustrianinstituteoftechnology": {
   "name": "Ait Austrian Institute of Technology",
@@ -100140,7 +100144,9 @@
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
   "fails": 0,
-  "found_by": "careers page"
+  "found_by": "careers page",
+  "swept": "2026-12-01",
+  "open": 15
  },
  "eosimaging": {
   "name": "Eos Imaging",
@@ -104438,7 +104444,9 @@
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
   "fails": 0,
-  "found_by": "careers page"
+  "found_by": "careers page",
+  "swept": "2026-12-01",
+  "open": 1
  },
  "nuralogix": {
   "name": "Nuralogix",
@@ -115745,7 +115753,9 @@
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
   "fails": 0,
-  "found_by": "careers page"
+  "found_by": "careers page",
+  "swept": "2026-12-01",
+  "open": 0
  },
  "terumoeuropenv": {
   "name": "Terumo Europe N.V",
@@ -116554,7 +116564,7 @@
   "token": "https://toetal-solutions.com/careers/",
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
-  "fails": 0,
+  "fails": 1,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -118752,7 +118762,9 @@
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
   "fails": 0,
-  "found_by": "careers page"
+  "found_by": "careers page",
+  "swept": "2026-12-01",
+  "open": 1
  },
  "getsetsurgical": {
   "name": "Getset Surgical",
@@ -135663,7 +135675,7 @@
   "sources": [
    "fda"
   ],
-  "status": "stale",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -135673,7 +135685,7 @@
   "country": "KR",
   "clearances": 1,
   "specialty": "Radiology",
-  "checked": "2026-11-07",
+  "checked": "2026-12-01",
   "careers_checked": "2026-11-26",
   "website": "iaidonline.org",
   "careers": "https://iaidonline.org/careers",
@@ -168969,7 +168981,7 @@
   "fails": 0,
   "found_by": "careers page",
   "swept": "2026-12-01",
-  "open": 0
+  "open": 3
  },
  "veranexswitzerland": {
   "name": "Veranex Switzerland",
@@ -219729,7 +219741,7 @@
   "token": "https://moleculight.com/careers/",
   "resolved": "2026-11-26",
   "verified": "2026-11-26",
-  "fails": 1,
+  "fails": 0,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -226018,7 +226030,7 @@
   "verified": "2026-11-25",
   "fails": 0,
   "swept": "2026-12-01",
-  "open": 8
+  "open": 7
  },
  "generalmotors": {
   "name": "General Motors",
@@ -227295,7 +227307,7 @@
   "verified": "2026-11-25",
   "fails": 0,
   "swept": "2026-12-01",
-  "open": 1
+  "open": 0
  },
  "plus": {
   "name": "Plus",
@@ -228527,7 +228539,7 @@
   "verified": "2026-11-25",
   "fails": 0,
   "swept": "2026-12-01",
-  "open": 137
+  "open": 136
  },
  "anthropic": {
   "name": "Anthropic",
@@ -232103,7 +232115,7 @@
   "verified": "2026-11-25",
   "fails": 0,
   "swept": "2026-12-01",
-  "open": 4
+  "open": 6
  },
  "khanacademy": {
   "name": "Khan Academy",
@@ -234275,7 +234287,7 @@
   "careers": "https://careers.teksystems.com/us/en",
   "careers_system": "phenom",
   "swept": "2026-12-01",
-  "open": 2
+  "open": 0
  },
  "randstaddigital": {
   "name": "Randstad Digital",
@@ -243989,6 +244001,28 @@
  },
  "digitalcareerinstitute": {
   "name": "Digital Career Institute",
+  "sources": [
+   "feed"
+  ],
+  "status": "feed",
+  "trials": 0,
+  "ticker": "",
+  "added": "2026-12-01",
+  "sectors": []
+ },
+ "buildersfirstsource": {
+  "name": "Builders FirstSource",
+  "sources": [
+   "feed"
+  ],
+  "status": "feed",
+  "trials": 0,
+  "ticker": "",
+  "added": "2026-12-01",
+  "sectors": []
+ },
+ "uprospect": {
+  "name": "UPROSPECT",
   "sources": [
    "feed"
   ],
