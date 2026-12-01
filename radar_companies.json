@@ -84,7 +84,7 @@
   "resolved": "2026-09-26",
   "fails": 0,
   "swept": "2026-12-01",
-  "open": 5,
+  "open": 8,
   "verified": "2026-09-26",
   "sectors": [
    "pharma",
@@ -4058,7 +4058,7 @@
   "token": "cytokinetics",
   "resolved": "2026-12-01",
   "verified": "2026-12-01",
-  "fails": 1
+  "fails": 2
  },
  "cytomedtherapeutics": {
   "name": "CytoMed Therapeutics",
@@ -5690,7 +5690,7 @@
    "sec",
    "ctgov"
   ],
-  "status": "watching",
+  "status": "stale",
   "trials": 2,
   "ticker": "HROW",
   "added": "2026-09-26",
@@ -5707,7 +5707,7 @@
   "token": "https://www.harrow.com/careers",
   "resolved": "2026-12-01",
   "verified": "2026-12-01",
-  "fails": 2,
+  "fails": 3,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -6559,7 +6559,7 @@
   "fails": 0,
   "found_by": "careers page",
   "swept": "2026-12-01",
-  "open": 10
+  "open": 9
  },
  "johnsonjohnson": {
   "name": "Johnson & Johnson",
@@ -7345,7 +7345,7 @@
   "sources": [
    "sec"
   ],
-  "status": "watching",
+  "status": "stale",
   "trials": 0,
   "ticker": "LQDA",
   "added": "2026-09-26",
@@ -7361,7 +7361,7 @@
   "token": "https://liquidia.com/careers",
   "resolved": "2026-12-01",
   "verified": "2026-12-01",
-  "fails": 2,
+  "fails": 3,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -8138,7 +8138,7 @@
   "token": "https://moonlaketx.com/careers",
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
-  "fails": 0,
+  "fails": 1,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -9900,7 +9900,7 @@
   "resolved": "2026-09-26",
   "fails": 0,
   "swept": "2026-12-01",
-  "open": 2,
+  "open": 3,
   "verified": "2026-09-26",
   "sectors": [
    "pharma",
@@ -15791,7 +15791,7 @@
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
-  "open": 1
+  "open": 0
  },
  "humacyte": {
   "name": "Humacyte",
@@ -17353,7 +17353,7 @@
   "resolved": "2026-09-26",
   "fails": 0,
   "swept": "2026-12-01",
-  "open": 38,
+  "open": 39,
   "verified": "2026-09-26",
   "sectors": [
    "biotech",
@@ -19070,7 +19070,7 @@
   "fails": 0,
   "found_by": "careers page",
   "swept": "2026-12-01",
-  "open": 3
+  "open": 2
  },
  "nrchealth": {
   "name": "NRC Health",
@@ -20137,7 +20137,7 @@
   "resolved": "2026-09-26",
   "fails": 0,
   "swept": "2026-12-01",
-  "open": 43,
+  "open": 41,
   "verified": "2026-09-26",
   "sectors": [
    "diagnostics",
@@ -20708,7 +20708,7 @@
   "fails": 0,
   "found_by": "careers page",
   "swept": "2026-12-01",
-  "open": 7
+  "open": 8
  },
  "magichealthdbanollahealth": {
   "name": "Magic Health",
@@ -22769,7 +22769,7 @@
   "token": "https://domainhero.com/tag/employment/",
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
-  "fails": 0,
+  "fails": 1,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -23064,7 +23064,9 @@
   "wrong_board": "phenom|jobs.merck.com|us/en",
   "swept": "2026-12-01",
   "open": 10,
-  "part_of": "Merck"
+  "part_of": "Merck",
+  "rechecked": "2026-12-01",
+  "board_of": "Merck"
  },
  "dailynouri": {
   "name": "Daily Nouri",
@@ -24800,7 +24802,7 @@
   "token": "https://manage.wn.com/employment/?from=https://wn.com/Tanabe",
   "resolved": "2026-12-01",
   "verified": "2026-12-01",
-  "fails": 0,
+  "fails": 1,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -26451,7 +26453,9 @@
   "resolved": "2026-12-01",
   "verified": "2026-12-01",
   "fails": 0,
-  "found_by": "careers page"
+  "found_by": "careers page",
+  "swept": "2026-12-01",
+  "open": 1
  },
  "intelligentbiosolutions": {
   "name": "Intelligent Bio Solutions",
@@ -29126,7 +29130,8 @@
   "wrong_board": "phenom|careers.gene.com|us/en",
   "swept": "2026-12-01",
   "open": 39,
-  "part_of": "Genentech"
+  "part_of": "Genentech",
+  "rechecked": "2026-12-01"
  },
  "integrotheranostics": {
   "name": "Integro Theranostics",
@@ -34278,7 +34283,7 @@
   "resolved": "2026-09-26",
   "fails": 0,
   "swept": "2026-12-01",
-  "open": 2,
+  "open": 3,
   "verified": "2026-09-26",
   "sectors": [
    "device"
@@ -35003,7 +35008,8 @@
   "sectors": [
    "biopharma"
   ],
-  "wrong_board": "greenhouse|uniqurebiopharmabv"
+  "wrong_board": "greenhouse|uniqurebiopharmabv",
+  "careers_checked": "2026-12-01"
  },
  "echosens": {
   "name": "Echosens",
@@ -35306,7 +35312,7 @@
   "sources": [
    "ctgov"
   ],
-  "status": "watching",
+  "status": "stale",
   "trials": 1,
   "ticker": "",
   "added": "2026-09-26",
@@ -35321,7 +35327,7 @@
   "token": "https://www.hotspotthera.com/careers/",
   "resolved": "2026-12-01",
   "verified": "2026-12-01",
-  "fails": 2,
+  "fails": 3,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -40221,7 +40227,9 @@
   "found_by": "careers page",
   "swept": "2026-12-01",
   "open": 3,
-  "wrong_board": "successfactors|careers.pharming.com"
+  "wrong_board": "successfactors|careers.pharming.com",
+  "rechecked": "2026-12-01",
+  "same_site_as": "Pharming Group N.V"
  },
  "aesculapbiologics": {
   "name": "Aesculap Biologics",
@@ -40564,7 +40572,7 @@
   "resolved": "2026-09-26",
   "fails": 0,
   "swept": "2026-12-01",
-  "open": 6,
+  "open": 5,
   "verified": "2026-09-26",
   "sectors": [
    "biopharma",
@@ -41386,7 +41394,7 @@
   "verified": "2026-11-07",
   "fails": 0,
   "swept": "2026-12-01",
-  "open": 2
+  "open": 0
  },
  "aurontherapeutics": {
   "name": "Auron Therapeutics",
@@ -44099,7 +44107,7 @@
   "token": "https://www.innocarepharma.com/career",
   "resolved": "2026-12-01",
   "verified": "2026-12-01",
-  "fails": 0,
+  "fails": 1,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -49133,7 +49141,7 @@
   "sources": [
    "ctgov"
   ],
-  "status": "watching",
+  "status": "stale",
   "trials": 1,
   "ticker": "",
   "added": "2026-09-26",
@@ -49148,7 +49156,7 @@
   "token": "https://actinogen.com.au/careers",
   "resolved": "2026-12-01",
   "verified": "2026-12-01",
-  "fails": 2,
+  "fails": 3,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -49980,7 +49988,7 @@
   "token": "http://www.minoryx.com/careers/",
   "resolved": "2026-12-01",
   "verified": "2026-12-01",
-  "fails": 0,
+  "fails": 1,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -55285,7 +55293,7 @@
   "token": "https://arjmedical.co.za/careers",
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
-  "fails": 1,
+  "fails": 0,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -55966,7 +55974,7 @@
   "found_by": "careers page",
   "wrong_board": "workday|abbott.wd5.myworkdayjobs.com|abbott|abbottcareers",
   "swept": "2026-12-01",
-  "open": 24
+  "open": 29
  },
  "evolveimmuneunited": {
   "name": "EvolveImmune United",
@@ -64011,7 +64019,7 @@
   "added": "2026-09-26",
   "checked": "2026-11-30",
   "resolved": "2026-12-01",
-  "fails": 1,
+  "fails": 2,
   "swept": "2026-12-01",
   "open": 0,
   "wrong_board": "ashby:access",
@@ -70510,7 +70518,7 @@
   "fails": 0,
   "found_by": "careers page",
   "swept": "2026-12-01",
-  "open": 53
+  "open": 52
  },
  "glenmarkspecialtysa": {
   "name": "Glenmark Specialty S.A",
@@ -74503,7 +74511,7 @@
   "sources": [
    "ctgov"
   ],
-  "status": "watching",
+  "status": "stale",
   "trials": 1,
   "ticker": "",
   "added": "2026-09-26",
@@ -74518,7 +74526,7 @@
   "token": "https://zumutor.com/careers/",
   "resolved": "2026-12-01",
   "verified": "2026-12-01",
-  "fails": 2,
+  "fails": 3,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -75572,7 +75580,7 @@
   "token": "https://www.istar-medical.com/careers/",
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
-  "fails": 0,
+  "fails": 1,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -76434,7 +76442,7 @@
   "sources": [
    "curated"
   ],
-  "status": "watching",
+  "status": "stale",
   "trials": 0,
   "ticker": "",
   "added": "2026-09-26",
@@ -76449,7 +76457,7 @@
   "token": "https://www.lundbeck.com/global/careers",
   "resolved": "2026-12-01",
   "verified": "2026-12-01",
-  "fails": 2,
+  "fails": 3,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -77838,7 +77846,7 @@
   "fails": 0,
   "found_by": "careers page",
   "swept": "2026-12-01",
-  "open": 25
+  "open": 24
  },
  "precisionformedicine": {
   "name": "Precision For Medicine",
@@ -77918,7 +77926,7 @@
   "token": "allucent",
   "resolved": "2026-12-01",
   "verified": "2026-12-01",
-  "fails": 1,
+  "fails": 2,
   "swept": "2026-12-01",
   "open": 10
  },
@@ -77990,7 +77998,9 @@
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
   "fails": 0,
-  "found_by": "careers page"
+  "found_by": "careers page",
+  "swept": "2026-12-01",
+  "open": 18
  },
  "premierresearch": {
   "name": "Premier Research",
@@ -78470,7 +78480,9 @@
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
   "fails": 0,
-  "found_by": "careers page"
+  "found_by": "careers page",
+  "swept": "2026-12-01",
+  "open": 1
  },
  "lindushealth": {
   "name": "Lindus Health",
@@ -78709,7 +78721,7 @@
   "fails": 0,
   "found_by": "careers page",
   "swept": "2026-12-01",
-  "open": 11
+  "open": 17
  },
  "cerevelclinical": {
   "name": "Cerevel Clinical",
@@ -80465,7 +80477,9 @@
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
   "fails": 0,
-  "found_by": "careers page"
+  "found_by": "careers page",
+  "swept": "2026-12-01",
+  "open": 0
  },
  "aethlonmedical": {
   "name": "Aethlon Medical",
@@ -81215,7 +81229,7 @@
   "sources": [
    "sec"
   ],
-  "status": "watching",
+  "status": "mismatch",
   "trials": 0,
   "ticker": "IRTC",
   "added": "2026-11-07",
@@ -81223,7 +81237,7 @@
    "device"
   ],
   "country": "US",
-  "checked": "2026-11-25",
+  "checked": "2026-12-01",
   "careers_checked": "2026-11-25",
   "website": "irhythmtech.com",
   "careers": "https://www.irhythmtech.com/us/en/who-we-are/careers",
@@ -81233,7 +81247,9 @@
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
   "fails": 0,
-  "found_by": "careers page"
+  "found_by": "careers page",
+  "wrong_board": "workday|irhythmtech.wd5.myworkdayjobs.com|irhythmtech|irhythm",
+  "part_of": "iRhythm Technologies"
  },
  "korumedicalsystems": {
   "name": "KORU Medical Systems",
@@ -82988,7 +83004,7 @@
   "fails": 0,
   "found_by": "careers page",
   "swept": "2026-12-01",
-  "open": 2
+  "open": 3
  },
  "unitedhealthproducts": {
   "name": "United Health Products",
@@ -84256,7 +84272,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -84300,7 +84316,9 @@
   "found_by": "careers page",
   "swept": "2026-12-01",
   "open": 31,
-  "wrong_board": "phenom|careers.roche.com|global/en"
+  "wrong_board": "phenom|careers.roche.com|global/en",
+  "rechecked": "2026-12-01",
+  "same_site_as": "Roche"
  },
  "ihealthlabs": {
   "name": "Ihealth Labs",
@@ -84562,7 +84580,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -84617,7 +84635,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -84653,7 +84671,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -84912,7 +84930,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -84978,7 +84996,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -84996,7 +85014,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -85118,7 +85136,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -85174,7 +85192,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -85193,7 +85211,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -85211,7 +85229,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -85489,7 +85507,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -85556,7 +85574,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -85796,7 +85814,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -85880,7 +85898,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -86006,7 +86024,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -86166,7 +86184,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -86563,7 +86581,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -86636,7 +86654,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -86895,7 +86913,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -87038,7 +87056,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -87266,7 +87284,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -87302,7 +87320,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -87320,7 +87338,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -87442,7 +87460,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -87757,7 +87775,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -87832,7 +87850,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -87868,7 +87886,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -87886,7 +87904,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -87988,7 +88006,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -88154,7 +88172,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -88412,7 +88430,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -88542,7 +88560,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -88639,7 +88657,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -88676,7 +88694,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -88815,7 +88833,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -88955,7 +88973,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -89009,7 +89027,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -89092,7 +89110,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -89205,7 +89223,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -89854,7 +89872,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -89890,7 +89908,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -90350,7 +90368,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -90405,7 +90423,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -90500,7 +90518,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -90573,7 +90591,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -90591,7 +90609,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -90712,7 +90730,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -90783,7 +90801,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -90857,7 +90875,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -90934,7 +90952,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -91128,7 +91146,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -91165,7 +91183,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -91212,7 +91230,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -91277,7 +91295,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -91483,7 +91501,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -91519,7 +91537,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -91835,7 +91853,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -92181,7 +92199,7 @@
   "token": "https://uniqa.dental/careers/",
   "resolved": "2026-11-26",
   "verified": "2026-11-26",
-  "fails": 2,
+  "fails": 0,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -92295,7 +92313,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -92373,7 +92391,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -92391,7 +92409,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -92429,7 +92447,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -92578,7 +92596,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -92775,7 +92793,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -92830,7 +92848,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -93740,7 +93758,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -94055,7 +94073,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -94205,7 +94223,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -94335,7 +94353,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -94389,7 +94407,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -94427,7 +94445,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -94445,7 +94463,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -94487,7 +94505,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -94505,7 +94523,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -94768,7 +94786,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -94806,7 +94824,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -94966,7 +94984,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -94984,7 +95002,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -95050,7 +95068,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -95161,7 +95179,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -95232,7 +95250,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -95329,7 +95347,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -95366,7 +95384,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -95414,7 +95432,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -95576,7 +95594,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -95641,7 +95659,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -95901,7 +95919,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -95966,7 +95984,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -95985,7 +96003,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -96041,7 +96059,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -96059,7 +96077,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -96077,7 +96095,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -96095,7 +96113,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -96131,7 +96149,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -96549,7 +96567,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -96615,7 +96633,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -96633,7 +96651,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -96651,7 +96669,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -96905,7 +96923,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -96980,7 +96998,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -97046,7 +97064,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -97064,7 +97082,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -97270,7 +97288,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -97566,7 +97584,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -97622,7 +97640,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -97658,7 +97676,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -97743,7 +97761,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -97859,7 +97877,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -97877,7 +97895,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -98131,7 +98149,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -98270,7 +98288,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -98381,7 +98399,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -98419,7 +98437,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -98598,7 +98616,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -98616,7 +98634,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -98756,7 +98774,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -98950,7 +98968,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -99173,7 +99191,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -99209,7 +99227,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -99369,7 +99387,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -99406,7 +99424,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -99424,7 +99442,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -99555,7 +99573,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -99667,7 +99685,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -99686,7 +99704,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -99741,7 +99759,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -99832,7 +99850,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -99995,7 +100013,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -100154,7 +100172,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -100436,7 +100454,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -100635,7 +100653,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -100684,7 +100702,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -100720,7 +100738,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -100813,7 +100831,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -101006,7 +101024,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -101042,7 +101060,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -101096,7 +101114,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -101172,7 +101190,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -101190,7 +101208,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -101226,7 +101244,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -101419,7 +101437,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -101474,7 +101492,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -101492,7 +101510,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -101784,7 +101802,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -102046,7 +102064,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -102137,7 +102155,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -102192,7 +102210,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -102258,7 +102276,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -102324,7 +102342,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -102514,7 +102532,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -102579,7 +102597,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -102925,7 +102943,7 @@
   "token": "https://www.eminentspine.com/careers-thank-you/",
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
-  "fails": 1,
+  "fails": 0,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -102936,7 +102954,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -103310,7 +103328,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -103440,7 +103458,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -103699,7 +103717,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -103717,7 +103735,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -103850,7 +103868,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -104186,7 +104204,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -104423,7 +104441,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -104949,7 +104967,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -105219,7 +105237,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -105267,7 +105285,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -105285,7 +105303,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -105528,7 +105546,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -105789,7 +105807,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -105894,7 +105912,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -105986,7 +106004,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -106058,7 +106076,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -106151,7 +106169,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -106259,7 +106277,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -106491,7 +106509,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -106755,7 +106773,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -106773,7 +106791,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -107002,7 +107020,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -107386,7 +107404,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -107498,7 +107516,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -107712,7 +107730,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -107778,7 +107796,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -107900,7 +107918,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -108020,7 +108038,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -108093,7 +108111,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -108368,7 +108386,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -108684,7 +108702,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -108794,7 +108812,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -108841,7 +108859,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -108859,7 +108877,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -109265,7 +109283,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -109548,7 +109566,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -109660,7 +109678,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -109678,7 +109696,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -109732,7 +109750,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -110371,7 +110389,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -110425,7 +110443,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -110504,7 +110522,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -110620,7 +110638,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -110638,7 +110656,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -110936,7 +110954,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -110973,7 +110991,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -111084,7 +111102,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -111150,7 +111168,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -111186,7 +111204,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -111493,7 +111511,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -111511,7 +111529,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -111766,7 +111784,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -111831,7 +111849,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -112388,7 +112406,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -112555,7 +112573,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -112592,7 +112610,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -112657,7 +112675,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -112722,7 +112740,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -112934,7 +112952,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -113025,7 +113043,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -113239,7 +113257,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -113454,7 +113472,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -113472,7 +113490,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -113683,7 +113701,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -113824,7 +113842,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -113926,7 +113944,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -114142,7 +114160,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -114302,7 +114320,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -114385,7 +114403,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -114532,7 +114550,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -114662,7 +114680,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -114680,7 +114698,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -114846,7 +114864,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -114864,7 +114882,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -114956,7 +114974,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -115094,7 +115112,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -115141,7 +115159,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -115159,7 +115177,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -115234,7 +115252,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -115252,7 +115270,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -115345,7 +115363,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -115666,7 +115684,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -115777,7 +115795,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -115836,7 +115854,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -115883,7 +115901,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -116253,7 +116271,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -116571,7 +116589,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -116589,7 +116607,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -116661,7 +116679,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -116754,7 +116772,7 @@
   "sources": [
    "fda"
   ],
-  "status": "stale",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -116764,7 +116782,7 @@
   "country": "DE",
   "clearances": 1,
   "specialty": "Ophthalmic",
-  "checked": "2026-11-07",
+  "checked": "2026-12-01",
   "careers_checked": "2026-11-26",
   "website": "od-os.ru",
   "careers": "https://od-os.ru/",
@@ -116802,7 +116820,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -116868,7 +116886,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -116942,7 +116960,7 @@
   "token": "cresilon",
   "resolved": "2026-12-01",
   "verified": "2026-12-01",
-  "fails": 1,
+  "fails": 2,
   "found_by": "careers page",
   "swept": "2026-12-01",
   "open": 0
@@ -116952,7 +116970,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -117056,7 +117074,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -117336,7 +117354,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -117450,7 +117468,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -117587,7 +117605,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -117634,7 +117652,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -117718,7 +117736,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -117737,7 +117755,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -117755,7 +117773,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -117936,7 +117954,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -117954,7 +117972,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -118020,7 +118038,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -118092,7 +118110,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -118110,7 +118128,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -118148,7 +118166,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -118625,7 +118643,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -118834,7 +118852,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -118852,7 +118870,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -118971,7 +118989,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -119045,7 +119063,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -119064,7 +119082,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -119205,7 +119223,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -119243,7 +119261,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -119326,7 +119344,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -119559,7 +119577,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -119703,7 +119721,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -119828,7 +119846,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -120105,7 +120123,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -120224,7 +120242,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -120391,7 +120409,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -120559,7 +120577,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -120651,7 +120669,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -120688,7 +120706,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -120724,7 +120742,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -120923,7 +120941,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -121335,7 +121353,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -121353,7 +121371,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -121447,7 +121465,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -121632,7 +121650,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -121806,7 +121824,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -121854,7 +121872,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -121937,7 +121955,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -122110,7 +122128,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -122231,7 +122249,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -122381,7 +122399,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -122417,7 +122435,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -122435,7 +122453,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -122453,7 +122471,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -122500,7 +122518,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -122536,7 +122554,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -122592,7 +122610,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -122665,7 +122683,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -122748,7 +122766,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -122958,7 +122976,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -123126,7 +123144,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -123164,7 +123182,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -123182,7 +123200,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -123255,7 +123273,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -123310,7 +123328,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -123535,7 +123553,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -123775,7 +123793,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -124008,7 +124026,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -124044,7 +124062,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -124062,7 +124080,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -124099,7 +124117,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -124117,7 +124135,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -124208,7 +124226,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -124255,7 +124273,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -124273,7 +124291,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -124291,7 +124309,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -124496,7 +124514,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -124570,7 +124588,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -124588,7 +124606,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -125054,7 +125072,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -125127,7 +125145,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -125367,7 +125385,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -125496,7 +125514,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -125618,7 +125636,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -125759,7 +125777,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -125946,7 +125964,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -125982,7 +126000,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -126000,7 +126018,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -126054,7 +126072,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -126354,7 +126372,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -126564,7 +126582,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -126611,7 +126629,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -126805,7 +126823,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -127102,7 +127120,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -127139,7 +127157,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -127157,7 +127175,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -127176,7 +127194,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -127336,7 +127354,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -127590,7 +127608,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -127646,7 +127664,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -127665,7 +127683,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -127701,7 +127719,7 @@
   "token": "https://www.adeor.com/en/career/",
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
-  "fails": 1,
+  "fails": 0,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -127838,7 +127856,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -127987,7 +128005,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -128005,7 +128023,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -128052,7 +128070,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -128070,7 +128088,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -128088,7 +128106,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -128106,7 +128124,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -128153,7 +128171,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -128189,7 +128207,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -128207,7 +128225,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -128308,7 +128326,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -128638,7 +128656,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -128725,7 +128743,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -128975,7 +128993,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "mismatch",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -128986,7 +129004,8 @@
   "clearances": 1,
   "specialty": "Hematology",
   "checked": "2026-12-01",
-  "careers_checked": "2026-12-01"
+  "careers_checked": "2026-12-01",
+  "wrong_board": "greenhouse:universal"
  },
  "cardioringtechnologiestaiwanbranch": {
   "name": "Cardio Ring Technologies Inc. Taiwan Branch",
@@ -129069,7 +129088,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -129153,7 +129172,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -129171,7 +129190,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -129310,7 +129329,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -129406,7 +129425,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -129424,7 +129443,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -129442,7 +129461,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -129460,7 +129479,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -129583,7 +129602,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -129601,7 +129620,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -129619,7 +129638,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -129655,7 +129674,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -129785,7 +129804,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -129950,7 +129969,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -130074,7 +130093,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -130221,7 +130240,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -130361,7 +130380,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -130579,7 +130598,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -130662,7 +130681,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -130716,7 +130735,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -130846,7 +130865,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -130937,7 +130956,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -130984,7 +131003,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -131044,7 +131063,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -131081,7 +131100,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -131117,7 +131136,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -131183,7 +131202,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -131239,7 +131258,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -131428,7 +131447,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -131626,7 +131645,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -131730,7 +131749,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -131749,7 +131768,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -131891,7 +131910,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -131909,7 +131928,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -131927,7 +131946,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -131966,7 +131985,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -132135,7 +132154,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -132154,7 +132173,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -132424,7 +132443,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -132567,7 +132586,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -132661,7 +132680,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -132857,7 +132876,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -132875,7 +132894,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -133021,7 +133040,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -133160,7 +133179,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -133208,7 +133227,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -133300,7 +133319,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -133356,7 +133375,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -133553,7 +133572,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -133589,7 +133608,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -133645,7 +133664,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -133663,7 +133682,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -133749,7 +133768,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -133879,7 +133898,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -134032,7 +134051,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -134112,7 +134131,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -134131,7 +134150,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -134167,7 +134186,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -134232,7 +134251,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -134250,7 +134269,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -134305,7 +134324,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -134323,7 +134342,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -134490,7 +134509,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -134508,7 +134527,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -134690,7 +134709,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -135067,7 +135086,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -135179,7 +135198,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -135197,7 +135216,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -135366,7 +135385,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -135639,7 +135658,7 @@
   "token": "https://iaidonline.org/careers",
   "resolved": "2026-11-26",
   "verified": "2026-11-26",
-  "fails": 0,
+  "fails": 1,
   "found_by": "careers page",
   "careers_system": "page",
   "swept": "2026-12-01",
@@ -136344,7 +136363,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -136436,7 +136455,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -136491,7 +136510,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -136563,7 +136582,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -136675,7 +136694,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -136813,7 +136832,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -136897,7 +136916,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -136981,7 +137000,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -137073,7 +137092,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -137228,7 +137247,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -137367,7 +137386,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -137422,7 +137441,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -137506,7 +137525,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -137876,7 +137895,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -138110,7 +138129,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -138408,7 +138427,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -138504,7 +138523,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -138523,7 +138542,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -138577,7 +138596,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -138737,7 +138756,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -139148,7 +139167,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -139251,7 +139270,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -139698,7 +139717,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -139874,7 +139893,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -140015,7 +140034,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -140165,7 +140184,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -140249,7 +140268,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -140267,7 +140286,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -140304,7 +140323,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -140394,7 +140413,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -140484,7 +140503,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -140503,7 +140522,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -140541,7 +140560,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -140577,7 +140596,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -140617,7 +140636,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -140915,7 +140934,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -141055,7 +141074,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -141381,7 +141400,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -141706,7 +141725,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -141796,7 +141815,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -141872,7 +141891,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -141965,7 +141984,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -142093,7 +142112,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -142185,7 +142204,7 @@
   "token": "ensodata",
   "resolved": "2026-12-01",
   "verified": "2026-12-01",
-  "fails": 1,
+  "fails": 2,
   "found_by": "careers page",
   "swept": "2026-12-01",
   "open": 0
@@ -142342,7 +142361,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -142361,7 +142380,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -142435,7 +142454,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -142453,7 +142472,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -142489,7 +142508,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -142507,7 +142526,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -142731,7 +142750,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -142749,7 +142768,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -142990,7 +143009,7 @@
    "fda",
    "curated"
   ],
-  "status": "mismatch",
+  "status": "watching",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -143011,14 +143030,14 @@
   "verified": "2026-11-25",
   "fails": 0,
   "found_by": "careers page",
-  "wrong_board": "workday|irhythmtech.wd5.myworkdayjobs.com|irhythmtech|irhythm"
+  "site_by": "fold"
  },
  "womworldofmedicine": {
   "name": "W.O.M. World of Medicine",
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -143036,7 +143055,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -143102,7 +143121,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -143409,7 +143428,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -143530,7 +143549,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -143613,7 +143632,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -143697,7 +143716,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -143715,7 +143734,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -143789,7 +143808,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -143826,7 +143845,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -143918,7 +143937,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -144028,7 +144047,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -144368,7 +144387,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -144386,7 +144405,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -144404,7 +144423,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -144422,7 +144441,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -144561,7 +144580,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -144855,7 +144874,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -144963,7 +144982,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -144981,7 +145000,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -145000,7 +145019,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -145063,7 +145082,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -145081,7 +145100,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -145157,7 +145176,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -145379,7 +145398,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -145463,7 +145482,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -145528,7 +145547,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -145593,7 +145612,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -145658,7 +145677,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -145727,7 +145746,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -145781,7 +145800,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -145933,7 +145952,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -146104,7 +146123,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -146381,7 +146400,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -146491,7 +146510,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -146509,7 +146528,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -146635,7 +146654,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -147063,7 +147082,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -147081,7 +147100,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -147197,7 +147216,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -147378,7 +147397,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -147396,7 +147415,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -147451,7 +147470,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -147706,7 +147725,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -147996,7 +148015,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -148050,7 +148069,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -148254,7 +148273,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -148291,7 +148310,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -148365,7 +148384,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -148617,7 +148636,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -148832,7 +148851,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -148899,7 +148918,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -148971,7 +148990,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -149025,7 +149044,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -149256,7 +149275,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -149331,7 +149350,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -149368,7 +149387,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -149562,7 +149581,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -149756,7 +149775,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -150034,7 +150053,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -150072,7 +150091,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -150137,7 +150156,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -150260,7 +150279,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -150393,7 +150412,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -150506,7 +150525,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -150542,7 +150561,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -150596,7 +150615,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -150691,7 +150710,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -150745,7 +150764,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -150829,7 +150848,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -150866,7 +150885,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -150885,7 +150904,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -150950,7 +150969,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -151071,7 +151090,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -151411,7 +151430,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -151448,7 +151467,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -151538,7 +151557,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -151556,7 +151575,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -151745,7 +151764,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -152006,7 +152025,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -152108,7 +152127,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -152220,7 +152239,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -152327,7 +152346,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -152510,7 +152529,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -152670,7 +152689,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -152724,7 +152743,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -152868,7 +152887,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -152923,7 +152942,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -153016,7 +153035,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -153549,7 +153568,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -153567,7 +153586,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -153949,7 +153968,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -154146,7 +154165,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -154240,7 +154259,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -154770,7 +154789,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -154807,7 +154826,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -155164,7 +155183,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -155182,7 +155201,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -155267,7 +155286,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -155371,7 +155390,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -155668,7 +155687,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -155742,7 +155761,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -155865,7 +155884,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -155987,7 +156006,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -156052,7 +156071,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -156366,7 +156385,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -156471,7 +156490,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -156507,7 +156526,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -156543,7 +156562,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -156608,7 +156627,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -156682,7 +156701,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -156851,7 +156870,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -157095,7 +157114,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -157331,7 +157350,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -157367,7 +157386,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -157385,7 +157404,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -157903,7 +157922,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -157976,7 +157995,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -158013,7 +158032,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -158031,7 +158050,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -158078,7 +158097,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -158096,7 +158115,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -158170,7 +158189,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -158189,7 +158208,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -158311,7 +158330,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -158349,7 +158368,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -158634,7 +158653,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -158670,7 +158689,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -158688,7 +158707,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -158707,7 +158726,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -158865,7 +158884,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -158883,7 +158902,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -158901,7 +158920,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -158967,7 +158986,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -159192,7 +159211,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -159265,7 +159284,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -159319,7 +159338,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -159525,7 +159544,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -159561,7 +159580,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -159731,7 +159750,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -159797,7 +159816,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -159906,7 +159925,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -160076,7 +160095,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -160097,7 +160116,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -160450,7 +160469,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -160487,7 +160506,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -160795,7 +160814,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -160832,7 +160851,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -160982,7 +161001,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -161047,7 +161066,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -161065,7 +161084,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -161225,7 +161244,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -161317,7 +161336,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -161646,7 +161665,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -161936,7 +161955,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -161992,7 +162011,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -162141,7 +162160,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -162225,7 +162244,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -162406,7 +162425,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -162424,7 +162443,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -162460,7 +162479,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -162715,7 +162734,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -162794,7 +162813,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -162831,7 +162850,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -162897,7 +162916,7 @@
   "sources": [
    "fda"
   ],
-  "status": "error",
+  "status": "none",
   "trials": 0,
   "ticker": "",
   "added": "2026-11-07",
@@ -163501,7 +163520,7 @@
   "token": "organox",
   "resolved": "2026-12-01",
   "verified": "2026-12-01",
-  "fails": 1,
+  "fails": 2,
   "found_by": "careers page",
   "swept": "2026-12-01",
   "open": 1
@@ -164640,7 +164659,7 @@
   "fails": 0,
   "found_by": "careers page",
   "swept": "2026-12-01",
-  "open": 31
+  "open": 35
  },
  "promega": {
   "name": "Promega",
@@ -168927,7 +168946,7 @@
   "fails": 0,
   "found_by": "careers page",
   "swept": "2026-12-01",
-  "open": 0
+  "open": 3
  },
  "veranexswitzerland": {
   "name": "Veranex Switzerland",
@@ -169282,7 +169301,7 @@
   "fails": 0,
   "found_by": "careers page",
   "swept": "2026-12-01",
-  "open": 1
+  "open": 2
  },
  "cergenx": {
   "name": "CergenX",
@@ -188637,7 +188656,7 @@
   "verified": "2026-11-07",
   "fails": 0,
   "swept": "2026-12-01",
-  "open": 17
+  "open": 18
  },
  "precisionquantomics": {
   "name": "Precision Quantomics",
@@ -205943,7 +205962,7 @@
   "verified": "2026-11-07",
   "fails": 0,
   "swept": "2026-12-01",
-  "open": 1
+  "open": 2
  },
  "ulsolutions": {
   "name": "UL Solutions",
@@ -217921,7 +217940,7 @@
   "verified": "2026-11-16",
   "fails": 0,
   "swept": "2026-12-01",
-  "open": 7
+  "open": 8
  },
  "cadmus": {
   "name": "Cadmus",
@@ -223823,7 +223842,7 @@
   "verified": "2026-11-25",
   "fails": 0,
   "swept": "2026-12-01",
-  "open": 26
+  "open": 16
  },
  "groq": {
   "name": "Groq",
@@ -227894,7 +227913,7 @@
   "verified": "2026-11-25",
   "fails": 0,
   "swept": "2026-12-01",
-  "open": 27
+  "open": 26
  },
  "block": {
   "name": "Block",
@@ -230824,7 +230843,7 @@
   "verified": "2026-11-25",
   "fails": 0,
   "swept": "2026-12-01",
-  "open": 4
+  "open": 5
  },
  "nubank": {
   "name": "Nubank",
@@ -230880,7 +230899,7 @@
   "verified": "2026-11-25",
   "fails": 0,
   "swept": "2026-12-01",
-  "open": 7
+  "open": 8
  },
  "rootinsurance": {
   "name": "Root Insurance",
@@ -231994,7 +232013,7 @@
   "token": "ateam",
   "resolved": "2026-11-25",
   "verified": "2026-11-25",
-  "fails": 0,
+  "fails": 1,
   "swept": "2026-12-01",
   "open": 0
  },
@@ -233677,7 +233696,7 @@
   "verified": "2026-11-25",
   "fails": 0,
   "swept": "2026-12-01",
-  "open": 4
+  "open": 6
  },
  "ipsosmma": {
   "name": "Ipsos MMA",
@@ -233761,7 +233780,7 @@
   "verified": "2026-11-25",
   "fails": 0,
   "swept": "2026-12-01",
-  "open": 13
+  "open": 11
  },
  "datatonic": {
   "name": "Datatonic",
@@ -234758,7 +234777,7 @@
   "token": "cynet-corp",
   "resolved": "2026-11-30",
   "verified": "2026-11-30",
-  "fails": 1,
+  "fails": 2,
   "found_by": "staffing site",
   "careers": "https://apply.workable.com/cynet-corp/",
   "careers_system": "workable",
@@ -243614,6 +243633,171 @@
  },
  "massmutual": {
   "name": "MassMutual",
+  "sources": [
+   "feed"
+  ],
+  "status": "feed",
+  "trials": 0,
+  "ticker": "",
+  "added": "2026-12-01",
+  "sectors": []
+ },
+ "starbucks": {
+  "name": "Starbucks",
+  "sources": [
+   "feed"
+  ],
+  "status": "feed",
+  "trials": 0,
+  "ticker": "",
+  "added": "2026-12-01",
+  "sectors": []
+ },
+ "educationalempowerment": {
+  "name": "Educational Empowerment Group",
+  "sources": [
+   "feed"
+  ],
+  "status": "feed",
+  "trials": 0,
+  "ticker": "",
+  "added": "2026-12-01",
+  "sectors": []
+ },
+ "netspeek": {
+  "name": "NetSpeek",
+  "sources": [
+   "feed"
+  ],
+  "status": "feed",
+  "trials": 0,
+  "ticker": "",
+  "added": "2026-12-01",
+  "sectors": []
+ },
+ "constellationbrands": {
+  "name": "Constellation Brands",
+  "sources": [
+   "feed"
+  ],
+  "status": "feed",
+  "trials": 0,
+  "ticker": "",
+  "added": "2026-12-01",
+  "sectors": []
+ },
+ "farmbureaufinancialservices": {
+  "name": "Farm Bureau Financial Services",
+  "sources": [
+   "feed"
+  ],
+  "status": "feed",
+  "trials": 0,
+  "ticker": "",
+  "added": "2026-12-01",
+  "sectors": []
+ },
+ "vnshealth": {
+  "name": "VNS Health",
+  "sources": [
+   "feed"
+  ],
+  "status": "feed",
+  "trials": 0,
+  "ticker": "",
+  "added": "2026-12-01",
+  "sectors": []
+ },
+ "rhinomedical": {
+  "name": "Rhino Medical",
+  "sources": [
+   "feed"
+  ],
+  "status": "feed",
+  "trials": 0,
+  "ticker": "",
+  "added": "2026-12-01",
+  "sectors": []
+ },
+ "jarpindustries": {
+  "name": "JARP Industries Inc",
+  "sources": [
+   "feed"
+  ],
+  "status": "feed",
+  "trials": 0,
+  "ticker": "",
+  "added": "2026-12-01",
+  "sectors": []
+ },
+ "plains": {
+  "name": "Plains",
+  "sources": [
+   "feed"
+  ],
+  "status": "feed",
+  "trials": 0,
+  "ticker": "",
+  "added": "2026-12-01",
+  "sectors": []
+ },
+ "brph": {
+  "name": "BRPH",
+  "sources": [
+   "feed"
+  ],
+  "status": "feed",
+  "trials": 0,
+  "ticker": "",
+  "added": "2026-12-01",
+  "sectors": []
+ },
+ "ziosk": {
+  "name": "Ziosk",
+  "sources": [
+   "feed"
+  ],
+  "status": "feed",
+  "trials": 0,
+  "ticker": "",
+  "added": "2026-12-01",
+  "sectors": []
+ },
+ "truelogic": {
+  "name": "Truelogic",
+  "sources": [
+   "feed"
+  ],
+  "status": "feed",
+  "trials": 0,
+  "ticker": "",
+  "added": "2026-12-01",
+  "sectors": []
+ },
+ "dwyerinstruments": {
+  "name": "Dwyer Instruments, LLC.",
+  "sources": [
+   "feed"
+  ],
+  "status": "feed",
+  "trials": 0,
+  "ticker": "",
+  "added": "2026-12-01",
+  "sectors": []
+ },
+ "litify": {
+  "name": "Litify",
+  "sources": [
+   "feed"
+  ],
+  "status": "feed",
+  "trials": 0,
+  "ticker": "",
+  "added": "2026-12-01",
+  "sectors": []
+ },
+ "raydar": {
+  "name": "Raydar",
   "sources": [
    "feed"
   ],
