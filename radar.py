@@ -3723,6 +3723,13 @@ def staffing_sitemap_jobs(reg: dict, prof: dict) -> list[dict]:
     firm_keys = {company_key(n) for n in list(conf) + _feed_firms()}
 
     def one(plan):
+        try:
+            return _one(plan)
+        except Exception as e:                     # one odd site must not stop the others
+            log(f"sitemap {plan[0]}: {e.__class__.__name__}: {e}")
+            return plan[0], -1, 0, []
+
+    def _one(plan):
         name, f = plan
         sm = f["sitemap"] if isinstance(f["sitemap"], dict) else {}
         s = radar_session()
@@ -3735,7 +3742,10 @@ def staffing_sitemap_jobs(reg: dict, prof: dict) -> list[dict]:
         lane = [u for u in jobs if quant_title(_slug_title(u)) or strict_title(_slug_title(u)) or leadership_title(_slug_title(u))]
         rows = []
         for u in lane[:int(sm.get("open", 40))]:
-            d = _job_detail(s, u) if not sm.get("no_open") else {}
+            try:
+                d = _job_detail(s, u) if not sm.get("no_open") else {}
+            except Exception:
+                d = {}
             title = d.get("title") or _slug_title(u)
             row = _engine_role(reg, prof, title, name, d.get("loc", ""), d.get("pay", ""), d.get("jtype", ""), u,
                                d.get("posted", ""), d.get("body", ""),
@@ -3750,7 +3760,7 @@ def staffing_sitemap_jobs(reg: dict, prof: dict) -> list[dict]:
     with ThreadPoolExecutor(max_workers=8) as ex:
         for name, n_jobs, n_lane, rows in ex.map(one, plans):
             out += rows
-            report.append(f"{name} {len(rows)}/{n_lane}/{n_jobs}")
+            report.append(f"{name} {len(rows)}/{n_lane}/{n_jobs}" if n_jobs >= 0 else f"{name} failed")
     print(f"  Staffing sitemaps: {len(plans)} firms, {len(out)} candidates (kept / lane titles / all jobs listed)")
     print(f"    {', '.join(report)}")
     return out
