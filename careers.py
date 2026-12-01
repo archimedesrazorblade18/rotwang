@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import html as _html
 import json
+import os
 import re
 import socket
 import threading
@@ -195,10 +196,17 @@ def find_website(s, name: str):
     for d in primary + clear + wiki[:3] + domain_guesses(name):
         if d not in cands:
             cands.append(d)
+    dbg = os.getenv("RADAR_DEBUG_SITE") == "1"
+    if dbg:
+        print(f"      candidates: clearbit={clear} wikidata={wiki} -> {cands[:12]}")
     for i, d in enumerate(cands[:12]):
         if not _resolves(d):
+            if dbg:
+                print(f"      {d}: does not resolve")
             continue
         r = _get(s, f"https://{d}/") or _get(s, f"https://www.{d}/")
+        if dbg:
+            print(f"      {d}: {'no answer' if r is None else (r.status_code, r.url, _title(r.text)[:50], is_company_page(r.text, name, d))}")
         if r is None:
             continue
         host = (urlparse(r.url).hostname or d).lower()
@@ -348,7 +356,33 @@ def _links(page: str, base: str):
         yield urljoin(base, _html.unescape(href)), _html.unescape(" ".join(label.split()))
 
 
+def _jibe_near(s, page_url: str, domain: str = ""):
+    """iCIMS found: is there a Jibe site in front of it? The careers page's own
+    host first, then careers.<domain> and jobs.<domain>."""
+    root = (domain or urlparse(page_url or "").hostname or "").lower().removeprefix("www.")
+    hosts = []
+    for h in ((urlparse(page_url or "").hostname or "").lower(), f"careers.{root}", f"jobs.{root}"):
+        if h and h not in hosts and not h.endswith("icims.com") and root:
+            hosts.append(h)
+    for h in hosts:
+        if h.startswith(("careers.", "jobs.")) and not _resolves(h):
+            continue
+        j = jibe_host(s, f"https://{h}/")
+        if j:
+            return j
+    return None
+
+
 def find_careers(s, name: str, domain: str, home: str = ""):
+    hit = _find_careers(s, name, domain, home)
+    if hit and hit.get("ats") == "icims":
+        j = _jibe_near(s, hit["careers"], domain)
+        if j:
+            return {"careers": f"https://{j}/jobs", "ats": "jibe", "token": j}
+    return hit
+
+
+def _find_careers(s, name: str, domain: str, home: str = ""):
     """Look for the careers system starting from the homepage.
     Returns {"careers": url, "ats": ..., "token": ...}; ats is None when the
     careers page was found but its system wasn't recognised."""
@@ -387,8 +421,6 @@ def find_careers(s, name: str, domain: str, home: str = ""):
         if re.search(r"404|not[-_ ]found", final, re.I) or re.search(r"page not found|404", _title(page)):
             continue
         hit = detect(final, final) or detect(page, final)
-        if hit and hit[0] == "icims" and jibe_host(s, final):
-            return {"careers": final, "ats": "jibe", "token": jibe_host(s, final)}
         if hit and not hit[0].startswith("unread"):
             return {"careers": final, "ats": hit[0], "token": hit[1]}
         if hit:
@@ -424,7 +456,7 @@ def find_system(s, url: str):
         return None
     hit = detect(r.text, r.url)
     if hit and hit[0] == "icims":
-        j = jibe_host(s, r.url)
+        j = _jibe_near(s, r.url)
         if j:
             return "jibe", j, r.url
     if hit and not hit[0].startswith("unread"):

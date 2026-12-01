@@ -4215,6 +4215,7 @@ def main() -> int:
             print(careers.peek(s, u))
         return 0
     if a.find_test:
+        os.environ["RADAR_DEBUG_SITE"] = "1"
         s = requests.Session()
         for spec in a.find_test:
             name, _, force = spec.partition("=")
