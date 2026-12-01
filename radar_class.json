@@ -42799,5 +42799,49 @@
   "seniority": "individual",
   "convertible": false,
   "why": "Influencer marketing campaign management, not analytics; UK/Europe based."
+ },
+ "12d96ee67a54bb9f": {
+  "lane": true,
+  "sector": "health",
+  "engagement": "permanent",
+  "hourly_low": null,
+  "hourly_high": null,
+  "us_or_remote": true,
+  "seniority": "associate_director",
+  "convertible": false,
+  "why": "Associate director HEOR and RWE studies at biotech; not director-level"
+ },
+ "83ea650a0cb5090f": {
+  "lane": true,
+  "sector": "health",
+  "engagement": "permanent",
+  "hourly_low": null,
+  "hourly_high": null,
+  "us_or_remote": true,
+  "seniority": "director",
+  "convertible": true,
+  "why": "Director-level analytics leadership for biotech commercial insights; no pay stated"
+ },
+ "5a5db4f88b2639ee": {
+  "lane": true,
+  "sector": "tech",
+  "engagement": "unclear",
+  "hourly_low": null,
+  "hourly_high": null,
+  "us_or_remote": true,
+  "seniority": "individual",
+  "convertible": false,
+  "why": "AI/ML security architect via staffing firm; engagement type unstated"
+ },
+ "beb8000bfb30bbb0": {
+  "lane": false,
+  "sector": "other",
+  "engagement": "permanent",
+  "hourly_low": null,
+  "hourly_high": null,
+  "us_or_remote": true,
+  "seniority": "individual",
+  "convertible": false,
+  "why": "Full-time investment reporting role; generic BI reporting, not statistical work"
  }
 }
