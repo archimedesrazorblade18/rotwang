@@ -133,8 +133,11 @@ async def one(browser, name, url):
             if req.resource_type not in ("xhr", "fetch"):
                 return
             ct = (resp.headers or {}).get("content-type", "")
-            entry = {"url": req.url, "method": req.method, "post": (req.post_data or "")[:3000],
-                     "status": resp.status, "ct": ct[:60]}
+            entry = {"url": req.url, "method": req.method, "post": (req.post_data or "")[:6000],
+                     "status": resp.status, "ct": ct[:60],
+                     "headers": {k: v for k, v in (await req.all_headers()).items()
+                                 if k.lower() not in ("cookie", "user-agent", "accept-encoding", "content-length")
+                                 and not k.startswith(":")}}
             if "json" in ct:
                 try:
                     j = await resp.json()
@@ -192,6 +195,22 @@ async def one(browser, name, url):
             rec["api_other_json"] = [c for c in new if c.get("items") and c not in api][:3]
             if KW in page.url.lower():
                 rec["get_template"] = page.url.replace(quote_plus(KW), "{q}").replace(quote(KW), "{q}").replace(KW, "{q}")
+            # open one result, to learn what a job's own address looks like
+            first = next((t for c in new for it in (c.get("items") or []) for t in (it[4] or [])), None) \
+                or next((t for t in rec["sample"] if len(t) > 12), None)
+            if first:
+                try:
+                    before_url = page.url
+                    await page.get_by_text(first[:60], exact=False).first.click(timeout=5000)
+                    try:
+                        await page.wait_for_load_state("networkidle", timeout=8000)
+                    except Exception:
+                        pass
+                    await page.wait_for_timeout(1500)
+                    rec["detail_example"] = {"title": first, "url": page.url, "changed": page.url != before_url}
+                    await page.go_back(timeout=15000)
+                except Exception as e:
+                    rec["detail_example"] = {"title": first, "error": e.__class__.__name__}
             # same search with a nonsense word: does it filter?
             await page.goto(jobs_page, wait_until="domcontentloaded", timeout=45000)
             try:
