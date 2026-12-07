@@ -18,6 +18,7 @@ def text(h):
 
 
 s = requests.Session()
+ERRS = []
 r = s.get("https://app.allstemconnections.com/CareerSearch", headers=UA, timeout=60)
 t = r.text
 cats = {int(m.group(1)): html.unescape(m.group(2)) for m in
@@ -40,6 +41,10 @@ def one(row):
             break
         except Exception as e:
             r = None
+            row.setdefault("exc", []).append(f"{e.__class__.__name__}: {str(e)[:200]}")
+            if len(ERRS) < 5:
+                ERRS.append(1)
+                print("EXC", row["url"], e.__class__.__name__, str(e)[:300], flush=True)
             time.sleep(3)
     if r is None or not r.ok:
         row["err"] = getattr(r, "status_code", "fail")
@@ -73,7 +78,7 @@ rows.sort(key=lambda r: (0 if r["cat"].startswith(("Biotech", "Medical", "Qualit
 START = time.time()
 out = []
 def guarded(row):
-    if time.time() - START > 38 * 60:
+    if time.time() - START > 30 * 60:
         row["err"] = "skipped (time)"
         return row
     t0 = time.time()
