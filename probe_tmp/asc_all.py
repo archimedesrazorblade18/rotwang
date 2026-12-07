@@ -1,7 +1,13 @@
 """Scratch: read every All STEM Connections posting (list page + each detail page's JSON-LD) into probe_out/asc_all.json."""
 import os, re, json, time, html
 from concurrent.futures import ThreadPoolExecutor
-import requests
+import requests, threading
+_tl = threading.local()
+
+def sess():
+    if not hasattr(_tl, 's'):
+        _tl.s = requests.Session()
+    return _tl.s
 
 OUT = "probe_out"
 os.makedirs(OUT, exist_ok=True)
@@ -37,7 +43,7 @@ print("rows", len(rows))
 def one(row):
     for attempt in range(3):
         try:
-            r = s.get(row["url"], headers=UA, timeout=40)
+            r = sess().get(row["url"], headers=UA, timeout=40)
             break
         except Exception as e:
             r = None
@@ -85,7 +91,7 @@ def guarded(row):
     r = one(row)
     r["secs"] = round(time.time() - t0, 1)
     return r
-with ThreadPoolExecutor(max_workers=6) as ex:
+with ThreadPoolExecutor(max_workers=4) as ex:
     for i, r in enumerate(ex.map(guarded, rows)):
         out.append(r)
         if i % 100 == 0:
