@@ -242,6 +242,13 @@
   "Klein Hersh": {
    "url": "https://www.kleinhersh.com/",
    "sitemap": true
+  },
+  "All STEM Connections": {
+   "url": "https://www.allstemconnections.com/find-jobs/",
+   "list": {
+    "url": "https://app.allstemconnections.com/CareerSearch",
+    "link": "/CareerSearch/JobDetail/"
+   }
   }
  },
  "name_only": [

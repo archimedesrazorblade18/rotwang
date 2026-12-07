@@ -1094,7 +1094,7 @@ async function renderSources(){
         .sort((a, b) => b.roles - a.roles || a.name.localeCompare(b.name));
     } catch { firms = [] }
   }
-  const HOW = { board:["Read from its job system", HEX.ok], search:["Searched on its own site", HEX.arc], name:["Found through LinkedIn, Dice and Google", HEX.violet],
+  const HOW = { board:["Read from its job system", HEX.ok], site:["Every job on its own site read", HEX.ok], search:["Searched on its own site", HEX.arc], name:["Found through LinkedIn, Dice and Google", HEX.violet],
                check:["Its job page is checked monthly", "#5F6E88"] };
   const e = encodeURIComponent;
   $("#firmNote").textContent = `${firms.length} firms`;
