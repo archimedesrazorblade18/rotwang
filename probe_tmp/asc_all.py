@@ -68,7 +68,7 @@ def one(row):
     return row
 
 
-PRI = re.compile(r"data|analy|statist|\\bai\\b|machine|\\bml|scien|program|model|bio|clinic|pharm|lab|chem|regulat|valid|quality|assay|research", re.I)
+PRI = re.compile(r"data|analy|statist|\bai\b|machine|\bml|scien|program|model|bio|clinic|pharm|lab|chem|regulat|valid|quality|assay|research", re.I)
 rows.sort(key=lambda r: (0 if r["cat"].startswith(("Biotech", "Medical", "Quality")) else 1 if PRI.search(r["title"]) else 2))
 START = time.time()
 out = []
