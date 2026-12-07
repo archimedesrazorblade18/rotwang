@@ -34,7 +34,7 @@ for m in re.finditer(r'<table id="tbl(\d+)"(.*?)</table>', t, re.S):
     cid = int(m.group(1))
     for x in re.finditer(r'<tr><td class="normal-size"><a href="([^"]+)">(.*?)</a></td><td[^>]*>.*?</i>\s*(.*?)</td>'
                          r'<td[^>]*>.*?</i>\s*(.*?)</td><td[^>]*>.*?</i>\s*(.*?)</td></tr>', m.group(2), re.S):
-        rows.append({"cat": cats.get(cid, str(cid)), "url": html.unescape(x.group(1)),
+        rows.append({"cat": cats.get(cid, str(cid)), "url": "https://app.allstemconnections.com" + html.unescape(x.group(1)) if x.group(1).startswith("/") else html.unescape(x.group(1)),
                      "title": html.unescape(x.group(2)).strip(), "list_pay": x.group(3).strip(),
                      "list_date": x.group(4).strip(), "city": html.unescape(x.group(5)).strip()})
 print("rows", len(rows))
