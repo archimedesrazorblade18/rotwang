@@ -68,7 +68,22 @@ def one(row):
     return row
 
 
-with ThreadPoolExecutor(max_workers=4) as ex:
-    out = list(ex.map(one, rows))
+PRI = re.compile(r"data|analy|statist|\\bai\\b|machine|\\bml|scien|program|model|bio|clinic|pharm|lab|chem|regulat|valid|quality|assay|research", re.I)
+rows.sort(key=lambda r: (0 if r["cat"].startswith(("Biotech", "Medical", "Quality")) else 1 if PRI.search(r["title"]) else 2))
+START = time.time()
+out = []
+def guarded(row):
+    if time.time() - START > 38 * 60:
+        row["err"] = "skipped (time)"
+        return row
+    t0 = time.time()
+    r = one(row)
+    r["secs"] = round(time.time() - t0, 1)
+    return r
+with ThreadPoolExecutor(max_workers=6) as ex:
+    for i, r in enumerate(ex.map(guarded, rows)):
+        out.append(r)
+        if i % 100 == 0:
+            print(i, round(time.time() - START), "s", flush=True)
 print("read", sum(1 for x in out if "desc" in x), "errors", sum(1 for x in out if "err" in x))
 json.dump(out, open(os.path.join(OUT, "asc_all.json"), "w", encoding="utf-8"), ensure_ascii=False)

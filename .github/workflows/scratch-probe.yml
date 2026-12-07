@@ -2,7 +2,7 @@ name: Scratch probe (temporary)
 
 on:
   push:
-    branches: ["scratch/asc-probe"]
+    branches: ["scratch/asc-probe2"]
     paths: ["probe_tmp/**", ".github/workflows/scratch-probe.yml"]
 
 permissions:
