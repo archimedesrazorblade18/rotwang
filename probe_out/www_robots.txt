@@ -1,0 +1,9 @@
+<!-- 200 https://www.allstemconnections.com/robots.txt -->
+# START YOAST BLOCK
+# ---------------------------
+User-agent: *
+Disallow:
+
+Sitemap: https://www.allstemconnections.com/sitemap_index.xml
+# ---------------------------
+# END YOAST BLOCK
