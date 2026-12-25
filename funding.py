@@ -39,6 +39,7 @@ _NOT_SITE = re.compile(r"(businesswire|prnewswire|globenewswire|linkedin|twitter
 def text(fragment: str) -> str:
     t = re.sub(r"<(script|style)\b.*?</\1>", " ", fragment, flags=re.I | re.S)
     t = re.sub(r"</(p|div|li|h\d)>|<br\s*/?>", "\n", t, flags=re.I)
+    t = re.sub(r"</span>", " ", t, flags=re.I)
     t = htmllib.unescape(re.sub(r"<[^>]+>", "", t)).replace("\xa0", " ")
     return re.sub(r"[ \t]+", " ", re.sub(r"\n\s*\n+", "\n", t)).strip()
 
@@ -87,7 +88,7 @@ def parse_cure(page: str) -> list[dict]:
     out = []
     parts = re.split(r"<h[2-5]\b[^>]*>", page)[1:]
     for part in parts:
-        head, _, body = part.partition("</h")
+        head, _, body = (re.split(r"(</h\d>)", part, maxsplit=1) + ["", ""])[:3]
         name = clean_name(text(head).replace("\n", " "))
         t = text(body)
 
