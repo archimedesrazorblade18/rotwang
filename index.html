@@ -5,21 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rotwang</title>
 <meta name="description" content="Command center for contract work in life sciences, energy and technology: the weekly job radar, your applications, and where else to look.">
-<meta name="theme-color" content="#0C0E12">
+<meta name="theme-color" content="#2A080D">
+<script>try{document.documentElement.dataset.look=JSON.parse(localStorage.getItem("rotwang.look"))||"red"}catch{document.documentElement.dataset.look="red"}</script>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-r.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-r-192.png">
+<link rel="icon" href="icon-d.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-d-192.png">
 <style>
+@font-face{font-family:"Limelight";font-weight:400;font-display:swap;src:url(limelight-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Unbounded";font-weight:600;font-display:swap;src:url(unbounded-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Instrument Sans";font-weight:400;font-display:swap;src:url(instrument-sans-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Instrument Sans";font-weight:500;font-display:swap;src:url(instrument-sans-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"Instrument Sans";font-weight:600;font-display:swap;src:url(instrument-sans-latin-600-normal.woff2) format("woff2")}
-:root{
-  --ink:#0C0E12; --panel:#13161C; --raise:#1C2028; --line:#2A303B; --line-soft:#1E232C;
-  --text:#EEF1F5; --muted:#A0A8B5; --dim:#7D8694;
-  --gold:#E9B44C; --arc:#6FD3FF; --violet:#B9A2FF; --ok:#7BD8A6; --warn:#F29E7A;
-  --display:"Unbounded","Instrument Sans",system-ui,sans-serif;
+:root{                                            /* oxblood and brass */
+  --ink:#2A080D; --panel:#380D13; --raise:#4B151C; --line:#74302F; --line-soft:#4D191D; --edge:#A8603F;
+  --text:#FCF1E0; --muted:#E2C0AB; --dim:#CBA08E;
+  --gold:#F2C063; --arc:#A9E3E3; --violet:#DDBDF2; --ok:#A5DFAE; --warn:#FFB080; --glow:#7A1820;
+  --display:"Limelight","Instrument Sans",system-ui,sans-serif;
   --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+[data-look=teal]{
+  --ink:#04211F; --panel:#082D2A; --raise:#103D39; --line:#2C5F57; --line-soft:#143F3A; --edge:#5F9184;
+  --text:#F6F1E2; --muted:#B5CFC5; --dim:#8FB0A5; --glow:#0F5048;
+}
+[data-look=black]{
+  --ink:#0C0E12; --panel:#13161C; --raise:#1C2028; --line:#2A303B; --line-soft:#1E232C; --edge:var(--edge);
+  --text:#EEF1F5; --muted:#A0A8B5; --dim:#8A93A1; --gold:#E9B44C; --arc:#6FD3FF; --violet:#B9A2FF; --ok:#7BD8A6; --warn:#F29E7A; --glow:#1C2028;
 }
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -47,9 +57,9 @@ a{color:inherit}
 .view{overflow-y:auto;min-height:0;min-width:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 14px;border-radius:8px;
   border:1px solid var(--line);background:var(--panel);text-decoration:none;font-weight:500;font-size:14.5px;white-space:nowrap}
-.btn:hover{border-color:#465061;background:var(--raise)}
+.btn:hover{border-color:var(--edge);background:var(--raise)}
 .btn.primary{background:var(--gold);border-color:var(--gold);color:#1B1403}
-.btn.primary:hover{background:#F2C465}
+.btn.primary:hover{filter:brightness(1.08)}
 .btn.quiet{background:none;border-color:transparent;color:var(--muted);padding:6px 8px;font-weight:400}
 .btn.quiet:hover{color:var(--text);background:var(--panel)}
 .btn.small{padding:5px 10px;font-size:13.5px}
@@ -61,11 +71,11 @@ h2.sec{font:600 16px/1.25 var(--body);margin:0;color:var(--text)}
 .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
 .sec-head .note{font-size:13px}
 .tag{font-size:12px;padding:2px 8px;border-radius:20px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
-.tag.new{border-color:transparent;background:rgba(123,216,166,.14);color:var(--ok)}
-.tag.funded{border-color:transparent;background:rgba(111,211,255,.13);color:var(--arc)}
-.tag.saved{border-color:transparent;background:rgba(233,180,76,.14);color:var(--gold)}
-.tag.applied,.tag.interview,.tag.offer{border-color:transparent;background:rgba(123,216,166,.14);color:var(--ok)}
-.tag.due{border-color:transparent;background:rgba(242,158,122,.16);color:var(--warn)}
+.tag.new{border-color:transparent;background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.tag.funded{border-color:transparent;background:color-mix(in srgb,var(--arc) 16%,transparent);color:var(--arc)}
+.tag.saved{border-color:transparent;background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--gold)}
+.tag.applied,.tag.interview,.tag.offer{border-color:transparent;background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.tag.due{border-color:transparent;background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
 .empty{padding:50px 26px;max-width:540px;color:var(--muted)}
 .empty h3{font:600 17px/1.3 var(--display);color:var(--text);margin:0 0 10px}
 .empty p{margin:0 0 16px}
@@ -168,7 +178,7 @@ h2.sec{font:600 16px/1.25 var(--body);margin:0;color:var(--text)}
 .seg span.l{display:flex;align-items:center;gap:8px}
 .checks{display:grid;gap:9px}
 .checks label{display:flex;align-items:center;gap:10px;color:var(--muted);cursor:pointer;font-size:14.5px}
-.checks input{appearance:none;width:16px;height:16px;border:1px solid #465061;border-radius:4px;margin:0;display:grid;place-items:center;flex:none}
+.checks input{appearance:none;width:16px;height:16px;border:1px solid var(--edge);border-radius:4px;margin:0;display:grid;place-items:center;flex:none}
 .checks input:checked{background:var(--gold);border-color:var(--gold)}
 .checks input:checked::after{content:"";width:8px;height:4px;border:2px solid var(--ink);border-top:0;border-right:0;transform:rotate(-45deg) translateY(-1px)}
 .checks input:checked + span{color:var(--text)}
@@ -228,7 +238,7 @@ kbd{font:inherit;border:1px solid var(--line);border-radius:4px;padding:0 5px;co
 .apps-top .grow{margin-right:auto;display:flex;gap:4px;flex-wrap:wrap}
 .chip{background:none;border:1px solid var(--line);border-radius:20px;padding:5px 12px;color:var(--muted);font-size:13.5px}
 .chip:hover{color:var(--text)}
-.chip[aria-pressed=true]{background:var(--raise);color:var(--text);border-color:#465061}
+.chip[aria-pressed=true]{background:var(--raise);color:var(--text);border-color:var(--edge)}
 .chip .n{color:var(--dim);margin-left:5px}
 table.track{width:100%;border-collapse:collapse;font-size:14.5px}
 .track th{font:500 12.5px/1 var(--body);color:var(--dim);text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -293,10 +303,10 @@ table.track{width:100%;border-collapse:collapse;font-size:14.5px}
 .grid .h:first-child{border-top:0;margin-top:0}
 .grid .r{padding:6px 0;font-size:14.5px}
 .grid a{font-size:13.5px;padding:5px 10px;border:1px solid var(--line);border-radius:20px;text-decoration:none;color:var(--muted);white-space:nowrap;text-align:center}
-.grid a:hover{color:var(--text);border-color:#465061}
+.grid a:hover{color:var(--text);border-color:var(--edge)}
 
 dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:0;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 48px)}
-dialog::backdrop{background:rgba(4,7,14,.72)}
+dialog::backdrop{background:rgba(10,2,4,.7)}
 .dlg{padding:22px 24px 24px;display:flex;flex-direction:column;gap:14px}
 .dlg h2{font:600 18px/1.3 var(--display);margin:0}
 .dlg p{color:var(--muted);margin:0;font-size:14.5px}
@@ -313,7 +323,7 @@ dialog::backdrop{background:rgba(4,7,14,.72)}
 .go .line{display:flex;gap:8px} .go .line select{flex:1}
 .go .copy{display:flex;flex-wrap:wrap;gap:6px}
 .go .copy button{background:var(--raise);border:1px solid var(--line);border-radius:8px;padding:7px 11px;text-align:left;font-size:14px;max-width:100%;overflow-wrap:anywhere}
-.go .copy button:hover{border-color:#465061} .go .copy button span{color:var(--dim);margin-right:7px}
+.go .copy button:hover{border-color:var(--edge)} .go .copy button span{color:var(--dim);margin-right:7px}
 .go .copy button.ok{border-color:var(--ok);color:var(--ok)}
 .go .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .go .two label{display:grid;gap:5px;font-size:13.5px;color:var(--muted)}
@@ -382,12 +392,33 @@ dialog::backdrop{background:rgba(4,7,14,.72)}
 @media (prefers-reduced-motion:reduce){
   .loading{animation:none} .detail,.drawer{transition:none}
 }
+
+/* ── Art Deco: rays of light, stepped towers, a double brass rule, square corners ── */
+.mark{font:400 25px/1 var(--display);letter-spacing:.02em;color:var(--gold);gap:11px}
+.mark img{width:36px;height:36px;display:block}
+.kpi b{font:400 38px/1.05 var(--display);letter-spacing:0;color:var(--gold)}
+.fund h1{font:400 28px/1.2 var(--display)}
+#mainTitle{font:400 21px/1.25 var(--display)}
+.kpis,.card,.btn,.chip,.nav a,.switch,.switch button,.tip,.go .sent,.go .copy button,.toast,dialog,input,select,textarea{border-radius:2px!important}
+.checks input{border-radius:0!important}
+.kpis,.work>.card,#fundList{border-color:var(--gold);outline:1px solid var(--line);outline-offset:3px}
+#v-command,#v-funded{background:linear-gradient(transparent 30%,var(--ink)) 0 0/100% 621px no-repeat,repeating-conic-gradient(from -90deg at 50% 620px,color-mix(in srgb,var(--glow) 34%,transparent) 0 5deg,transparent 5deg 10deg) 0 0/100% 620px no-repeat,var(--ink)}
+.sidebar{border-right-color:var(--gold);background:linear-gradient(var(--glow),var(--panel) 46%)}
+.sidebar .status{position:relative;z-index:1}
+.skyline{position:absolute;inset:auto 0 0;height:200px;color:var(--gold);opacity:.14;pointer-events:none}
+.skyline svg{display:block;width:100%;height:100%}
+.looks{display:flex;gap:8px;align-items:center}
+.looks button{width:24px;height:24px;border:1px solid var(--edge);padding:0;border-radius:0}
+.looks button[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-height:640px),(max-width:820px){.skyline{display:none}}
+.empty h3,.drawer h2,.dlg h2{font-weight:400}
+.era,.eng .yrs,.eng h3{font-family:var(--body)}
 </style>
 </head>
 <body>
 <div class="shell">
   <header class="sidebar">
-    <p class="mark"><canvas id="markShape" width="52" height="52" aria-hidden="true"></canvas>Rotwang</p>
+    <p class="mark"><img src="icon-d.svg" alt="">Rotwang</p>
     <nav class="nav" aria-label="Views">
       <a href="#command" data-v="command">Today</a>
       <a href="#radar" data-v="radar">Roles<span class="n" id="navRadar"></span></a>
@@ -396,7 +427,8 @@ dialog::backdrop{background:rgba(4,7,14,.72)}
       <a href="#library" data-v="library">Library<span class="n" id="navLib"></span></a>
       <a href="#sources" data-v="sources">Sources</a>
     </nav>
-    <div class="status"><span id="swept">Loading</span><a class="btn small" id="runNow" target="_blank" rel="noopener">Run a sweep</a></div>
+    <div class="skyline" aria-hidden="true"><svg viewBox="0 0 204 200" preserveAspectRatio="xMidYMax slice" fill="currentColor"><path d="M0,200V128h14v-16h10v16h14v72zM38,200V84h8V62h6V40h4V18h3v22h4v22h6v22h8v116zM77,200v-92h26v92zM103,200V58h7V36h7V14h4V0h3v14h4v22h7v22h7v142zM142,200v-82h8v-14h14v14h8v82zM172,200V92h7V72h6V50h3v22h6v20h10v108z"/></svg></div>
+    <div class="status"><div class="looks" id="looks" role="group" aria-label="Color"><button data-look-set="red" style="background:#7A1820" title="Oxblood" aria-label="Oxblood"></button><button data-look-set="teal" style="background:#0F5048" title="Deep teal" aria-label="Deep teal"></button><button data-look-set="black" style="background:#0C0E12" title="Black" aria-label="Black"></button></div><span id="swept">Loading</span><a class="btn small" id="runNow" target="_blank" rel="noopener">Run a sweep</a></div>
   </header>
 
   <div class="views">
@@ -599,13 +631,13 @@ const store = {
 const day = 864e5;
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const SECTOR = { health:"Life sciences", energy:"Energy", tech:"Technology" };
-const HEX = { gold:"#E9B44C", violet:"#B9A2FF", ok:"#7BD8A6", arc:"#6FD3FF", warn:"#F29E7A", line:"#2A303B" };
+const HEX = { gold:"var(--gold)", violet:"var(--violet)", ok:"var(--ok)", arc:"var(--arc)", warn:"var(--warn)", line:"var(--line)" };
 const STAGES = [
   { k:"saved",     label:"Saved",        shape:"tetra", color:HEX.gold },
   { k:"applied",   label:"Applied",      shape:"cube",  color:HEX.ok },
   { k:"interview", label:"Interviewing", shape:"octa",  color:HEX.arc },
   { k:"offer",     label:"Offer",        shape:"icosa", color:HEX.violet },
-  { k:"closed",    label:"Closed",       shape:"ring",  color:"#8C9BB3" }
+  { k:"closed",    label:"Closed",       shape:"ring",  color:"var(--dim)" }
 ];
 const STAGE = Object.fromEntries(STAGES.map(s => [s.k, s]));
 const CORE = /biostat|statistic|programmer|rwe|real.world|heor|epidemiolog|data scien|machine learning|\bai\b|\bml\b|bioinformat|pharmacometr|biometric|causal|outcomes/i;
@@ -644,7 +676,7 @@ function track(role, status, extra = {}){
   a.status = status;
   Object.assign(a, extra); delete a.at;
   if (status === "applied" && !a.applied) a.applied = todayISO();
-  S.apps[role.id] = a; saveApps(); spinUp(status);
+  S.apps[role.id] = a; saveApps();
 }
 function untrack(id){ delete S.apps[id]; saveApps() }
 const appsList = () => Object.values(S.apps);
@@ -674,58 +706,12 @@ function shortLoc(r){
 function isStaffing(r){ return !!r.agency || /staffing site/i.test(r.source || "") }
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 3200) }
 
-/* ── the spinning mark ── */
-const PHI = (1 + Math.sqrt(5)) / 2;
-const SHAPES = (() => {
-  const edgesByDist = (v, d) => { const e = []; for (let i = 0; i < v.length; i++) for (let j = i + 1; j < v.length; j++){
-    const dd = Math.hypot(v[i][0] - v[j][0], v[i][1] - v[j][1], v[i][2] - v[j][2]); if (Math.abs(dd - d) < .01) e.push([i, j]) } return e };
-  const tetra = [[1,1,1],[-1,-1,1],[-1,1,-1],[1,-1,-1]];
-  const cube = []; for (const x of [-1,1]) for (const y of [-1,1]) for (const z of [-1,1]) cube.push([x,y,z]);
-  const octa = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].map(p => p.map(c => c * 1.4));
-  const ico = []; for (const a of [-1,1]) for (const b of [-PHI,PHI]){ ico.push([0,a,b]); ico.push([a,b,0]); ico.push([b,0,a]) }
-  const ring = [], re = [];
-  for (let i = 0; i < 24; i++){ const a = i / 24 * 2 * Math.PI; ring.push([Math.cos(a) * 1.5, 0, Math.sin(a) * 1.5]); ring.push([Math.cos(a) * 1.5, .32, Math.sin(a) * 1.5]) }
-  for (let i = 0; i < 24; i++){ const j = (i + 1) % 24; re.push([2*i, 2*j], [2*i+1, 2*j+1]); if (i % 3 === 0) re.push([2*i, 2*i+1]) }
-  return { tetra:{ v:tetra, e:edgesByDist(tetra, Math.sqrt(8)), s:.62 }, cube:{ v:cube, e:edgesByDist(cube, 2), s:.55 },
-           octa:{ v:octa, e:edgesByDist(octa, 1.4 * Math.SQRT2), s:.62 }, icosa:{ v:ico, e:edgesByDist(ico, 2), s:.45 }, ring:{ v:ring, e:re, s:.58 } };
-})();
-const Spinners = [];
-function spinner(canvas, shape, color){
-  const o = { canvas, g: canvas.getContext("2d"), shape: SHAPES[shape], color, boost: 0, a: Math.random() * 6 };
-  Spinners.push(o); return o;
-}
-function spinUp(status){ for (const o of Spinners) if (o.stage === status) o.boost = 1 }
-function drawSpinner(o, dt){
-  const c = o.canvas; if (!c.isConnected || !c.offsetParent) return;
-  const W = c.width, g = o.g, sh = o.shape;
-  o.a += dt * (REDUCED ? 0 : .00045 + o.boost * .006); o.boost *= .965;
-  const a = o.a, b = o.a * .62 + .6, R = W * sh.s / 2;
-  g.clearRect(0, 0, W, W);
-  const P = sh.v.map(([x, y, z]) => {
-    const x1 = x * Math.cos(a) - z * Math.sin(a), z1 = x * Math.sin(a) + z * Math.cos(a);
-    const y2 = y * Math.cos(b) - z1 * Math.sin(b), z2 = y * Math.sin(b) + z1 * Math.cos(b);
-    const k = 3.6 / (3.6 + z2); return [W / 2 + x1 * R * k, W / 2 - y2 * R * k, z2];
-  });
-  g.lineWidth = W / 34; g.lineCap = "round";
-  for (const [i, j] of sh.e){
-    const z = (P[i][2] + P[j][2]) / 2;
-    g.strokeStyle = o.color; g.globalAlpha = .28 + .62 * (1 - (z + 1.6) / 3.2);
-    g.beginPath(); g.moveTo(P[i][0], P[i][1]); g.lineTo(P[j][0], P[j][1]); g.stroke();
-  }
-  g.globalAlpha = 1;
-}
-let lastT = performance.now();
-function loop(now){
-  const dt = Math.min(50, now - lastT); lastT = now;
-  for (const o of Spinners) drawSpinner(o, dt);
-  requestAnimationFrame(loop);
-}
 
 /* ── funded companies ── */
 const funded = () => (S.data && S.data.funded) || [];
 const deal = k => k ? funded().find(d => d.id === k) : null;
 const MY_FIELD = /biostat|statistic|biometric|clinical data|data manage|epidemiolog|pharmacometr|data scien/i;
-const SIG = { field:["Hiring in your field", HEX.gold, 3], clinical:["Hiring for trials", HEX.arc, 2], open:["Other openings", "#8A94A6", 1], none:["No openings seen", "#4C5563", 0] };
+const SIG = { field:["Hiring in your field", HEX.gold, 3], clinical:["Hiring for trials", HEX.arc, 2], open:["Other openings", "var(--dim)", 1], none:["No openings seen", "var(--edge)", 0] };
 function signal(d){
   if (d.roles.some(id => S.data.roles.some(r => r.id === id && MY_FIELD.test(r.title))) || d.clinical.some(t => MY_FIELD.test(t))) return "field";
   return d.clinical.length ? "clinical" : d.jobs ? "open" : "none";
@@ -1192,7 +1178,7 @@ function openDrawer(id){
                        hourly: +$("#dRate").value || null, contact:$("#dContact").value.trim(), notes:$("#dNotes").value.trim() });
     if (st === "closed" && a.outcome) a.history[a.history.length - 1].note = OUTCOMES[a.outcome];
     if (a.follow) delete a.nofollow;
-    saveApps(); spinUp(st); toast("Saved"); renderAll(); openDrawer(a.id);
+    saveApps(); toast("Saved"); renderAll(); openDrawer(a.id);
   };
   $("#dRemove").onclick = () => { untrack(a.id); dr.classList.remove("open"); S.open = null; toast("Removed from your applications"); renderAll() };
 }
@@ -1218,7 +1204,7 @@ async function renderSources(){
     } catch { firms = [] }
   }
   const HOW = { board:["Read from its job system", HEX.ok], site:["Every job on its own site read", HEX.ok], search:["Searched on its own site", HEX.arc], name:["Found through LinkedIn, Dice and Google", HEX.violet],
-               check:["Its job page is checked monthly", "#7D8694"] };
+               check:["Its job page is checked monthly", "var(--dim)"] };
   const e = encodeURIComponent;
   $("#firmNote").textContent = `${firms.length} firms`;
   $("#firms").innerHTML = `<thead><tr><th>Firm</th><th class="hide-s">How the radar reads it</th><th style="text-align:right">Roles now</th><th>Look yourself</th></tr></thead><tbody>${firms.map(f => `
@@ -1409,7 +1395,7 @@ $("#trackWrap").addEventListener("change", e => {
   const a = S.apps[sel.dataset.stage]; if (!a) return;
   a.history.push({ s: sel.value, at: todayISO() }); a.status = sel.value;
   if (sel.value === "applied" && !a.applied) a.applied = todayISO();
-  saveApps(); spinUp(sel.value); toast(`Moved to ${STAGE[sel.value].label}`); renderAll();
+  saveApps(); toast(`Moved to ${STAGE[sel.value].label}`); renderAll();
 });
 $("#trackWrap").addEventListener("click", e => { if (e.target.closest("select")) return; const tr = e.target.closest("tr[data-id]"); if (tr) openDrawer(tr.dataset.id) });
 $("#addApp").onclick = () => {
@@ -1422,7 +1408,7 @@ $("#addApp").onclick = () => {
     S.apps[id] = { id, title:f.title.value.trim(), company:f.company.value.trim(), url:f.url.value.trim(), hourly:+f.hourly.value || null, sector:"", kind:"",
                    pay:"", location:"", remote:false, source:"Added by hand", first_seen:at, status:st, history:[{ s:st, at }],
                    applied: st === "saved" ? "" : at, follow: st === "saved" ? "" : plusDays(at, 7), notes:f.notes.value.trim(), contact:"", manual:true };
-    saveApps(); spinUp(st); toast("Added"); renderAll();
+    saveApps(); toast("Added"); renderAll();
   };
 };
 $("#exportCsv").onclick = () => { if (!appsList().length) return toast("Nothing to export yet"); csv() };
@@ -1481,8 +1467,13 @@ async function load(){
   S.data.roles = [...seen.values()];
   renderStatus(); route();
 }
-spinner($("#markShape"), "octa", HEX.gold);
-requestAnimationFrame(loop);
+function setLook(k){
+  document.documentElement.dataset.look = k; store.set("look", k);
+  document.querySelector('meta[name=theme-color]').content = { red:"#2A080D", teal:"#04211F", black:"#0C0E12" }[k];
+  for (const b of $$("#looks button")) b.setAttribute("aria-pressed", b.dataset.lookSet === k);
+}
+$("#looks").onclick = e => { const b = e.target.closest("button"); if (b) setLook(b.dataset.lookSet) };
+setLook(["red", "teal", "black"].includes(document.documentElement.dataset.look) ? document.documentElement.dataset.look : "red");
 load();
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
