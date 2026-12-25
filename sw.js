@@ -1,6 +1,6 @@
 // Keeps the app opening when offline. The job list itself is always fetched fresh.
-const SHELL = "rotwang-shell-v5";
-const FILES = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png",
+const SHELL = "rotwang-shell-v6";
+const FILES = ["./", "index.html", "manifest.webmanifest", "icon-r.svg", "icon-r-192.png", "icon-r-512.png",
   "unbounded-latin-600-normal.woff2", "instrument-sans-latin-400-normal.woff2",
   "instrument-sans-latin-500-normal.woff2", "instrument-sans-latin-600-normal.woff2"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES)).then(() => self.skipWaiting())) });

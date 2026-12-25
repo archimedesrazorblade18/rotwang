@@ -7,8 +7,8 @@
 <meta name="description" content="Command center for contract work in life sciences, energy and technology: the weekly job radar, your applications, and where else to look.">
 <meta name="theme-color" content="#0C0E12">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-r.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-r-192.png">
 <style>
 @font-face{font-family:"Unbounded";font-weight:600;font-display:swap;src:url(unbounded-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Instrument Sans";font-weight:400;font-display:swap;src:url(instrument-sans-latin-400-normal.woff2) format("woff2")}
@@ -301,6 +301,26 @@ dialog::backdrop{background:rgba(4,7,14,.72)}
 .dlg h2{font:600 18px/1.3 var(--display);margin:0}
 .dlg p{color:var(--muted);margin:0;font-size:14.5px}
 .dlg footer{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
+#goDlg{width:min(680px,calc(100vw - 24px))}
+.go{display:grid;gap:20px;padding:22px 24px 24px}
+.go h2{font:600 20px/1.3 var(--body);margin:0;overflow-wrap:anywhere}
+.go .lead{margin:3px 0 0;color:var(--muted)}
+.go section{display:grid;gap:9px;border-top:1px solid var(--line);padding-top:16px;min-width:0}
+.go h3{font:600 15px/1.3 var(--body);margin:0}
+.go .h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.go select,.go input,.go textarea{width:100%;background:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-width:0}
+.go textarea{height:190px;resize:vertical;line-height:1.5}
+.go .line{display:flex;gap:8px} .go .line select{flex:1}
+.go .copy{display:flex;flex-wrap:wrap;gap:6px}
+.go .copy button{background:var(--raise);border:1px solid var(--line);border-radius:8px;padding:7px 11px;text-align:left;font-size:14px;max-width:100%;overflow-wrap:anywhere}
+.go .copy button:hover{border-color:#465061} .go .copy button span{color:var(--dim);margin-right:7px}
+.go .copy button.ok{border-color:var(--ok);color:var(--ok)}
+.go .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.go .two label{display:grid;gap:5px;font-size:13.5px;color:var(--muted)}
+.go footer{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+.go footer .primary{flex:1 1 230px;padding:12px}
+.go .sent{background:var(--raise);border-radius:10px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+@media(max-width:600px){.go{padding:18px 16px} .go .two{grid-template-columns:1fr} .go .line{flex-wrap:wrap} .go .line select{flex-basis:100%}}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--raise);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-size:14px;z-index:9;box-shadow:0 12px 30px rgba(0,0,0,.45)}
 
 /* ── narrower screens ─────────────────────────────────── */
@@ -471,6 +491,7 @@ dialog::backdrop{background:rgba(4,7,14,.72)}
           <div class="tools">
             <input type="search" id="q" placeholder="Search title, company or place" aria-label="Search title, company or place">
             <select id="sort" aria-label="Sort">
+              <option value="norate">No rate listed first</option>
               <option value="rate">Highest rate</option>
               <option value="new">Newest</option>
               <option value="fit">Best match</option>
@@ -530,6 +551,8 @@ dialog::backdrop{background:rgba(4,7,14,.72)}
 
 <aside class="drawer" id="drawer" aria-label="Application"></aside>
 
+<dialog id="goDlg" aria-labelledby="goTitle"><div class="go" id="go"></div></dialog>
+
 <dialog id="appDlg" aria-labelledby="appDlgTitle">
   <form class="dlg" method="dialog" id="appForm">
     <h2 id="appDlgTitle">Mark as applied</h2>
@@ -586,12 +609,12 @@ const STAGES = [
 ];
 const STAGE = Object.fromEntries(STAGES.map(s => [s.k, s]));
 const CORE = /biostat|statistic|programmer|rwe|real.world|heor|epidemiolog|data scien|machine learning|\bai\b|\bml\b|bioinformat|pharmacometr|biometric|causal|outcomes/i;
-const JUNK_HOST = /liveblog365|blogspot|weebly|wixsite|trabajo\.org/i;
+const JUNK_HOST = /infinityfreeapp|ddnsfree|beverleyclarkson|liveblog365|blogspot|weebly|wixsite|trabajo\.org/i;
 const OUTCOMES = { "":"", accepted:"Accepted", declined:"I declined", rejected:"Not selected", silent:"No reply", filled:"Role filled", withdrew:"I withdrew" };
 const todayISO = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 const plusDays = (iso, n) => { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10) };
 
-const S = { data:null, view:"command", tab:"contract", sector:"all", q:"", sort:"rate", cur:null, rows:[],
+const S = { data:null, view:"command", tab:"contract", sector:"all", q:"", sort:"norate", cur:null, rows:[],
             hidden: store.get("hidden", null), apps: store.get("apps", null), stageF:"open", aq:"", open:null,
             lib: store.get("library", null), folio: store.get("portfolio", null), cvF:"All", areaF:"All", cvq:"", main:store.get("main", "next"), fundF:"all", fsort:"hire", fq:"", co:null };
 
@@ -758,7 +781,7 @@ function nextActions(){
   for (const a of appsList()){ const d = dueOf(a); if (d && d <= plusDays(today, 1)) out.push({ s:1000 + Math.min(60, (new Date(today) - new Date(d)) / day), kind:"follow", a, d }) }
   for (const d of funded()) if (!S.apps[leadId(d)] && SIG[signal(d)][2] >= 2 && !d.roles.some(id => S.apps[id])) out.push({ s:leadScore(d) + (signal(d) === "field" ? 60 : -90), kind:"pitch", d });
   for (const r of S.data.roles) if (r.kind === "contract" && CORE.test(r.title) && !S.apps[r.id] && !S.hidden[r.id] && !JUNK_HOST.test(r.url))
-    out.push({ s:(r.fit || 0) * 2 + (r.direct ? 60 : 0) + (isNew(r) ? 40 : 0) + Math.min(r.hourly || 0, 200) / 1.5 + (r.sector === "health" ? 30 : 0) - (isStaffing(r) ? 10 : 0) - (r.hourly && r.hourly < 70 ? 60 : 0) + (r.funded ? 40 : 0), kind:"apply", r });
+    out.push({ s:(r.fit || 0) * 2 + (r.direct ? 60 : 0) + (isNew(r) ? 40 : 0) + (r.hourly ? Math.min(r.hourly, 200) / 1.5 : 160) + (r.sector === "health" ? 30 : 0) - (isStaffing(r) ? 10 : 0) - (r.hourly && r.hourly < 70 ? 60 : 0) + (r.funded ? 40 : 0), kind:"apply", r });
   out.sort((x, y) => y.s - x.s);
   // a mix, so one kind never crowds out the others
   const cap = { follow:3, pitch:5, apply:6 }, n = {};
@@ -777,7 +800,7 @@ function nextHTML(){
       <span class="r"><a class="btn small" target="_blank" rel="noopener" href="${esc(people(x.d.name))}">People</a><button class="btn small" data-lead="${esc(x.d.id)}">Save lead</button></span></div>`;
     return `<div class="todo" style="--c:${HEX.gold}"><span class="do">Apply</span>
       <div><a class="t" href="#" data-role="${esc(x.r.id)}">${esc(x.r.title)}</a><span class="c">${esc([x.r.company, shortLoc(x.r), x.r.hourly ? "$" + x.r.hourly + "/hr" : "rate not posted"].filter(Boolean).join(" · "))}</span></div>
-      <span class="r"><a class="btn small" target="_blank" rel="noopener" href="${esc(safeUrl(x.r.url))}">Open</a><button class="btn small" data-save="${esc(x.r.id)}">Save</button></span></div>`;
+      <span class="r"><button class="btn small" data-go="${esc(x.r.id)}">Apply</button><button class="btn small" data-save="${esc(x.r.id)}">Save</button></span></div>`;
   }).join("") + (S.moreDue ? `<div class="todo"><span></span><a class="c" href="#applications">${S.moreDue} more follow-up${S.moreDue > 1 ? "s" : ""} due</a></div>` : "");
 }
 const NS = "http://www.w3.org/2000/svg";
@@ -898,6 +921,7 @@ function passes(r){
 }
 function sorted(rows){
   const by = {
+    norate:(a, b) => !!a.hourly - !!b.hourly || JUNK_HOST.test(a.url) - JUNK_HOST.test(b.url) || (a.hourly ? (b.hourly - a.hourly) : isNew(b) - isNew(a)) || (b.fit || 0) - (a.fit || 0),
     rate:(a, b) => (b.hourly || 0) - (a.hourly || 0) || isNew(b) - isNew(a) || (b.fit || 0) - (a.fit || 0),
     new:(a, b) => (b.first_seen || "").localeCompare(a.first_seen || "") || (b.hourly || 0) - (a.hourly || 0),
     fit:(a, b) => (b.fit || 0) - (a.fit || 0) || (b.hourly || 0) - (a.hourly || 0)
@@ -969,10 +993,11 @@ function renderDetail(){
     </dl>
     ${r.why ? `<p class="why">${esc(r.why)}</p>` : r.kind === "pitch" ? `<p class="why">Posted as a permanent senior role. The need behind it is work you can offer to cover on contract or fractionally.</p>` : ""}
     <div class="acts">
-      <a class="btn primary" href="${esc(r.url)}" target="_blank" rel="noopener">Open the posting</a>
+      <button class="btn primary" data-act="go">Apply</button>
+      <a class="btn" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">Read the posting</a>
       <button class="btn ${a ? "on" : ""}" data-act="save">${a ? "Saved" : "Save"}</button>
-      <button class="btn" data-act="apply">Mark applied</button>
-      <button class="btn quiet" data-act="hide" style="grid-column:1/-1">Hide this role</button>
+      <button class="btn quiet" data-act="apply">Already applied</button>
+      <button class="btn quiet" data-act="hide">Hide this role</button>
     </div>
     ${suggestHTML(r)}
     <div class="more"><h3>Look further</h3><div>
@@ -980,7 +1005,7 @@ function renderDetail(){
       <a class="btn small" target="_blank" rel="noopener" href="https://www.linkedin.com/search/results/people/?keywords=${cq}%20${encodeURIComponent(r.sector === "health" ? "biostatistics OR biometrics" : "analytics OR data science")}">Who to contact</a>
       <a class="btn small" target="_blank" rel="noopener" href="https://www.google.com/search?q=${cq}%20careers">Company careers</a>
     </div></div>
-    <p class="keys"><kbd>↑</kbd> <kbd>↓</kbd> move, <kbd>Enter</kbd> open, <kbd>S</kbd> save, <kbd>A</kbd> applied, <kbd>H</kbd> hide</p>`;
+    <p class="keys"><kbd>↑</kbd> <kbd>↓</kbd> move, <kbd>Enter</kbd> open, <kbd>S</kbd> save, <kbd>A</kbd> apply, <kbd>H</kbd> hide</p>`;
   if (innerWidth <= 1180) d.classList.add("open");
   $("#closeDetail").onclick = () => { S.cur = null; renderRadar() };
   d.querySelectorAll("[data-act]").forEach(b => b.onclick = () => act(r, b.dataset.act));
@@ -991,6 +1016,7 @@ function act(r, k){
     else if (!S.apps[r.id]){ track(r, "saved"); toast("Saved. It's in Applications") }
     renderAll(); return;
   }
+  if (k === "go"){ openApply(r); return }
   if (k === "apply"){ applyDialog(r); return }
   if (k === "hide"){
     S.hidden[r.id] = true; store.set("hidden", S.hidden);
@@ -998,6 +1024,108 @@ function act(r, k){
     S.cur = innerWidth > 1180 && next ? next.id : null; renderAll();
   }
 }
+/* ── apply: the right CV, a note, your details, then the employer's own form ── */
+const ME = [["name", "Full name"], ["email", "Email"], ["phone", "Phone"], ["city", "City and state"], ["linkedin", "LinkedIn"], ["site", "Website"], ["rate", "Rate you ask"], ["start", "Available from"]];
+const NOTE_CONTRACT = `Hello,
+
+I'm a consulting biostatistician and I'm interested in the {role} role at {company}. I work with biotech, pharma and device companies on trial design, statistical analysis plans, analysis and regulatory submissions.
+
+I'm available on contract and can work remotely. My CV is attached. Could you tell me the rate range and expected hours?
+
+Thank you,
+{name}`;
+const NOTE_PITCH = `Hello,
+
+I saw that {company} is hiring for {role}. I'm a consulting biostatistician, and I could cover this work on contract while you fill the position, or part time if that suits you better.
+
+I work with biotech, pharma and device companies on trial design, statistical analysis plans, analysis and regulatory submissions. My CV is attached. Would a short call next week be useful?
+
+Thank you,
+{name}`;
+const noteKey = r => r.kind === "pitch" ? "notePitch" : "noteContract";
+const cleanTitle = t => t.replace(/^\W*remote\W+/i, "").replace(/\s*[-–—|:(]\s*(remote|hybrid|onsite|\$?\d[\d,–—-]*).*$/i, "").trim() || t;
+function noteFor(r){
+  const me = store.get("me", {});
+  return store.get(noteKey(r), r.kind === "pitch" ? NOTE_PITCH : NOTE_CONTRACT)
+    .replaceAll("{role}", cleanTitle(r.title)).replaceAll("{company}", r.company || "your company").replaceAll("{name}", me.name || "").trim();
+}
+// Three systems put the form at a known address; everywhere else the posting has its own Apply button
+function formUrl(r){
+  const u = safeUrl(r.url); if (!u) return ["", false];
+  try {
+    const x = new URL(u), path = x.pathname.replace(/\/$/, "");
+    if (/(^|\.)lever\.co$/.test(x.hostname) && path.split("/").length === 3) return [x.origin + path + "/apply", true];
+    if (x.hostname === "jobs.ashbyhq.com" && path.split("/").length === 3) return [x.origin + path + "/application", true];
+    if (/greenhouse\.io$/.test(x.hostname)) return [u, true];
+  } catch {}
+  return [u, false];
+}
+// A Google file opens as a page; this gives the file itself, ready to attach
+function fileUrl(u){
+  const d = /docs\.google\.com\/document\/(?:u\/\d+\/)?d\/([\w-]+)/.exec(u || ""), f = /drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/.exec(u || "");
+  return d ? `https://docs.google.com/document/d/${d[1]}/export?format=pdf` : f ? `https://drive.google.com/uc?export=download&id=${f[1]}` : "";
+}
+async function copyText(t, btn){
+  let ok = true;
+  try { await navigator.clipboard.writeText(t) } catch {
+    const a = document.createElement("textarea"); a.value = t; (document.querySelector("dialog[open]") || document.body).append(a); a.select(); ok = document.execCommand("copy"); a.remove();
+  }
+  if (btn && ok){ btn.classList.add("ok"); setTimeout(() => btn.classList.remove("ok"), 1400) }
+  return ok;
+}
+function openApply(r){
+  const dlg = $("#goDlg"), box = $("#go"), [url, direct] = formUrl(r), cvs = cvsList(), top = cvs.length ? bestCV(r, cvs).cv : null;
+  const st = { cv: top, note: noteFor(r), edit: !store.get("me", {}).name, opened:false };
+  const keep = () => { const n = $("#goNote"); if (n) st.note = n.value };
+  const draw = () => {
+    const me = store.get("me", {}), have = ME.filter(([k]) => me[k]), dl = st.cv && fileUrl(st.cv.url);
+    box.innerHTML = `
+      <div><h2 id="goTitle">${esc(r.title)}</h2><p class="lead">${esc([r.company, shortLoc(r), r.hourly ? `$${r.hourly}/hr` : "no rate listed"].filter(Boolean).join(" · "))}</p></div>
+      <section><h3>CV to attach</h3>
+        ${cvs.length ? `<div class="line"><select id="goCv" aria-label="CV to attach">${cvs.map((c, i) => `<option value="${i}" ${c === st.cv ? "selected" : ""}>${c === top ? "Best match: " : ""}${esc(c.role)}${c.company ? ", " + esc(c.company) : ""}</option>`).join("")}</select>
+          ${dl ? `<a class="btn" href="${esc(dl)}" target="_blank" rel="noopener">Download</a>` : ""}<a class="btn" href="${esc(safeUrl(st.cv.url))}" target="_blank" rel="noopener">Open</a></div>
+          ${st.cv.company && !r.company.toLowerCase().includes(st.cv.company.toLowerCase().slice(0, 6)) ? `<p class="note">This one was written for ${esc(st.cv.company)}. Check the title and summary before you send it.</p>` : ""}`
+          : `<p class="note">Load your CV library to get a suggestion here: Applications, Restore, then rotwang-library.json.</p>`}</section>
+      <section><div class="h"><h3>Your note</h3><span><button class="btn quiet small" id="goSaveNote">Use this wording every time</button><button class="btn small" id="goCopyNote">Copy</button></span></div>
+        <textarea id="goNote" aria-label="Your note">${esc(st.note)}</textarea></section>
+      <section><div class="h"><h3>Your details</h3><button class="btn quiet small" id="goEdit">${st.edit ? "" : "Edit"}</button></div>
+        ${st.edit ? `<div class="two">${ME.map(([k, l]) => `<label>${l}<input id="me_${k}" value="${esc(me[k] || "")}" autocomplete="${{ name:"name", email:"email", phone:"tel" }[k] || "off"}"></label>`).join("")}</div>
+          <div class="line"><button class="btn" id="goSaveMe">Save details</button></div><p class="note">Kept only in this browser, never on GitHub.</p>`
+          : `<div class="copy">${have.map(([k, l]) => `<button data-copy="${k}"><span>${l}</span>${esc(me[k])}</button>`).join("")}</div><p class="note">Click one to copy it into the form.</p>`}</section>
+      ${st.opened ? `<div class="sent"><div><b>Did you send it?</b><br><span class="note">Yes adds it to Applications with a follow-up in a week.</span></div><span><button class="btn quiet" id="goNo">Not yet</button><button class="btn primary" id="goYes">Yes, sent</button></span></div>` : ""}
+      <footer><button class="btn ${st.opened ? "" : "primary"}" id="goOpen">${direct ? "Copy note and open the form" : "Copy note and open the posting"}</button>
+        <button class="btn" id="goMail">Send by email</button><button class="btn quiet" id="goClose">Close</button></footer>`;
+    $("#goEdit").hidden = st.edit;
+    const on = (id, f) => { const e = $(id); if (e) e.onclick = f };
+    const cv = $("#goCv"); if (cv) cv.onchange = () => { keep(); st.cv = cvs[+cv.value]; draw() };
+    on("#goCopyNote", async e => { const b = e.currentTarget; if (await copyText($("#goNote").value, b)) toastIn("Note copied") });
+    on("#goSaveNote", () => {
+      keep(); let n = st.note; const m = store.get("me", {});
+      n = n.replaceAll(cleanTitle(r.title), "{role}"); if (r.company) n = n.replaceAll(r.company, "{company}"); if (m.name) n = n.replaceAll(m.name, "{name}");
+      store.set(noteKey(r), n); toastIn(r.kind === "pitch" ? "Saved for every pitch" : "Saved for every contract role");
+    });
+    on("#goEdit", () => { keep(); st.edit = true; draw() });
+    on("#goSaveMe", () => {
+      keep(); const had = store.get("me", {}).name || "", m = {}; for (const [k] of ME) m[k] = $("#me_" + k).value.trim();
+      store.set("me", m); if (m.name && !had) st.note = st.note.replace(/(Thank you,)\s*$/, `$1\n${m.name}`);
+      st.edit = false; draw();
+    });
+    box.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => copyText(store.get("me", {})[b.dataset.copy], b));
+    on("#goOpen", async () => { keep(); await copyText(st.note); if (url) window.open(url, "_blank", "noopener"); st.opened = true; draw(); $("#goYes").scrollIntoView({ block:"center" }) });
+    on("#goMail", () => { keep(); location.href = `mailto:?subject=${encodeURIComponent(`${cleanTitle(r.title)}${r.kind === "pitch" ? ": contract cover" : ""}`)}&body=${encodeURIComponent(st.note)}`; st.opened = true; draw() });
+    on("#goNo", () => { keep(); st.opened = false; draw() });
+    on("#goYes", () => {
+      const rows = S.rows || [], i = rows.findIndex(x => x.id === r.id), next = rows[i + 1] || rows[i - 1];
+      track(r, "applied", { applied: todayISO(), follow: plusDays(todayISO(), 7), ...(st.cv ? { notes: [(S.apps[r.id] || {}).notes, `CV: ${st.cv.role}${st.cv.company ? ", " + st.cv.company : ""}`].filter(Boolean).join("\n") } : {}) });
+      dlg.close(); if (S.view === "radar") S.cur = innerWidth > 1180 && next ? next.id : null;
+      toast("Applied. Follow-up set for " + fmtDate(plusDays(todayISO(), 7))); renderAll();
+    });
+    on("#goClose", () => dlg.close());
+  };
+  draw(); dlg.showModal(); box.scrollTop = 0;
+}
+// a dialog covers the page, so its messages show inside it
+function toastIn(msg){ const n = document.createElement("p"); n.className = "note"; n.style.color = "var(--ok)"; n.setAttribute("role", "status"); n.textContent = msg; $("#goNote").after(n); setTimeout(() => n.remove(), 2200) }
 function applyDialog(r){
   const dlg = $("#appDlg"), f = $("#appForm"), a = S.apps[r.id] || {};
   $("#appDlgRole").textContent = `${r.title} · ${r.company}`;
@@ -1245,11 +1373,12 @@ $("#tabs").onclick = e => { const b = e.target.closest("button"); if (b){ S.tab 
 $("#sectors").onclick = e => { const b = e.target.closest("button"); if (b){ S.sector = b.dataset.s; renderRadar() } };
 $$(".checks input").forEach(i => i.onchange = renderRadar);
 $("#q").oninput = e => { S.q = e.target.value.trim(); renderRadar() };
-$("#sort").onchange = e => { S.sort = e.target.value; store.set("sort", S.sort); renderRadar() };
+$("#sort").onchange = e => { S.sort = e.target.value; store.set("sortBy", S.sort); renderRadar() };
 $("#list").onclick = e => { const b = e.target.closest(".row"); if (b){ S.cur = b.dataset.id; renderRadar() } };
 document.addEventListener("click", e => {
-  const c = e.target.closest("[data-co],[data-lead]"); if (!c) return;
+  const c = e.target.closest("[data-co],[data-lead],[data-go]"); if (!c) return;
   e.preventDefault();
+  if (c.dataset.go){ const r = S.data.roles.find(x => x.id === c.dataset.go); if (r) openApply(r); return }
   if (c.dataset.lead) saveLead(deal(c.dataset.lead)); else openCo(c.dataset.co);
 });
 $("#kpis").onclick = e => {
@@ -1297,7 +1426,7 @@ $("#addApp").onclick = () => {
   };
 };
 $("#exportCsv").onclick = () => { if (!appsList().length) return toast("Nothing to export yet"); csv() };
-$("#backup").onclick = () => { download(new Blob([JSON.stringify({ rotwang:1, saved:new Date().toISOString(), apps:S.apps, hidden:S.hidden, library:S.lib || undefined, portfolio:S.folio || undefined }, null, 1)], { type:"application/json" }), `rotwang-backup-${todayISO()}.json`); store.set("exported", todayISO()); renderApps() };
+$("#backup").onclick = () => { download(new Blob([JSON.stringify({ rotwang:1, saved:new Date().toISOString(), apps:S.apps, hidden:S.hidden, library:S.lib || undefined, portfolio:S.folio || undefined, me:store.get("me", undefined), notes:{ contract:store.get("noteContract", undefined), pitch:store.get("notePitch", undefined) } }, null, 1)], { type:"application/json" }), `rotwang-backup-${todayISO()}.json`); store.set("exported", todayISO()); renderApps() };
 $("#restore").onclick = () => $("#restoreFile").click();
 $("#restoreFile").onchange = async e => {
   const file = e.target.files[0]; if (!file) return;
@@ -1305,6 +1434,8 @@ $("#restoreFile").onchange = async e => {
     const j = JSON.parse(await file.text()); if (!j.apps) throw 0;
     let n = 0; for (const [id, a] of Object.entries(j.apps)) if (!S.apps[id] || (a.history || []).length > (S.apps[id].history || []).length){ S.apps[id] = a; n++ }
     Object.assign(S.hidden, j.hidden || {}); saveApps(); store.set("hidden", S.hidden);
+    if (j.me && !store.get("me", {}).name) store.set("me", j.me);
+    if (j.notes){ if (j.notes.contract) store.set("noteContract", j.notes.contract); if (j.notes.pitch) store.set("notePitch", j.notes.pitch) }
     if (j.library){ S.lib = j.library; store.set("library", S.lib) }
     if (j.portfolio){ S.folio = j.portfolio; store.set("portfolio", S.folio) }
     toast(`Restored ${n} application${n === 1 ? "" : "s"}${j.library ? `, ${j.library.cvs.length} CVs` : ""}${j.portfolio ? ` and ${j.portfolio.length} portfolio entries` : ""}`); renderAll();
@@ -1321,13 +1452,13 @@ document.addEventListener("keydown", e => {
     if (n){ S.cur = n.id; renderRadar(); document.querySelector(`.row[data-id="${CSS.escape(n.id)}"]`)?.scrollIntoView({ block:"nearest" }) }
   } else if (e.key === "Escape" && S.cur){ S.cur = null; renderRadar() }
   else if (r && e.key === "Enter" && !e.target.closest("a,button")) window.open(r.url, "_blank", "noopener");
-  else if (r && /^[sah]$/i.test(e.key)) act(r, { s:"save", a:"apply", h:"hide" }[e.key.toLowerCase()]);
+  else if (r && /^[sah]$/i.test(e.key)) act(r, { s:"save", a:"go", h:"hide" }[e.key.toLowerCase()]);
 });
 $("#runNow").href = `https://github.com/${REPO}/actions/workflows/weekly.yml`;
 
 /* ── load ── */
 async function load(){
-  S.sort = store.get("sort", "rate"); $("#sort").value = S.sort;
+  S.sort = store.get("sortBy", "norate"); $("#sort").value = S.sort;
   try {
     const res = await fetch("data.json?t=" + Date.now(), { cache:"no-store" });
     if (!res.ok) throw new Error(res.status);
