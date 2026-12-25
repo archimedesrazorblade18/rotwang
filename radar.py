@@ -4618,6 +4618,7 @@ def main() -> int:
     p.add_argument("--dump", nargs="+", metavar="URL", help="testing: show what a careers site is built on")
     p.add_argument("--sitemap-scan", action="store_true", help="testing: count the job pages each staffing firm's sitemaps list")
     p.add_argument("--fetch", nargs="+", metavar="[POST::]URL[::BODY]", help="testing: show the start of what an address answers")
+    p.add_argument("--fetch-sec", action="store_true", help="x")
     p.add_argument("--find-test", nargs="+", metavar="NAME[=domain]",
                    help="testing: find the website, careers page and job system for named companies, step by step")
     p.add_argument("--read", nargs="+", metavar="ATS:TOKEN", help="testing: run a reader, e.g. phenom:careers.roche.com|global/en")
@@ -4821,6 +4822,36 @@ def main() -> int:
                     print("   " + r.text[:2500].replace("\n", " "))
             except Exception as e:
                 print(f"== {meth} {url}: {e.__class__.__name__} {e}")
+        return 0
+    if os.getenv("X_NEVER") is None and a.fetch_sec:
+        import zipfile, csv
+        s = requests.Session(); mail = sec_contact(); print("sec contact set:", bool(mail))
+        h = {"User-Agent": f"rotwang-radar {mail or 'weekly job search'}"}
+        r = s.get("https://www.biobucks.co/biotech-vc-funding-tracker", headers=careers.UA, timeout=60)
+        cut = r.text.find("tracker-locked"); g2 = r.text.find("gated-overlay"); push = r.text.find("self.__next_f.push")
+        vis = re.findall(r"<h3[^>]*>([^<]+)</h3>", r.text[:cut if cut > 0 else push])
+        allh = re.findall(r"<h3[^>]*>([^<]+)</h3>", r.text[:push])
+        print("biobucks lock at", cut, g2, push, "visible", len(vis), "in html", len(allh), vis[:12])
+        for m in list(re.finditer("tracker-locked|tracker-gate", r.text))[:3]:
+            print("  GATE", re.sub(r"<[^>]+>", " ", r.text[m.start() - 100:m.start() + 2500])[:500])
+        for u in ["https://www.sec.gov/files/structureddata/data/form-d-data-sets/2026q3_d.zip",
+                  "https://www.sec.gov/data-research/sec-markets-data/form-d-data-sets"]:
+            r = s.get(u, headers=h, timeout=60); print(u, r.status_code, len(r.content))
+            if u.endswith("sets"): print(re.findall(r'href="([^"]+_d[^"]*zip)"', r.text)[:4])
+            elif r.ok:
+                z = zipfile.ZipFile(io.BytesIO(r.content)); print(z.namelist())
+                for n in z.namelist():
+                    if n.endswith(".tsv"):
+                        rows = z.read(n).decode("utf8", "replace").splitlines(); print(n, len(rows)); print("  ", rows[0][:900]); print("  ", rows[1][:700])
+        for q in ["https://efts.sec.gov/LATEST/search-index?q=%22Biotechnology%22&forms=D&dateRange=custom&startdt=2026-12-01&enddt=2026-12-25",
+                  "https://efts.sec.gov/LATEST/search-index?q=&forms=D&dateRange=custom&startdt=2026-12-15&enddt=2026-12-18",
+                  "https://efts.sec.gov/LATEST/search-index?q=&forms=424B4&dateRange=custom&startdt=2026-10-01&enddt=2026-12-25"]:
+            r = s.get(q, headers=h, timeout=60); print(q[-90:], r.status_code)
+            if r.ok:
+                d = r.json(); print("  total", d["hits"]["total"]); print("  ", json.dumps(d["hits"]["hits"][:2])[:1500])
+        r = s.get("https://wewillcure.com/insights/news/funding-and-models/biotech-venture-funding-tracker", headers=careers.UA, timeout=60)
+        print("cure", r.status_code, len(r.text)); i = r.text.find("Niroda"); print(r.text[max(0, i-1500):i+1500])
+        r = s.get("https://wewillcure.com/robots.txt", headers=careers.UA, timeout=60); print(r.text[:600])
         return 0
     if a.dump:
         s = requests.Session()
