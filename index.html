@@ -704,7 +704,7 @@ const deal = k => k ? funded().find(d => d.id === k) : null;
 const MY_FIELD = /biostat|statistic|biometric|clinical data|data manage|epidemiolog|pharmacometr|data scien/i;
 const SIG = { field:["Hiring in your field", HEX.gold, 3], clinical:["Hiring for trials", HEX.arc, 2], open:["Other openings", "#8A94A6", 1], none:["No openings seen", "#4C5563", 0] };
 function signal(d){
-  if (d.roles.some(id => S.data.roles.some(r => r.id === id)) || d.clinical.some(t => MY_FIELD.test(t))) return "field";
+  if (d.roles.some(id => S.data.roles.some(r => r.id === id && MY_FIELD.test(r.title))) || d.clinical.some(t => MY_FIELD.test(t))) return "field";
   return d.clinical.length ? "clinical" : d.jobs ? "open" : "none";
 }
 function money(d){ const m = d.usd_m; return !m ? "Undisclosed" : m >= 1000 ? `$${+(m / 1000).toFixed(1)}B` : `$${m >= 20 ? Math.round(m) : +m.toFixed(1)}M` }
