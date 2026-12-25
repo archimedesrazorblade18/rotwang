@@ -7,6 +7,8 @@ statistician, so radar.py finds and reads these companies' careers sites first.
 Sources
   Cure (biotech and medtech trackers): openly published, updated weekly, rounds
       of about $10M and up, with a link to each company's own website.
+  Fierce Biotech's fundraising tracker: openly published, rounds of $50M and up.
+      Its address carries the year, so the current year's page is tried as well.
   BioBucks (venture and IPO trackers): only the entries shown to everyone. The
       rest of its page sits behind a sign-up and is left alone, even though the
       page's code contains it.
@@ -26,6 +28,7 @@ CURE = "https://wewillcure.com/insights/news/funding-and-models/"
 SOURCES = [
     ("Cure", CURE + "biotech-venture-funding-tracker", "biotech"),
     ("Cure medtech", CURE + "medtech-venture-funding-tracker", "device"),
+    ("Fierce", "https://www.fiercebiotech.com/biotech/fierce-biotech-fundraising-tracker-26", "biotech"),
     ("BioBucks", "https://www.biobucks.co/biotech-vc-funding-tracker", "biotech"),
     ("BioBucks IPO", "https://www.biobucks.co/biotech-ipo-tracker", "biotech"),
 ]
@@ -44,7 +47,9 @@ def text(fragment: str) -> str:
     return re.sub(r"[ \t]+", " ", re.sub(r"\n\s*\n+", "\n", t)).strip()
 
 
-def iso_date(s: str) -> str:
+def iso_date(s: str, year: str = "") -> str:
+    if year and not re.search(r"20\d\d", s or ""):
+        s = f"{(s or '').strip()}, {year}"          # some entries give only "November 16"
     s = re.sub(r"(\d)(st|nd|rd|th)\b", r"\1", (s or "").strip()).replace(".", "")
     s = re.sub(r"\bSept\b", "Sep", s)
     for f in ("%B %d, %Y", "%b %d, %Y", "%B %d %Y", "%d %b %Y", "%d %B %Y", "%m/%d/%Y", "%Y-%m-%d"):
@@ -70,9 +75,15 @@ def clean_name(raw: str) -> str:
     return re.sub(r"\s+", " ", re.split(r"\s+/\s+", n)[0]).strip(" .:*\u200b")
 
 
-def website(url: str) -> str:
+def website(url: str, name: str) -> str:
+    """The link's host, when it plainly is the company's own: it shares a word
+    (or its first letters) with the name. A tracker sometimes links something else."""
     h = (urlparse(htmllib.unescape(url or "")).hostname or "").lower().removeprefix("www.")
-    return "" if not h or _NOT_SITE.search(h) else h
+    if not h or _NOT_SITE.search(h):
+        return ""
+    ws = [w for w in re.split(r"[^a-z0-9]+", name.lower()) if w]
+    flat, joined = re.sub(r"[^a-z0-9]", "", h), "".join(ws)
+    return h if any(len(w) >= 3 and w[:5] in flat for w in ws[:2]) or joined[:4] in flat else ""
 
 
 def stage(t: str) -> str:
@@ -87,22 +98,26 @@ def stage(t: str) -> str:
 def parse_cure(page: str) -> list[dict]:
     out = []
     parts = re.split(r"<h[2-5]\b[^>]*>", page)[1:]
+    year = ""
     for part in parts:
         head, _, body = (re.split(r"(</h\d>)", part, maxsplit=1) + ["", ""])[:3]
         name = clean_name(text(head).replace("\n", " "))
+        month = re.fullmatch(r"[A-Z][a-z]+ (20\d\d)", name)       # a "November 2026" heading
+        if month:
+            year = month.group(1)
         t = text(body)
 
         def field(label):
             m = re.search(rf"(?:^|\n|(?<=\s)){label}\s*:\s*(.*?)(?=\s*(?:\n|$|(?:Date|Series|Round|Amount|Therapeutic Area|"
                           rf"Focus(?: Area)?|Category|Modality|Technology|Product|Device Type|Notable Investors|Investors)\s*:))", t, re.I | re.S)
             return re.sub(r"\s+", " ", m.group(1)).strip(" *") if m else ""
-        date = iso_date(field("Date"))
+        date = iso_date(field("Date"), year)
         if not (name and date and len(name) < 70):
             continue
         link = re.search(r'href="([^"]+)"', head)
         out.append({"name": name, "date": date, "round": field("Series") or field("Round"), "amount": field("Amount"),
                     "area": field("Therapeutic Area") or field("Focus(?: Area)?") or field("Category"),
-                    "site": website(link.group(1)) if link else "", "stage": stage(t)})
+                    "site": website(link.group(1), name) if link else "", "stage": stage(t)})
     return out
 
 
@@ -142,7 +157,26 @@ def parse_biobucks_ipo(page: str) -> list[dict]:
     return out
 
 
-PARSERS = {"Cure": parse_cure, "Cure medtech": parse_cure, "BioBucks": parse_biobucks,
+_MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
+
+
+def parse_fierce(page: str) -> list[dict]:
+    m = re.search(r"tracker '?(\d\d)\b", text(page[:20000]) + " " + page[:20000], re.I)
+    year = f"20{m.group(1)}" if m else str(datetime.now(timezone.utc).year)
+    t = text(page)
+    heads = list(re.finditer(rf"(?:^|\n)\s*((?:{_MONTHS})\.? \d{{1,2}})\s*[\u2014\u2013-]+\s*([^\n]{{2,70}})", t))
+    out = []
+    for i, h in enumerate(heads):
+        body = t[h.end():heads[i + 1].start() if i + 1 < len(heads) else h.end() + 1500]
+        ser, amt = re.search(r"Series:\s*([^\n]+)", body), re.search(r"Amount:\s*([^\n]+)", body)
+        if amt:
+            out.append({"name": clean_name(h.group(2)), "date": iso_date(h.group(1), year),
+                        "round": re.split(r"\s*Amount:", ser.group(1))[0].strip() if ser else "",
+                        "amount": amt.group(1).strip()[:40], "area": "", "site": "", "stage": stage(body)})
+    return out
+
+
+PARSERS = {"Fierce": parse_fierce, "Cure": parse_cure, "Cure medtech": parse_cure, "BioBucks": parse_biobucks,
            "BioBucks IPO": parse_biobucks_ipo}
 
 
@@ -151,7 +185,9 @@ def fetch(session, key_of, today: str):
     source only fills in what the first one left out."""
     deals, counts = {}, {}
     since = (datetime.strptime(today, "%Y-%m-%d") - timedelta(days=WINDOW_DAYS)).strftime("%Y-%m-%d")
-    for label, url, sector in SOURCES:
+    yy = today[2:4]
+    sources = SOURCES + ([("Fierce", SOURCES[2][1].replace("-26", f"-{yy}"), "biotech")] if yy != "26" else [])
+    for label, url, sector in sources:
         try:
             r = session.get(url, headers=UA, timeout=(10, 60))
             r.raise_for_status()
@@ -166,6 +202,7 @@ def fetch(session, key_of, today: str):
             if not k or not since <= d["date"] <= today or _NOT_COMPANY.search(d["name"]):
                 continue
             n += 1
+            d["round"] = re.sub(r"^(?=[A-Z](?:[- ]?\d)?(?:\b))(?!IPO|PIPE|Series)", "Series ", d["round"]) if len(d["round"]) < 24 and re.match(r"[A-Z](?:[- ]?\d)?(?:$|\s|,)", d["round"]) else d["round"]
             d.update(usd_m=millions(d["amount"]), source=label.split()[0], source_url=url, sector=sector)
             put(deals, k, d)
         counts[label] = n
