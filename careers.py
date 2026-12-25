@@ -252,7 +252,7 @@ PATTERNS = [
     ("trinet", r"app\.trinethire\.com/companies/([A-Za-z0-9_-]+)"),
     ("jobscore", r"careers\.jobscore\.com/(?:careers|jobs)/([A-Za-z0-9_-]+)"),
     ("jobvite", r"jobs\.jobvite\.com/([A-Za-z0-9_-]+)"),
-    ("rippling", r"ats\.rippling\.com/([A-Za-z0-9_-]+)"),
+    ("rippling", r"ats\.rippling\.com/(?:[a-z]{2}-[A-Z]{2}/)?([A-Za-z0-9_-]+)"),
     ("pinpoint", r"//([a-z0-9-]+)\.pinpointhq\.com"),
     ("teamtailor", r"//([a-z0-9-]+\.teamtailor\.com)"),
     ("adp", r"workforcenow\.adp\.com/mascsr/default/mdf/recruitment/recruitment\.html\?cid=([0-9a-fA-F-]{36})"),
@@ -712,8 +712,8 @@ def read_rippling(s, name, tok):
                 out.append(_role(name, "Rippling", j.get("name") or j.get("title"),
                                  j.get("url") or f"https://ats.rippling.com/{tok}/jobs/{j.get('id')}", loc,
                                  j.get("employmentType") or ""))
-            if out:
-                return out, True
+            if out or isinstance(rows, list) and (isinstance(d, list) or "items" in d or "jobs" in d):
+                return out, True                   # the board answered: no openings is an answer
         except ValueError:
             pass
     return _anchors(s, name, "Rippling", f"https://ats.rippling.com/{tok}/jobs", rf"rippling\.com/{re.escape(tok)}/jobs/[0-9a-f-]+")

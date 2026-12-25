@@ -59,6 +59,7 @@ sys.path.insert(0, str(HERE))
 with contextlib.redirect_stdout(io.StringIO()):
     import rotwang as rw          # board readers, the rwd gate, scoring
 import careers                    # careers pages: website -> careers system -> roles
+import funding                    # who just raised money
 
 # ── files ────────────────────────────────────────────────────────────────────
 COMPANIES = HERE / "radar_companies.json"   # the universe + each company's board
@@ -69,6 +70,7 @@ ALERT_OUT = HERE / "radar_alert.md"
 GOOGLE_SAVE = HERE / "radar_google.json"     # the last Google Jobs results, reused by reruns that week
 LOG       = HERE / "radar_log.txt"          # every run and every error, readable from Drive
 APP_DATA  = HERE / "data.json"              # what the installed app reads
+FUNDED    = HERE / "radar_funded.json"      # companies that raised money in the past six months
 META      = HERE / "radar_meta.json"        # when the universe was last rebuilt
 
 # ── knobs ────────────────────────────────────────────────────────────────────
@@ -1011,6 +1013,108 @@ def build_universe() -> int:
     return 0
 
 
+# ── Newly funded companies ───────────────────────────────────────────────────
+FUNDED_RETRY_DAYS = 6           # a funded company without a readable board is looked at every week
+FUNDING_STATE = {"counts": {}}
+
+
+def merge_funded(reg: dict, verbose: bool = False) -> dict:
+    """Read the funding trackers, remember six months of deals, and put every
+    funded company in the universe, ahead of the others in the queue."""
+    deals, counts = funding.fetch(radar_session(), company_key, TODAY)
+    store = funding.update_store(load_json(FUNDED, {}), deals, TODAY)
+    FUNDING_STATE["counts"] = counts
+    by_site: dict[str, list[str]] = {}
+    for k, c in reg.items():
+        c.pop("funded", None)                      # rebuilt every run, so an old round drops off by itself
+        if c.get("website"):
+            by_site.setdefault(c["website"], []).append(k)
+    added = 0
+    for k, d in store.items():
+        hits = ([k] if k in reg else []) + [x for x in by_site.get(d.get("site") or "-", []) if x != k]
+        if not hits:
+            reg[k] = {"name": d["name"], "sources": [], "status": "unresolved", "trials": 0,
+                      "ticker": "", "added": TODAY, "sectors": [d.get("sector") or "biotech"]}
+            hits, added = [k], added + 1
+        for h in hits:
+            c = reg[h]
+            c["funded"] = d["date"]
+            c["deal"] = k
+            if "funded" not in c.setdefault("sources", []):
+                c["sources"].append("funded")
+            if not set(c.get("sectors") or []) & HEALTH_SECTORS:
+                c.setdefault("sectors", []).append(d.get("sector") or "biotech")
+            if d.get("site") and c.get("status") != "watching" and c.get("website") != d["site"]:
+                # the tracker links the company's own site, which beats a guess from the name
+                c.update({"website": d["site"], "site_by": "hand"})
+                c.pop("careers_checked", None)
+    save_json(FUNDED, store)
+    save_json(COMPANIES, reg)
+    print(f"  Funded in the past six months: {len(store)} companies, {added} new to the universe ("
+          + ", ".join(f"{a}: {b}" for a, b in counts.items()) + ")")
+    if not any(isinstance(n, int) and n for n in counts.values()):
+        log(f"funding: no tracker could be read: {counts}")
+    if verbose:
+        for d in sorted(store.values(), key=lambda d: d["date"], reverse=True):
+            print(f"    {d['date']} {d['name'][:34]:34} {d.get('amount', '')[:26]:26} {d.get('usd_m')!s:>7} "
+                  f"{d.get('round', '')[:22]:22} {d.get('stage', ''):11} {d.get('area', '')[:28]:28} {d.get('site', '')} [{d['source']}]")
+    return store
+
+
+def _board_id(c: dict) -> str:
+    return f"{c['ats']}|{str(c['token']).lower()}" if c.get("ats") and c.get("token") else ""
+
+
+def funded_view(reg: dict, roles: list) -> list:
+    """One row per funded company for the app: the round, the careers page, how
+    many jobs are open, the clinical hiring that says a trial is being staffed,
+    and which roles on the radar are theirs."""
+    store = load_json(FUNDED, {})
+    boards = {_board_id(c): c for c in reg.values() if c.get("status") == "watching" and _board_id(c)}
+    mine: dict[str, list] = {}
+    for r in roles:
+        if r.get("funded"):
+            mine.setdefault(r["funded"], []).append(r["id"])
+    out = []
+    for k, d in store.items():
+        cs = [c for c in reg.values() if c.get("deal") == k and c.get("funded")]
+        read = next((c for c in cs if c.get("status") == "watching"), None)
+        if not read:                                # its board is held under another spelling of the name
+            read = next((boards[_board_id(c)] for c in cs if _board_id(c) in boards), None)
+        any_c = read or (cs[0] if cs else {})
+        # a website found only from the name is shown once a careers page confirmed it
+        site = d.get("site") or (any_c.get("website") if any_c.get("careers") or read else "") or ""
+        out.append({"id": k, "name": d["name"], "date": d["date"], "amount": d.get("amount") or "",
+                    "usd_m": d.get("usd_m") or 0, "round": d.get("round") or "", "area": d.get("area") or "",
+                    "stage": d.get("stage") or "", "source": d.get("source") or "", "source_url": d.get("source_url") or "",
+                    "added": d.get("added") or "", "site": site,
+                    "careers": any_c.get("careers") or next((c["careers"] for c in cs if c.get("careers")), ""),
+                    "read": bool(read and read.get("swept")), "jobs": (read or {}).get("jobs"),
+                    "plain": bool(read and read.get("ats") == "page" and not read.get("jobs")),   # may list jobs we can't see
+                    "clinical": (read or {}).get("clinical") or [], "roles": mine.get(k, [])})
+    out.sort(key=lambda x: x["date"], reverse=True)
+    return out
+
+
+# Openings that say a company is building the team that runs trials. A
+# statistician is often the seat it hasn't posted yet.
+_CLINICAL_HIRE = re.compile(
+    r"biostat|statistic|biometric|clinical (develop|operat|scien|data|trial|research|program|project|pharmacolog|strateg|supply)|"
+    r"clinical(?=.*(director|manager|lead|head|vp|vice president))|clin ?ops|data manage|pharmacometr|"
+    r"chief medical|medical (director|monitor|affairs)|regulatory|pharmacovigilance|drug safety|cmc\b", re.I)
+_CLINICAL_NOT = re.compile(r"clinical (specialist|account|sales|application|laborator|liaison|support|nurse|educator)|sales", re.I)
+
+
+def clinical_titles(roles) -> list[str]:
+    seen = []
+    for r in roles:
+        t = tidy_title(r.title or "")[:90]
+        if t and _CLINICAL_HIRE.search(t) and not _CLINICAL_NOT.search(t) and not _NEVER.search(t) and t not in seen:
+            seen.append(t)
+    seen.sort(key=lambda t: 0 if re.search(r"biostat|statistic|biometric|clinical data|data manage", t, re.I) else 1)
+    return seen[:6]
+
+
 # ═════════════════════════════════════════════════════════════ 2. RESOLVE ════
 
 def parse_careers_url(url: str):
@@ -1256,7 +1360,7 @@ def resolve(reg: dict, budget: int, quiet=False) -> int:
     todo = [k for k, c in reg.items()
             if not c.get("part_of") and (c["status"] in ("unresolved", "error")
             or (c["status"] in ("none", "stale", "mismatch")
-                and c.get("checked", "0") < (cutoff_cur if "curated" in c.get("sources", []) else cutoff)))]
+                and c.get("checked", "0") < (cutoff_cur if "curated" in c.get("sources", []) or c.get("funded") else cutoff)))]
     # Hand-picked targets first — they are the likeliest to have a readable
     # board. Then trial sponsors, smaller before larger: a 3-trial biotech buys
     # contract help; a 400-trial pharma has an in-house department.
@@ -1266,7 +1370,8 @@ def resolve(reg: dict, budget: int, quiet=False) -> int:
     def _prio(k):
         c = reg[k]
         src = c.get("sources", [])
-        return (0 if ("curated" in src and not c.get("checked")) else 1,
+        return (0 if c.get("funded") else 1,        # new money first
+                0 if ("curated" in src and not c.get("checked")) else 1,
                 0 if "curated" in src else 1,
                 0 if c.get("trials") else 1,
                 0 if ("fda" in src and c.get("country", "US") == "US") else 1,
@@ -1598,13 +1703,14 @@ _BIO = {"biopharma", "biotech", "pharma", "diagnostics", "cro", "healthai"}
 
 def _careers_todo(reg: dict) -> list[str]:
     retry = (datetime.now(timezone.utc) - timedelta(days=CAREERS_RETRY_DAYS)).strftime("%Y-%m-%d")
+    retry_funded = (datetime.now(timezone.utc) - timedelta(days=FUNDED_RETRY_DAYS)).strftime("%Y-%m-%d")
     todo = []
     for k, c in reg.items():
         if c.get("part_of"):
             continue                               # hires on its parent's site
         again = (CAREERS_RETRY_BIO and set(c.get("sectors") or []) & _BIO and c.get("status") != "watching"
                  and (c.get("careers_checked") or "") < TODAY)
-        if (c.get("careers_checked") or "") >= retry and not again:
+        if (c.get("careers_checked") or "") >= (retry_funded if c.get("funded") else retry) and not again:
             continue
         if c.get("status") == "watching" and c.get("ats") != "page":
             continue                               # a plain careers page is looked at again
@@ -1616,7 +1722,8 @@ def _careers_todo(reg: dict) -> list[str]:
     def prio(k):
         c = reg[k]
         secs = set(c.get("sectors") or [])
-        return (0 if "healthai" in secs else 1,            # healthcare AI companies first
+        return (0 if c.get("funded") else 1,               # new money first
+                0 if "healthai" in secs else 1,            # healthcare AI companies first
                 0 if secs & CAREERS_FIRST else 1,          # then drugs, biotech, diagnostics
                 0 if c.get("ticker") else 1,                # public companies
                 0 if c.get("country", "US") == "US" else 1,
@@ -2430,6 +2537,9 @@ def apply_verdicts(rows: list[dict]) -> list[dict]:
         if r.get("sector") == "tech" and r["convertible"] and not _TECH_PITCH.search(r["title"] or ""):
             r["convertible"] = False               # technology has thousands of senior ML titles: keep
                                                    # only heads of statistics / data science as pitches
+        if r.get("funded") and not r.get("contract") and _CORE_LEAD.search(r["title"] or "") and strict_title(r["title"]):
+            r["convertible"] = True                # just raised money and needs a statistician: worth a pitch
+                                                   # at any level, to cover the work while they hire
         if r.get("contract") or r["convertible"] or SHOW_PERM:
             out.append(r)
         else:
@@ -4256,6 +4366,8 @@ def sweep(reg: dict, prof: dict) -> tuple[list[dict], list[dict], int]:
                 if row:
                     kept.append(row)
             c["open"] = len(kept)
+            if c.get("funded"):
+                c["jobs"], c["clinical"] = len(roles), clinical_titles(roles)
             current.extend(kept)
 
     # Recruiters and consultancies post on their own sites but syndicate to the
@@ -4278,6 +4390,13 @@ def sweep(reg: dict, prof: dict) -> tuple[list[dict], list[dict], int]:
             print(f"  Learned {learned} new Paylocity board(s) from feed links — read from the next sweep")
     except Exception as e:
         log(f"paylocity learning error: {e.__class__.__name__}: {e}")
+
+    by_board = {_board_id(c): c["deal"] for c in reg.values() if c.get("funded") and _board_id(c)}
+    for r in current:                             # which roles belong to a company that just raised money
+        c = reg.get(r.get("ck") or "", {})
+        deal = (c.get("deal") if c.get("funded") else "") or by_board.get(_board_id(c), "")
+        if deal and not r.get("agency"):
+            r["funded"] = deal
 
     # De-duplicate across sources, then let Claude read every candidate.
     uniq, keys = [], set()
@@ -4391,7 +4510,10 @@ def issue_text(new: list[dict]) -> str:
     con.sort(key=lambda r: (-(r.get("hourly") or 0), 0 if r.get("us", True) else 1, -r["fit"]))
     pitch = sorted([r for r in new if r.get("convertible")],
                    key=lambda r: (-(r.get("hourly") or 0), -_SENIOR_RANK.get(r.get("seniority", ""), 0)))
-    if not con and not pitch:
+    money = [d for d in funded_view(load_json(COMPANIES, {}), []) if d["added"] == TODAY]
+    if len(money) > 40:
+        money = []                                 # the first run fills in six months at once: not news
+    if not con and not pitch and not money:
         return ""
     def line(r):
         rate = f"**${r['hourly']}/hr** · " if r.get("hourly") else ""
@@ -4408,6 +4530,16 @@ def issue_text(new: list[dict]) -> str:
         out += ["### New roles to pitch as contract", ""] + [line(r) for r in pitch[:8]]
         if len(pitch) > 8:
             out.append(f"- …and {len(pitch) - 8} more in the app")
+        out.append("")
+    if money:
+        money.sort(key=lambda d: (not d["clinical"], -(d["usd_m"] or 0)))
+        out += [f"### {len(money)} newly funded companies", ""]
+        for d in money[:10]:
+            name = f"[{d['name']}]({d['careers'] or 'https://' + d['site']})" if d["careers"] or d["site"] else d["name"]
+            bits = [b for b in (d["amount"], d["round"], d["stage"], d["area"]) if b]
+            out.append(f"- {name}: {', '.join(bits)}" + (f". Hiring: {'; '.join(d['clinical'][:2])}" if d["clinical"] else ""))
+        if len(money) > 10:
+            out.append(f"- …and {len(money) - 10} more in the app")
     return "\n".join(out) + "\n"
 
 
@@ -4474,7 +4606,8 @@ def write_app_data(reg: dict, current: list[dict]) -> None:
             "first_seen": r.get("first_seen") or TODAY, "posted": r.get("posted") or "",
             "url": r.get("url") or "", "agency": bool(r.get("agency")),
             "direct": bool(r.get("direct")), "source": r.get("source") or c.get("ats", ""),
-            "why": r.get("why") or "", "seniority": r.get("seniority") or ""})
+            "why": r.get("why") or "", "seniority": r.get("seniority") or "",
+            **({"funded": r["funded"]} if r.get("funded") else {})})
     watched = {"health": 0, "energy": 0, "tech": 0}
     for c in reg.values():
         if c.get("status") == "watching":
@@ -4490,6 +4623,8 @@ def write_app_data(reg: dict, current: list[dict]) -> None:
                     "jsearch": bool(os.getenv("JSEARCH_API_KEY")),
                     "careerjet": bool(os.getenv("CAREERJET_API_KEY"))},
         "staffing": staffing_summary(reg, roles),
+        "funded": funded_view(reg, roles),
+        "funding_sources": FUNDING_STATE["counts"],
         "roles": roles}
     APP_DATA.parent.mkdir(parents=True, exist_ok=True)
     if SWEEP_HEALTH.get("mass") and APP_DATA.exists():
@@ -4551,6 +4686,11 @@ def weekly_prepare() -> None:
     if n:
         print(f"  {n} new hand-picked companies added to the universe")
     save_json(COMPANIES, reg)
+    try:
+        merge_funded(reg)
+    except Exception as e:                        # the trackers must never sink the sweep
+        print(f"  Funding trackers skipped ({e.__class__.__name__})")
+        log(f"funding error: {e!r}")
     try:
         discover_workday(reg)
     except Exception as e:
@@ -4618,6 +4758,9 @@ def main() -> int:
     p.add_argument("--dump", nargs="+", metavar="URL", help="testing: show what a careers site is built on")
     p.add_argument("--sitemap-scan", action="store_true", help="testing: count the job pages each staffing firm's sitemaps list")
     p.add_argument("--fetch", nargs="+", metavar="[POST::]URL[::BODY]", help="testing: show the start of what an address answers")
+    p.add_argument("--funded", type=int, nargs="?", const=0, metavar="N",
+                   help="testing: list the companies funded in the past six months; with N, also look for "
+                        "the careers pages of N of them and show their openings")
     p.add_argument("--find-test", nargs="+", metavar="NAME[=domain]",
                    help="testing: find the website, careers page and job system for named companies, step by step")
     p.add_argument("--read", nargs="+", metavar="ATS:TOKEN", help="testing: run a reader, e.g. phenom:careers.roche.com|global/en")
@@ -4800,6 +4943,7 @@ def main() -> int:
     if a.fetch:
         s = requests.Session()
         for spec in a.fetch:
+            spec, _, term = spec.partition("@@")          # URL@@word shows the page around each mention of a word
             parts = spec.split("::")
             meth, url, body = ("POST", parts[1], parts[2] if len(parts) > 2 else "") if parts[0] == "POST" else ("GET", parts[0], "")
             hdr = dict(careers.UA)
@@ -4811,9 +4955,27 @@ def main() -> int:
                 else:
                     r = s.get(url, headers=hdr, timeout=30)
                 print(f"== {meth} {url} [{r.status_code}] {r.headers.get('content-type', '')[:50]} {len(r.text)} chars")
-                print("   " + r.text[:2500].replace("\n", " "))
+                if term:
+                    hits = [m.start() for m in re.finditer(re.escape(term), r.text)]
+                    print(f"   {len(hits)} mentions of {term}")
+                    for at in hits[:5]:
+                        print(f"   @{at}: " + r.text[max(0, at - 1200):at + 2500].replace("\n", " "))
+                else:
+                    print("   " + r.text[:2500].replace("\n", " "))
             except Exception as e:
                 print(f"== {meth} {url}: {e.__class__.__name__} {e}")
+        return 0
+    if a.funded is not None:
+        merge_funded(reg, verbose=True)
+        if a.funded:
+            queue = [k for k in _careers_todo(reg) if reg[k].get("funded")]
+            print(f"  {sum(1 for c in reg.values() if c.get('funded') and c.get('status') == 'watching')} funded companies "
+                  f"already watched, {len(queue)} to look for")
+            find_careers_pages(reg, min(a.funded, len(queue)), verbose=True)
+            keys = [k for k, c in reg.items() if c.get("funded") and c.get("status") == "watching" and c.get("ats") != "workday"]
+            for k, (roles, ok) in sorted(_read_many(keys, reg).items()):
+                hire = clinical_titles(roles)
+                print(f"    {'ok' if ok else 'NO'} {reg[k]['name'][:32]:32} {reg[k]['ats'][:14]:14} {len(roles):>3} jobs  {'; '.join(hire)[:150]}")
         return 0
     if a.dump:
         s = requests.Session()
