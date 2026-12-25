@@ -4800,6 +4800,7 @@ def main() -> int:
     if a.fetch:
         s = requests.Session()
         for spec in a.fetch:
+            spec, _, term = spec.partition("@@")          # URL@@word shows the page around each mention of a word
             parts = spec.split("::")
             meth, url, body = ("POST", parts[1], parts[2] if len(parts) > 2 else "") if parts[0] == "POST" else ("GET", parts[0], "")
             hdr = dict(careers.UA)
@@ -4811,7 +4812,13 @@ def main() -> int:
                 else:
                     r = s.get(url, headers=hdr, timeout=30)
                 print(f"== {meth} {url} [{r.status_code}] {r.headers.get('content-type', '')[:50]} {len(r.text)} chars")
-                print("   " + r.text[:2500].replace("\n", " "))
+                if term:
+                    hits = [m.start() for m in re.finditer(re.escape(term), r.text)]
+                    print(f"   {len(hits)} mentions of {term}")
+                    for at in hits[:5]:
+                        print(f"   @{at}: " + r.text[max(0, at - 1200):at + 2500].replace("\n", " "))
+                else:
+                    print("   " + r.text[:2500].replace("\n", " "))
             except Exception as e:
                 print(f"== {meth} {url}: {e.__class__.__name__} {e}")
         return 0
