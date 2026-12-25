@@ -7,8 +7,6 @@ statistician, so radar.py finds and reads these companies' careers sites first.
 Sources
   Cure (biotech and medtech trackers): openly published, updated weekly, rounds
       of about $10M and up, with a link to each company's own website.
-  Fierce Biotech's fundraising tracker: openly published, rounds of $50M and up.
-      Its address carries the year, so the current year's page is tried as well.
   BioBucks (venture and IPO trackers): only the entries shown to everyone. The
       rest of its page sits behind a sign-up and is left alone, even though the
       page's code contains it.
@@ -28,7 +26,6 @@ CURE = "https://wewillcure.com/insights/news/funding-and-models/"
 SOURCES = [
     ("Cure", CURE + "biotech-venture-funding-tracker", "biotech"),
     ("Cure medtech", CURE + "medtech-venture-funding-tracker", "device"),
-    ("Fierce", "https://www.fiercebiotech.com/biotech/fierce-biotech-fundraising-tracker-26", "biotech"),
     ("BioBucks", "https://www.biobucks.co/biotech-vc-funding-tracker", "biotech"),
     ("BioBucks IPO", "https://www.biobucks.co/biotech-ipo-tracker", "biotech"),
 ]
@@ -157,26 +154,7 @@ def parse_biobucks_ipo(page: str) -> list[dict]:
     return out
 
 
-_MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
-
-
-def parse_fierce(page: str) -> list[dict]:
-    m = re.search(r"tracker '?(\d\d)\b", text(page[:20000]) + " " + page[:20000], re.I)
-    year = f"20{m.group(1)}" if m else str(datetime.now(timezone.utc).year)
-    t = text(page)
-    heads = list(re.finditer(rf"(?:^|\n)\s*((?:{_MONTHS})\.? \d{{1,2}})\s*[\u2014\u2013-]+\s*([^\n]{{2,70}})", t))
-    out = []
-    for i, h in enumerate(heads):
-        body = t[h.end():heads[i + 1].start() if i + 1 < len(heads) else h.end() + 1500]
-        ser, amt = re.search(r"Series:\s*([^\n]+)", body), re.search(r"Amount:\s*([^\n]+)", body)
-        if amt:
-            out.append({"name": clean_name(h.group(2)), "date": iso_date(h.group(1), year),
-                        "round": re.split(r"\s*Amount:", ser.group(1))[0].strip() if ser else "",
-                        "amount": amt.group(1).strip()[:40], "area": "", "site": "", "stage": stage(body)})
-    return out
-
-
-PARSERS = {"Fierce": parse_fierce, "Cure": parse_cure, "Cure medtech": parse_cure, "BioBucks": parse_biobucks,
+PARSERS = {"Cure": parse_cure, "Cure medtech": parse_cure, "BioBucks": parse_biobucks,
            "BioBucks IPO": parse_biobucks_ipo}
 
 
@@ -185,9 +163,7 @@ def fetch(session, key_of, today: str):
     source only fills in what the first one left out."""
     deals, counts = {}, {}
     since = (datetime.strptime(today, "%Y-%m-%d") - timedelta(days=WINDOW_DAYS)).strftime("%Y-%m-%d")
-    yy = today[2:4]
-    sources = SOURCES + ([("Fierce", SOURCES[2][1].replace("-26", f"-{yy}"), "biotech")] if yy != "26" else [])
-    for label, url, sector in sources:
+    for label, url, sector in SOURCES:
         try:
             r = session.get(url, headers=UA, timeout=(10, 60))
             r.raise_for_status()

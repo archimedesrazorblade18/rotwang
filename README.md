@@ -10,6 +10,9 @@ The app: https://archimedesrazorblade18.github.io/rotwang/
 GitHub runs `python radar.py --weekly` on its own computers (the "Weekly sweep"
 under the Actions tab). That run:
 
+1. reads the published biotech and medtech funding trackers (`funding.py`), remembers every
+   company that raised money in the past six months (`radar_funded.json`), and puts those
+   companies first in the queue for finding and reading careers sites,
 1. takes in the company lists (`rotwang_targets.json`, plus public registries once a month),
 2. finds each company's careers board (Greenhouse, Lever, Ashby, SmartRecruiters, Workday, Paylocity),
 3. reads every open job on every board it found,

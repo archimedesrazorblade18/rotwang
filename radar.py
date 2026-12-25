@@ -1082,13 +1082,15 @@ def funded_view(reg: dict, roles: list) -> list:
         if not read:                                # its board is held under another spelling of the name
             read = next((boards[_board_id(c)] for c in cs if _board_id(c) in boards), None)
         any_c = read or (cs[0] if cs else {})
-        site = d.get("site") or any_c.get("website") or ""
+        # a website found only from the name is shown once a careers page confirmed it
+        site = d.get("site") or (any_c.get("website") if any_c.get("careers") or read else "") or ""
         out.append({"id": k, "name": d["name"], "date": d["date"], "amount": d.get("amount") or "",
                     "usd_m": d.get("usd_m") or 0, "round": d.get("round") or "", "area": d.get("area") or "",
                     "stage": d.get("stage") or "", "source": d.get("source") or "", "source_url": d.get("source_url") or "",
                     "added": d.get("added") or "", "site": site,
                     "careers": any_c.get("careers") or next((c["careers"] for c in cs if c.get("careers")), ""),
                     "read": bool(read and read.get("swept")), "jobs": (read or {}).get("jobs"),
+                    "plain": bool(read and read.get("ats") == "page" and not read.get("jobs")),   # may list jobs we can't see
                     "clinical": (read or {}).get("clinical") or [], "roles": mine.get(k, [])})
     out.sort(key=lambda x: x["date"], reverse=True)
     return out
