@@ -1101,8 +1101,8 @@ def funded_view(reg: dict, roles: list) -> list:
 _CLINICAL_HIRE = re.compile(
     r"biostat|statistic|biometric|clinical (develop|operat|scien|data|trial|research|program|project|pharmacolog|strateg|supply)|"
     r"clinical(?=.*(director|manager|lead|head|vp|vice president))|clin ?ops|data manage|pharmacometr|"
-    r"chief medical|medical (director|monitor|affairs)|regulatory|pharmacovigilance|drug safety|cmc\b", re.I)
-_CLINICAL_NOT = re.compile(r"clinical (specialist|account|sales|application|laborator|liaison|support|nurse|educator)|sales", re.I)
+    r"chief medical|medical (director|monitor|affairs)|regulatory|pharmacovigilance|drug safety", re.I)
+_CLINICAL_NOT = re.compile(r"clinical (specialist|account|sales|application|laborator|liaison|support|nurse|educator)|sales|\bcmc\b|quality", re.I)
 
 
 def clinical_titles(roles) -> list[str]:

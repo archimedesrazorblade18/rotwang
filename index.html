@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rotwang</title>
 <meta name="description" content="Command center for contract work in life sciences, energy and technology: the weekly job radar, your applications, and where else to look.">
-<meta name="theme-color" content="#0A0F1C">
+<meta name="theme-color" content="#0C0E12">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -15,8 +15,8 @@
 @font-face{font-family:"Instrument Sans";font-weight:500;font-display:swap;src:url(instrument-sans-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"Instrument Sans";font-weight:600;font-display:swap;src:url(instrument-sans-latin-600-normal.woff2) format("woff2")}
 :root{
-  --ink:#0A0F1C; --panel:#0F1727; --raise:#162038; --line:#22304A; --line-soft:#18233A;
-  --text:#E8EDF6; --muted:#8C9BB3; --dim:#5F6E88;
+  --ink:#0C0E12; --panel:#13161C; --raise:#1C2028; --line:#2A303B; --line-soft:#1E232C;
+  --text:#EEF1F5; --muted:#A0A8B5; --dim:#7D8694;
   --gold:#E9B44C; --arc:#6FD3FF; --violet:#B9A2FF; --ok:#7BD8A6; --warn:#F29E7A;
   --display:"Unbounded","Instrument Sans",system-ui,sans-serif;
   --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -30,23 +30,24 @@ button{cursor:pointer}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
 [hidden]{display:none!important}
-.shell{display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh}
+.shell{display:grid;grid-template-columns:204px minmax(0,1fr);height:100vh;height:100dvh}
+.views{display:grid;min-height:0;min-width:0}
 
 /* ── header ───────────────────────────────────────────── */
-.bar{display:flex;align-items:center;gap:22px;padding:0 22px;height:60px;border-bottom:1px solid var(--line);background:var(--ink);position:relative;z-index:6}
-.mark{display:flex;align-items:center;gap:10px;font:600 18px/1 var(--display);letter-spacing:.02em;margin:0;white-space:nowrap}
+.sidebar{display:flex;flex-direction:column;gap:26px;padding:20px 12px 16px;border-right:1px solid var(--line);background:var(--panel);position:relative;z-index:6;min-height:0;overflow-y:auto}
+.mark{display:flex;align-items:center;gap:10px;font:600 18px/1 var(--display);letter-spacing:.02em;margin:0;padding:0 8px;white-space:nowrap}
 .mark canvas{width:26px;height:26px}
-.nav{display:flex;gap:2px;height:100%}
-.nav a{display:flex;align-items:center;padding:0 14px;text-decoration:none;color:var(--muted);font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
-.nav a:hover{color:var(--text)}
-.nav a[aria-current=page]{color:var(--text);border-bottom-color:var(--gold)}
+.nav{display:grid;gap:3px}
+.nav a{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:500;white-space:nowrap}
+.nav a:hover{color:var(--text);background:var(--raise)}
+.nav a[aria-current=page]{color:var(--text);background:var(--raise);box-shadow:inset 2px 0 0 var(--gold)}
 .nav .n{color:var(--dim);font-weight:400;margin-left:6px;font-size:13.5px}
-.bar .status{margin-left:auto;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13.5px;white-space:nowrap}
-.bar .status strong{color:var(--text);font-weight:500}
-.view{overflow-y:auto;min-height:0}
+.sidebar .status{margin-top:auto;padding:0 8px;display:grid;justify-items:start;gap:10px;color:var(--muted);font-size:13.5px;white-space:nowrap}
+.sidebar .status strong{color:var(--text);font-weight:500}
+.view{overflow-y:auto;min-height:0;min-width:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 14px;border-radius:8px;
   border:1px solid var(--line);background:var(--panel);text-decoration:none;font-weight:500;font-size:14.5px;white-space:nowrap}
-.btn:hover{border-color:#3A4B6B;background:var(--raise)}
+.btn:hover{border-color:#465061;background:var(--raise)}
 .btn.primary{background:var(--gold);border-color:var(--gold);color:#1B1403}
 .btn.primary:hover{background:#F2C465}
 .btn.quiet{background:none;border-color:transparent;color:var(--muted);padding:6px 8px;font-weight:400}
@@ -56,11 +57,12 @@ a{color:inherit}
 .note a{color:var(--muted)}
 .banner{margin:14px 26px 0;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:8px;background:var(--panel);font-size:14px;color:var(--muted)}
 .banner a{color:var(--text)}
-h2.sec{font:600 14px/1.2 var(--display);letter-spacing:.01em;margin:0;color:var(--text)}
+h2.sec{font:600 16px/1.25 var(--body);margin:0;color:var(--text)}
 .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
 .sec-head .note{font-size:13px}
 .tag{font-size:12px;padding:2px 8px;border-radius:20px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .tag.new{border-color:transparent;background:rgba(123,216,166,.14);color:var(--ok)}
+.tag.funded{border-color:transparent;background:rgba(111,211,255,.13);color:var(--arc)}
 .tag.saved{border-color:transparent;background:rgba(233,180,76,.14);color:var(--gold)}
 .tag.applied,.tag.interview,.tag.offer{border-color:transparent;background:rgba(123,216,166,.14);color:var(--ok)}
 .tag.due{border-color:transparent;background:rgba(242,158,122,.16);color:var(--warn)}
@@ -68,32 +70,67 @@ h2.sec{font:600 14px/1.2 var(--display);letter-spacing:.01em;margin:0;color:var(
 .empty h3{font:600 17px/1.3 var(--display);color:var(--text);margin:0 0 10px}
 .empty p{margin:0 0 16px}
 
-/* ── command ──────────────────────────────────────────── */
-.cmd{display:grid;grid-template-columns:minmax(380px,5fr) minmax(0,7fr);gap:0;min-height:100%}
-.orbit{border-right:1px solid var(--line);padding:22px 24px 26px;display:flex;flex-direction:column;gap:18px;position:relative}
-.globe-wrap{position:relative;width:100%;max-width:560px;aspect-ratio:1;align-self:center}
-.globe-wrap canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
-.globe-wrap canvas.drag{cursor:grabbing}
-.tip{position:absolute;pointer-events:none;background:var(--raise);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;line-height:1.35;white-space:nowrap;transform:translate(-50%,calc(-100% - 12px));box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.tip b{display:block;font-weight:600}
-.tip span{color:var(--muted)}
-.orbit-read{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.orbit-read div{padding:12px 4px 12px 0}
-.orbit-read div+div{padding-left:14px;border-left:1px solid var(--line)}
-.orbit-read b{display:block;font:600 24px/1.1 var(--display)}
-.orbit-read span{font-size:13px;color:var(--muted)}
-.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
-.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:0}
-.orbit .hint{font-size:12.5px;color:var(--dim);margin:-8px 0 0}
-.deck{padding:22px 26px 30px;display:flex;flex-direction:column;gap:28px;min-width:0}
-.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.stage{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:14px 14px 13px;background:none;border:0;text-align:left;color:inherit;position:relative}
-.stage+.stage{border-left:1px solid var(--line)}
-.stage:hover{background:var(--panel)}
-.stage canvas{grid-row:1/3;width:44px;height:44px}
-.stage b{font:600 24px/1 var(--display)}
-.stage span{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ── today ────────────────────────────────────────────── */
+.cmd{padding:24px 28px 44px;display:grid;gap:26px;max-width:1500px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.kpi{display:grid;gap:4px;text-align:left;background:none;border:0;padding:16px 18px;min-width:0}
+.kpi+.kpi{border-left:1px solid var(--line)}
+.kpi:hover{background:var(--raise)}
+.kpi span{color:var(--muted);font-size:14px}
+.kpi b{font:600 32px/1.05 var(--body);letter-spacing:-.02em}
+.kpi small{font-size:13px;color:var(--dim)} .kpi small.up{color:var(--ok)} .kpi small.late{color:var(--warn)}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--panel);min-width:0}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line)}
+.switch{display:flex;gap:2px;background:var(--ink);border:1px solid var(--line);border-radius:9px;padding:3px}
+.switch button{background:none;border:0;border-radius:6px;padding:7px 14px;color:var(--muted);font-weight:500;font-size:14px;white-space:nowrap}
+.switch button:hover{color:var(--text)}
+.switch button[aria-pressed=true]{background:var(--raise);color:var(--text)}
+.todo{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 18px;border-top:1px solid var(--line-soft)}
+.todo:first-child{border-top:0}
+.todo:hover{background:var(--raise)}
+.todo .do{font-weight:600;font-size:14px;color:var(--c)}
+.todo .t{display:block;font-weight:500;text-decoration:none;overflow-wrap:anywhere}
+.todo a.t:hover{text-decoration:underline}
+.todo .c{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.todo .r{display:flex;gap:6px;align-items:center}
+.chart{position:relative;padding:12px 10px 6px}
+.chart svg{display:block;width:100%;height:400px;overflow:visible}
+.chart text{fill:var(--dim);font:13px var(--body)}
+.chart text.lab{fill:var(--text);font-weight:500;pointer-events:none}
+.chart .axis{stroke:var(--line-soft)}
+.chart circle{cursor:pointer;stroke:var(--panel);stroke-width:1.5}
+.chart circle:hover,.chart circle:focus-visible{stroke:var(--text);stroke-width:2;outline:none}
+.key{display:flex;gap:6px 18px;flex-wrap:wrap;padding:0 18px 14px;font-size:13.5px;color:var(--muted)}
+.key i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.tip{position:absolute;z-index:3;pointer-events:none;background:var(--raise);border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-size:13.5px;line-height:1.4;max-width:260px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.tip b{display:block;font-weight:600} .tip span{color:var(--muted)}
+.side{display:grid;gap:26px}
+.pipe{display:grid;gap:2px}
+.stage{display:grid;grid-template-columns:96px minmax(0,1fr) 28px;gap:10px;align-items:center;background:none;border:0;border-radius:6px;padding:6px;margin:0 -6px;text-align:left;color:var(--muted);font-size:14px}
+.stage:hover{background:var(--raise);color:var(--text)}
+.stage em{height:8px;border-radius:4px;background:var(--line-soft);overflow:hidden}
+.stage em i{display:block;height:100%;background:var(--c);border-radius:4px}
+.stage b{text-align:right;color:var(--text);font-weight:600}
 .twin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+
+/* ── funded ───────────────────────────────────────────── */
+.fund{padding:24px 28px 44px;display:grid;gap:16px;max-width:1500px}
+.fund h1{font:600 22px/1.25 var(--body);margin:0}
+.fund .lead{color:var(--muted);margin:4px 0 0;max-width:74ch}
+.fund-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fund-top .grow{margin-right:auto;display:flex;gap:6px;flex-wrap:wrap}
+.firm{display:grid;grid-template-columns:104px minmax(0,1.15fr) minmax(0,1.35fr) auto;gap:6px 20px;align-items:center;padding:14px 18px;border-top:1px solid var(--line-soft)}
+.firm:first-child{border-top:0}
+.firm:hover,.firm.sel{background:var(--raise)}
+.firm .amt b{display:block;font:600 19px/1.15 var(--body)}
+.firm .amt span,.firm .sub{color:var(--muted);font-size:13.5px}
+.firm .nm{font-weight:600;font-size:15.5px}
+.firm .sub{display:block;overflow-wrap:anywhere}
+.firm .hire{font-size:14px;overflow-wrap:anywhere} .firm .hire ul{margin:0;padding:0;list-style:none;display:grid;gap:2px}
+.firm .hire .dotk{background:var(--c)} .firm .hire .none{color:var(--dim)}
+.firm .r{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.firm a.role{color:var(--text)}
 .items{display:flex;flex-direction:column}
 .item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line-soft)}
 .item:last-child{border-bottom:1px solid var(--line-soft)}
@@ -102,7 +139,7 @@ h2.sec{font:600 14px/1.2 var(--display);letter-spacing:.01em;margin:0;color:var(
 .item .r{grid-row:1/3;grid-column:2;display:flex;gap:6px;align-items:center}
 .item a.t{text-decoration:none}
 .item a.t:hover{text-decoration:underline}
-.item .rate{font:600 17px/1 var(--display);color:var(--gold)}
+.item .rate{font:600 17px/1 var(--body);color:var(--gold)}
 .feed .item{grid-template-columns:84px minmax(0,1fr);gap:2px 12px}
 .feed .when{grid-row:1/3;color:var(--dim);font-size:13px}
 .feed .t,.feed .c{grid-column:2}
@@ -131,7 +168,7 @@ h2.sec{font:600 14px/1.2 var(--display);letter-spacing:.01em;margin:0;color:var(
 .seg span.l{display:flex;align-items:center;gap:8px}
 .checks{display:grid;gap:9px}
 .checks label{display:flex;align-items:center;gap:10px;color:var(--muted);cursor:pointer;font-size:14.5px}
-.checks input{appearance:none;width:16px;height:16px;border:1px solid #3A4B6B;border-radius:4px;margin:0;display:grid;place-items:center;flex:none}
+.checks input{appearance:none;width:16px;height:16px;border:1px solid #465061;border-radius:4px;margin:0;display:grid;place-items:center;flex:none}
 .checks input:checked{background:var(--gold);border-color:var(--gold)}
 .checks input:checked::after{content:"";width:8px;height:4px;border:2px solid var(--ink);border-top:0;border-right:0;transform:rotate(-45deg) translateY(-1px)}
 .checks input:checked + span{color:var(--text)}
@@ -156,7 +193,7 @@ h2.sec{font:600 14px/1.2 var(--display);letter-spacing:.01em;margin:0;color:var(
 .row:hover{background:var(--panel)}
 .row[aria-current=true]{background:var(--raise);border-left-color:var(--tick)}
 .row.health,.detail.health{--tick:var(--gold)} .row.energy,.detail.energy{--tick:var(--arc)} .row.tech,.detail.tech{--tick:var(--violet)}
-.rate-cell b{font:600 22px/1 var(--display);color:var(--tick);letter-spacing:-.01em}
+.rate-cell b{font:600 22px/1 var(--body);color:var(--tick);letter-spacing:-.01em}
 .rate-cell small{font-size:12.5px;color:var(--muted);margin-left:3px}
 .rate-cell .bar{display:block;height:2px;background:var(--line);margin-top:8px;border-radius:2px;overflow:hidden}
 .rate-cell .bar i{display:block;height:100%;background:var(--tick)}
@@ -168,10 +205,10 @@ h2.sec{font:600 14px/1.2 var(--display);letter-spacing:.01em;margin:0;color:var(
 .detail{border-left:1px solid var(--line);background:var(--panel);overflow-y:auto;padding:24px 26px 30px;display:flex;flex-direction:column;gap:20px}
 .detail .close{display:none}
 .detail .sect{font-size:13px;color:var(--tick,var(--gold))}
-.detail h1{font:600 21px/1.25 var(--display);margin:6px 0 4px;letter-spacing:-.005em;overflow-wrap:anywhere}
+.detail h1{font:600 21px/1.25 var(--body);margin:6px 0 4px;letter-spacing:-.005em;overflow-wrap:anywhere}
 .detail .co{color:var(--muted);font-size:16px;margin:0}
 .big{display:flex;align-items:baseline;gap:8px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.big b{font:600 38px/1 var(--display);color:var(--tick,var(--gold))}
+.big b{font:600 38px/1 var(--body);color:var(--tick,var(--gold))}
 .big span{color:var(--muted)}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;margin:0;font-size:14.5px}
 .facts dt{color:var(--dim)} .facts dd{margin:0;overflow-wrap:anywhere}
@@ -191,7 +228,7 @@ kbd{font:inherit;border:1px solid var(--line);border-radius:4px;padding:0 5px;co
 .apps-top .grow{margin-right:auto;display:flex;gap:4px;flex-wrap:wrap}
 .chip{background:none;border:1px solid var(--line);border-radius:20px;padding:5px 12px;color:var(--muted);font-size:13.5px}
 .chip:hover{color:var(--text)}
-.chip[aria-pressed=true]{background:var(--raise);color:var(--text);border-color:#3A4B6B}
+.chip[aria-pressed=true]{background:var(--raise);color:var(--text);border-color:#465061}
 .chip .n{color:var(--dim);margin-left:5px}
 table.track{width:100%;border-collapse:collapse;font-size:14.5px}
 .track th{font:500 12.5px/1 var(--body);color:var(--dim);text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -203,7 +240,7 @@ table.track{width:100%;border-collapse:collapse;font-size:14.5px}
 .track select{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:4px 8px;font-size:13.5px}
 .track .num{white-space:nowrap;color:var(--muted)}
 .track .num.due{color:var(--warn)}
-.drawer{position:fixed;inset:60px 0 0 auto;width:min(440px,100vw);background:var(--panel);border-left:1px solid var(--line);z-index:7;
+.drawer{position:fixed;inset:0 0 0 auto;width:min(440px,100vw);background:var(--panel);border-left:1px solid var(--line);z-index:7;
   padding:22px 24px 30px;overflow-y:auto;display:flex;flex-direction:column;gap:16px;box-shadow:-30px 0 60px rgba(0,0,0,.5);transform:translateX(105%);transition:transform .22s ease}
 .drawer.open{transform:none}
 .drawer h2{font:600 19px/1.3 var(--display);margin:0;overflow-wrap:anywhere}
@@ -256,7 +293,7 @@ table.track{width:100%;border-collapse:collapse;font-size:14.5px}
 .grid .h:first-child{border-top:0;margin-top:0}
 .grid .r{padding:6px 0;font-size:14.5px}
 .grid a{font-size:13.5px;padding:5px 10px;border:1px solid var(--line);border-radius:20px;text-decoration:none;color:var(--muted);white-space:nowrap;text-align:center}
-.grid a:hover{color:var(--text);border-color:#3A4B6B}
+.grid a:hover{color:var(--text);border-color:#465061}
 
 dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:0;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 48px)}
 dialog::backdrop{background:rgba(4,7,14,.72)}
@@ -268,11 +305,11 @@ dialog::backdrop{background:rgba(4,7,14,.72)}
 
 /* ── narrower screens ─────────────────────────────────── */
 @media (max-width:1180px){
-  .cmd{grid-template-columns:1fr}
-  .orbit{border-right:0;border-bottom:1px solid var(--line)}
-  .globe-wrap{max-width:460px}
+  .work{grid-template-columns:1fr}
+  .side{grid-template-columns:1fr 1fr}
+  .firm{grid-template-columns:96px minmax(0,1fr) auto} .firm .hire{grid-column:2/-1}
   .radar{grid-template-columns:232px minmax(0,1fr)}
-  .detail{position:fixed;inset:60px 0 0 auto;width:min(420px,100vw);z-index:5;box-shadow:-30px 0 60px rgba(0,0,0,.5);transform:translateX(100%);transition:transform .22s ease}
+  .detail{position:fixed;inset:0 0 0 auto;width:min(420px,100vw);z-index:5;box-shadow:-30px 0 60px rgba(0,0,0,.5);transform:translateX(100%);transition:transform .22s ease}
   .detail.open{transform:none}
   .detail .close{display:inline-flex;align-self:flex-start;margin:-8px 0 -8px -8px}
   .placeholder{display:none}
@@ -281,17 +318,21 @@ dialog::backdrop{background:rgba(4,7,14,.72)}
 }
 @media (max-width:760px){
   .shell{display:block;height:auto}
-  .bar{height:auto;flex-wrap:wrap;gap:6px 14px;padding:12px 16px 0;position:sticky;top:0}
-  .bar .status{margin-left:auto;font-size:13px}
-  .bar .status .btn{display:none}
-  .nav{order:3;width:calc(100% + 32px);margin:0 -16px;padding:0 6px;overflow-x:auto;height:44px}
-  .nav a{padding:0 10px}
+  .sidebar{flex-flow:row wrap;align-items:center;gap:6px 14px;padding:12px 16px 0;position:sticky;top:0;border-right:0;border-bottom:1px solid var(--line);overflow:visible}
+  .sidebar .status{margin:0 0 0 auto;font-size:13px}
+  .sidebar .status .btn{display:none}
+  .nav{order:3;width:calc(100% + 32px);margin:0 -16px;padding:0 10px 8px;overflow-x:auto;display:flex}
+  .nav a{padding:9px 12px;gap:6px} .nav a[aria-current=page]{box-shadow:none}
+  .views{display:block}
   .view{overflow:visible}
-  .orbit,.deck{padding:16px}
-  .pipe{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .stage{grid-template-columns:1fr;grid-template-rows:auto auto auto;justify-items:center;text-align:center;padding:10px 2px;row-gap:3px}
-  .stage canvas{grid-row:auto;width:34px;height:34px}
-  .stage b{font-size:19px} .stage span{font-size:11.5px}
+  .cmd,.fund{padding:16px}
+  .kpis{grid-template-columns:1fr 1fr} .kpi{border-left:0!important;border-top:1px solid var(--line)} .kpi:nth-child(-n+2){border-top:0} .kpi:nth-child(even){border-left:1px solid var(--line)!important} .kpi:last-child{grid-column:1/-1}
+  .side{grid-template-columns:1fr}
+  .switch{width:100%} .switch button{flex:1;padding:9px 4px}
+  .todo{grid-template-columns:minmax(0,1fr) auto;padding:12px 14px} .todo .do{grid-column:1/-1}
+  .chart svg{height:340px}
+  .firm{grid-template-columns:minmax(0,1fr);padding:14px} .firm .hire{grid-column:auto} .firm .r{justify-content:flex-start} .firm .amt{display:flex;gap:10px;align-items:baseline}
+  .fund-top input,.fund-top select{flex:1;width:auto!important}
   .twin{grid-template-columns:1fr}
   .mix div{grid-template-columns:110px minmax(0,1fr) 34px}
   .radar{display:block}
@@ -325,11 +366,12 @@ dialog::backdrop{background:rgba(4,7,14,.72)}
 </head>
 <body>
 <div class="shell">
-  <header class="bar">
+  <header class="sidebar">
     <p class="mark"><canvas id="markShape" width="52" height="52" aria-hidden="true"></canvas>Rotwang</p>
     <nav class="nav" aria-label="Views">
-      <a href="#command" data-v="command">Command</a>
-      <a href="#radar" data-v="radar">Radar<span class="n" id="navRadar"></span></a>
+      <a href="#command" data-v="command">Today</a>
+      <a href="#radar" data-v="radar">Roles<span class="n" id="navRadar"></span></a>
+      <a href="#funded" data-v="funded">Funded<span class="n" id="navFund"></span></a>
       <a href="#applications" data-v="applications">Applications<span class="n" id="navApps"></span></a>
       <a href="#library" data-v="library">Library<span class="n" id="navLib"></span></a>
       <a href="#sources" data-v="sources">Sources</a>
@@ -337,57 +379,57 @@ dialog::backdrop{background:rgba(4,7,14,.72)}
     <div class="status"><span id="swept">Loading</span><a class="btn small" id="runNow" target="_blank" rel="noopener">Run a sweep</a></div>
   </header>
 
-  <!-- COMMAND -->
-  <section class="view" id="v-command" aria-label="Command">
+  <div class="views">
+  <!-- TODAY -->
+  <section class="view" id="v-command" aria-label="Today">
     <div class="banner" id="banner" hidden></div>
     <div class="cmd">
-      <div class="orbit">
-        <div class="globe-wrap" id="globeWrap">
-          <canvas id="globe" aria-label="Globe showing where the roles on the radar are"></canvas>
-          <div class="tip" id="tip" hidden></div>
-        </div>
-        <p class="hint">Drag to turn the globe. Click a point to see its roles.</p>
-        <div class="legend">
-          <span><i style="background:var(--gold)"></i>Contract</span>
-          <span><i style="background:var(--violet)"></i>Pitch as contract</span>
-          <span><i style="background:var(--ok)"></i>You applied</span>
-        </div>
-        <div class="orbit-read">
-          <div><b id="oContract">0</b><span>contract roles</span></div>
-          <div><b id="oNew">0</b><span>new this week</span></div>
-          <div><b id="oRemote">0</b><span>remote</span></div>
-        </div>
-      </div>
-      <div class="deck">
-        <div>
-          <div class="sec-head"><h2 class="sec">Your pipeline</h2><a class="note" href="#applications">All applications</a></div>
-          <div class="pipe" id="pipe"></div>
-        </div>
-        <div class="twin">
-          <div>
-            <div class="sec-head"><h2 class="sec">Follow up</h2><span class="note" id="dueNote"></span></div>
-            <div class="items" id="due"></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="work">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="sec" id="mainTitle"></h2>
+            <div class="switch" id="mainSwitch" role="group" aria-label="What this panel shows">
+              <button data-m="next">Do next</button><button data-m="money">Funding map</button><button data-m="pay">Pay map</button>
+            </div>
           </div>
-          <div>
-            <div class="sec-head"><h2 class="sec">Key roles for you</h2><a class="note" href="#radar">Open the radar</a></div>
-            <div class="items" id="best"></div>
-          </div>
+          <div id="main"></div>
         </div>
-        <div class="twin">
+        <div class="side">
+          <div>
+            <div class="sec-head"><h2 class="sec">Pipeline</h2><a class="note" href="#applications">All applications</a></div>
+            <div class="pipe" id="pipe"></div>
+          </div>
           <div>
             <div class="sec-head"><h2 class="sec">Applications by week</h2><span class="note" id="weeksNote"></span></div>
             <div class="weeks" id="weeks"></div>
           </div>
           <div>
-            <div class="sec-head"><h2 class="sec">Where the roles come from</h2><a class="note" href="#sources">Sources</a></div>
+            <div class="sec-head"><h2 class="sec">Where roles come from</h2><a class="note" href="#sources">Sources</a></div>
             <div class="mix" id="mix"></div>
           </div>
-        </div>
-        <div>
-          <div class="sec-head"><h2 class="sec">Recent activity</h2></div>
-          <div class="items feed" id="feed"></div>
+          <div>
+            <div class="sec-head"><h2 class="sec">Recent activity</h2></div>
+            <div class="items feed" id="feed"></div>
+          </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- FUNDED -->
+  <section class="view" id="v-funded" aria-label="Funded companies" hidden>
+    <div class="fund">
+      <div><h1 id="fundTitle"></h1><p class="lead" id="fundLead"></p></div>
+      <div class="fund-top">
+        <div class="grow" id="fundChips"></div>
+        <div class="tools" style="padding:0">
+          <input type="search" id="fq" placeholder="Search company or disease" aria-label="Search company or disease">
+          <select id="fsort" aria-label="Sort companies"><option value="hire">Best lead first</option><option value="date">Newest round</option><option value="size">Largest round</option></select>
+        </div>
+      </div>
+      <div class="card" id="fundList"></div>
+      <p class="note" id="fundNote"></p>
     </div>
   </section>
 
@@ -409,6 +451,7 @@ dialog::backdrop{background:rgba(4,7,14,.72)}
           <div class="checks">
             <label><input type="checkbox" id="fNew"><span>New in the last sweep</span></label>
             <label><input type="checkbox" id="fRate"><span>Rate posted</span></label>
+            <label><input type="checkbox" id="fFund"><span>Recently funded</span></label>
             <label><input type="checkbox" id="fDirect"><span>Direct employers</span></label>
             <label><input type="checkbox" id="fStaff"><span>Staffing firms</span></label>
             <label><input type="checkbox" id="fRemote"><span>Remote</span></label>
@@ -482,6 +525,7 @@ dialog::backdrop{background:rgba(4,7,14,.72)}
       </div>
     </div>
   </section>
+  </div>
 </div>
 
 <aside class="drawer" id="drawer" aria-label="Application"></aside>
@@ -532,7 +576,7 @@ const store = {
 const day = 864e5;
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const SECTOR = { health:"Life sciences", energy:"Energy", tech:"Technology" };
-const HEX = { gold:"#E9B44C", violet:"#B9A2FF", ok:"#7BD8A6", arc:"#6FD3FF", warn:"#F29E7A", line:"#22304A" };
+const HEX = { gold:"#E9B44C", violet:"#B9A2FF", ok:"#7BD8A6", arc:"#6FD3FF", warn:"#F29E7A", line:"#2A303B" };
 const STAGES = [
   { k:"saved",     label:"Saved",        shape:"tetra", color:HEX.gold },
   { k:"applied",   label:"Applied",      shape:"cube",  color:HEX.ok },
@@ -549,7 +593,7 @@ const plusDays = (iso, n) => { const d = new Date(iso + "T12:00:00"); d.setDate(
 
 const S = { data:null, view:"command", tab:"contract", sector:"all", q:"", sort:"rate", cur:null, rows:[],
             hidden: store.get("hidden", null), apps: store.get("apps", null), stageF:"open", aq:"", open:null,
-            lib: store.get("library", null), folio: store.get("portfolio", null), cvF:"All", areaF:"All", cvq:"" };
+            lib: store.get("library", null), folio: store.get("portfolio", null), cvF:"All", areaF:"All", cvq:"", main:store.get("main", "next"), fundF:"all", fsort:"hire", fq:"", co:null };
 
 /* ── the tracker: migrate the old Saved/Applied marks once ── */
 (function migrate(){
@@ -607,172 +651,7 @@ function shortLoc(r){
 function isStaffing(r){ return !!r.agency || /staffing site/i.test(r.source || "") }
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 3200) }
 
-/* ── places: roles to points on the globe ── */
-const STATES = {AL:[32.8,-86.8],AK:[61.4,-152.3],AZ:[34.2,-111.7],AR:[34.9,-92.4],CA:[37.2,-119.5],CO:[39.0,-105.5],CT:[41.6,-72.7],DE:[39.0,-75.5],
-  DC:[38.9,-77.0],FL:[28.6,-82.4],GA:[32.7,-83.4],HI:[20.8,-156.3],ID:[44.4,-114.6],IL:[40.0,-89.2],IN:[39.9,-86.3],IA:[42.1,-93.5],KS:[38.5,-98.4],
-  KY:[37.5,-85.3],LA:[31.1,-92.0],ME:[45.4,-69.2],MD:[39.0,-76.8],MA:[42.3,-71.8],MI:[44.3,-85.4],MN:[46.3,-94.3],MS:[32.7,-89.7],MO:[38.4,-92.5],
-  MT:[47.0,-109.6],NE:[41.5,-99.8],NV:[39.3,-116.6],NH:[43.7,-71.6],NJ:[40.2,-74.7],NM:[34.4,-106.1],NY:[42.9,-75.5],NC:[35.6,-79.4],ND:[47.5,-100.5],
-  OH:[40.3,-82.8],OK:[35.6,-97.5],OR:[43.9,-120.6],PA:[40.9,-77.8],RI:[41.7,-71.5],SC:[33.9,-80.9],SD:[44.4,-100.2],TN:[35.9,-86.4],TX:[31.5,-99.3],
-  UT:[39.3,-111.7],VT:[44.1,-72.7],VA:[37.5,-78.8],WA:[47.4,-120.5],WV:[38.6,-80.6],WI:[44.6,-89.9],WY:[43.0,-107.6],PR:[18.2,-66.5]};
-const STATE_NAMES = {alabama:"AL",alaska:"AK",arizona:"AZ",arkansas:"AR",california:"CA",colorado:"CO",connecticut:"CT",delaware:"DE",
-  "district of columbia":"DC",florida:"FL",georgia:"GA",hawaii:"HI",idaho:"ID",illinois:"IL",indiana:"IN",iowa:"IA",kansas:"KS",kentucky:"KY",
-  louisiana:"LA",maine:"ME",maryland:"MD",massachusetts:"MA",michigan:"MI",minnesota:"MN",mississippi:"MS",missouri:"MO",montana:"MT",nebraska:"NE",
-  nevada:"NV","new hampshire":"NH","new jersey":"NJ","new mexico":"NM","new york":"NY","north carolina":"NC","north dakota":"ND",ohio:"OH",
-  oklahoma:"OK",oregon:"OR",pennsylvania:"PA","rhode island":"RI","south carolina":"SC","south dakota":"SD",tennessee:"TN",texas:"TX",utah:"UT",
-  vermont:"VT",virginia:"VA",washington:"WA","west virginia":"WV",wisconsin:"WI",wyoming:"WY","puerto rico":"PR"};
-const CITIES = [["new york",40.71,-74.0],["brooklyn",40.68,-73.94],["manhattan",40.78,-73.97],["boston",42.36,-71.06],["cambridge",42.37,-71.11],
-  ["waltham",42.38,-71.24],["lexington, ma",42.44,-71.23],["andover",42.66,-71.14],["south san francisco",37.65,-122.41],["san francisco",37.77,-122.42],
-  ["san jose",37.34,-121.89],["palo alto",37.44,-122.14],["redwood city",37.49,-122.24],["foster city",37.56,-122.27],["mountain view",37.39,-122.08],
-  ["sunnyvale",37.37,-122.04],["oakland",37.8,-122.27],["emeryville",37.83,-122.29],["san diego",32.72,-117.16],["carlsbad",33.16,-117.35],
-  ["los angeles",34.05,-118.24],["irvine",33.68,-117.83],["thousand oaks",34.17,-118.84],["seattle",47.61,-122.33],["bothell",47.76,-122.2],
-  ["portland",45.52,-122.68],["chicago",41.88,-87.63],["north chicago",42.33,-87.84],["schaumburg",42.03,-88.08],["philadelphia",39.95,-75.17],
-  ["king of prussia",40.09,-75.39],["princeton",40.36,-74.67],["florham park",40.79,-74.39],["new brunswick",40.49,-74.45],["rahway",40.61,-74.28],
-  ["east hanover",40.82,-74.36],["parsippany",40.86,-74.43],["bridgewater",40.6,-74.65],["summit",40.71,-74.36],["washington",38.9,-77.04],
-  ["rockville",39.08,-77.15],["bethesda",38.98,-77.1],["gaithersburg",39.14,-77.2],["mclean",38.93,-77.18],["reston",38.96,-77.36],["herndon",38.97,-77.39],
-  ["ashburn",39.04,-77.49],["arlington",38.88,-77.1],["baltimore",39.29,-76.61],["durham",35.99,-78.9],["raleigh",35.78,-78.64],["cary",35.79,-78.78],
-  ["research triangle",35.9,-78.86],["morrisville",35.82,-78.83],["chapel hill",35.91,-79.06],["charlotte",35.23,-80.84],["atlanta",33.75,-84.39],
-  ["miami",25.76,-80.19],["tampa",27.95,-82.46],["orlando",28.54,-81.38],["houston",29.76,-95.37],["dallas",32.78,-96.8],["plano",33.02,-96.7],
-  ["irving",32.81,-96.95],["richardson",32.95,-96.73],["austin",30.27,-97.74],["san antonio",29.42,-98.49],["denver",39.74,-104.99],["boulder",40.01,-105.27],
-  ["phoenix",33.45,-112.07],["chandler",33.31,-111.84],["salt lake",40.76,-111.89],["minneapolis",44.98,-93.27],["indianapolis",39.77,-86.16],
-  ["columbus",39.96,-83.0],["cleveland",41.5,-81.69],["pittsburgh",40.44,-79.99],["detroit",42.33,-83.05],["ann arbor",42.28,-83.74],["st. louis",38.63,-90.2],
-  ["kansas city",39.1,-94.58],["nashville",36.16,-86.78],["new haven",41.31,-72.92],["stamford",41.05,-73.54],["hartford",41.77,-72.67],["albany",42.65,-73.75],
-  ["tarrytown",41.08,-73.86],["sleepy hollow",41.09,-73.86],["new orleans",29.95,-90.07],["las vegas",36.17,-115.14],["san juan",18.47,-66.11],
-  ["toronto",43.65,-79.38],["montreal",45.5,-73.57],["vancouver",49.28,-123.12],["london",51.51,-0.13],["dublin",53.35,-6.26],["basel",47.56,7.59],
-  ["zurich",47.38,8.54],["bangalore",12.97,77.59],["bengaluru",12.97,77.59],["hyderabad",17.39,78.49]];
-function hashOf(s){ let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return h }
-function placeOf(r){
-  const raw = r.location || "", L = raw.toLowerCase();
-  if (!raw || /^(anywhere|remote|united states|us|usa|nationwide)$/i.test(raw.trim())) return null;
-  for (const [c, lat, lon] of CITIES) if (L.includes(c)) return { lat, lon, label: c.replace(/\b\w/g, x => x.toUpperCase()).replace(/, Ma$/, ", MA") };
-  const ab = raw.match(/(?:^|,\s*|\s)([A-Z]{2})(?:\s*\d{5})?(?:,|\s|$)/);
-  if (ab && STATES[ab[1]]) return { lat: STATES[ab[1]][0], lon: STATES[ab[1]][1], label: ab[1] };
-  for (const [n, a] of Object.entries(STATE_NAMES)) if (new RegExp(`\\b${n}\\b`).test(L)) return { lat: STATES[a][0], lon: STATES[a][1], label: a };
-  return null;
-}
-function globePoints(){
-  const out = [];
-  for (const r of S.data.roles){
-    const p = placeOf(r); if (!p) continue;
-    const h = hashOf(r.id), a = S.apps[r.id];
-    const kind = a && a.status !== "saved" ? "applied" : r.kind;
-    out.push({ lat: p.lat + ((h % 1000) / 1000 - .5) * 1.1, lon: p.lon + (((h >>> 10) % 1000) / 1000 - .5) * 1.4,
-               color: kind === "applied" ? HEX.ok : r.kind === "pitch" ? HEX.violet : HEX.gold, place: p.label, r, isNew: isNew(r) });
-  }
-  return out;
-}
-
-/* ── the globe: land as dots, roles as lights, three rings ── */
-const Globe = {
-  dots:null, pts:[], rot:186, tilt:30, drag:null, idle:0, hover:null, ctx:null, w:0, dpr:1,
-  init(){
-    const c = $("#globe"); this.c = c; this.ctx = c.getContext("2d");
-    fetch("globe-dots.json").then(r => r.json()).then(a => {
-      const n = a.length / 2, d = new Float32Array(n * 3);
-      for (let i = 0; i < n; i++){
-        const la = a[2 * i] * Math.PI / 180, lo = a[2 * i + 1] * Math.PI / 180;
-        d[3 * i] = Math.cos(la) * Math.cos(lo); d[3 * i + 1] = Math.sin(la); d[3 * i + 2] = Math.cos(la) * Math.sin(lo);
-      }
-      this.dots = d;
-    }).catch(() => { this.dots = new Float32Array(0) });
-    new ResizeObserver(() => this.size()).observe($("#globeWrap")); this.size();
-    c.addEventListener("pointerdown", e => { this.drag = { x:e.clientX, y:e.clientY, rot:this.rot, tilt:this.tilt, moved:0 }; c.setPointerCapture(e.pointerId); c.classList.add("drag") });
-    c.addEventListener("pointermove", e => {
-      if (this.drag){
-        const dx = e.clientX - this.drag.x, dy = e.clientY - this.drag.y; this.drag.moved = Math.max(this.drag.moved, Math.abs(dx) + Math.abs(dy));
-        this.rot = this.drag.rot - dx * .35; this.tilt = Math.max(-60, Math.min(70, this.drag.tilt + dy * .25)); this.idle = performance.now();
-      } else this.pick(e);
-    });
-    const up = e => {
-      if (this.drag && this.drag.moved < 5) this.click(e);
-      this.drag = null; c.classList.remove("drag"); this.idle = performance.now();
-    };
-    c.addEventListener("pointerup", up); c.addEventListener("pointercancel", () => { this.drag = null; c.classList.remove("drag") });
-    c.addEventListener("pointerleave", () => { if (!this.drag){ this.hover = null; $("#tip").hidden = true } });
-  },
-  size(){
-    const r = this.c.getBoundingClientRect(); this.dpr = Math.min(2, devicePixelRatio || 1);
-    this.w = Math.max(10, Math.round(r.width)); this.c.width = this.w * this.dpr; this.c.height = this.w * this.dpr;
-  },
-  project(x, y, z){
-    const a = this.rot * Math.PI / 180, t = this.tilt * Math.PI / 180;
-    const x1 = x * Math.cos(a) - z * Math.sin(a), z1 = x * Math.sin(a) + z * Math.cos(a);
-    const y2 = y * Math.cos(t) - z1 * Math.sin(t), z2 = y * Math.sin(t) + z1 * Math.cos(t);
-    return [x1, y2, z2];
-  },
-  xyz(lat, lon){ const la = lat * Math.PI / 180, lo = lon * Math.PI / 180; return [Math.cos(la) * Math.cos(lo), Math.sin(la), Math.cos(la) * Math.sin(lo)] },
-  frame(now){
-    if (!this.ctx || !this.w) return;
-    if (!this.drag && !REDUCED && now - this.idle > 2500) this.rot += .04;
-    const g = this.ctx, W = this.w * this.dpr, cx = W / 2, cy = W / 2, R = W * .37;
-    g.clearRect(0, 0, W, W);
-    // rings: Rotwang's laboratory, the rings of light around the machine
-    for (let k = 0; k < 3; k++){
-      const ph = REDUCED ? k * 2.1 : now / 4200 + k * 2.1, yy = Math.sin(ph) * R * .92, ry = R * .16 * (1 - Math.abs(Math.sin(ph)) * .35);
-      const rx = Math.sqrt(Math.max(0, 1 - (yy / (R * 1.18)) ** 2)) * R * 1.2;
-      g.beginPath(); g.ellipse(cx, cy + yy, rx, ry, 0, Math.PI, 2 * Math.PI);
-      g.strokeStyle = `rgba(233,180,76,${.10 + .05 * k})`; g.lineWidth = 1.2 * this.dpr; g.stroke();
-      this.ringFront = this.ringFront || []; this.ringFront[k] = [yy, rx, ry];
-    }
-    // sphere
-    const sg = g.createRadialGradient(cx - R * .35, cy - R * .4, R * .1, cx, cy, R * 1.05);
-    sg.addColorStop(0, "#17223A"); sg.addColorStop(1, "#0B111F");
-    g.beginPath(); g.arc(cx, cy, R, 0, 2 * Math.PI); g.fillStyle = sg; g.fill();
-    g.strokeStyle = "rgba(111,211,255,.22)"; g.lineWidth = 1 * this.dpr; g.stroke();
-    // land dots
-    const d = this.dots;
-    if (d){
-      const a = this.rot * Math.PI / 180, t = this.tilt * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), ct = Math.cos(t), st = Math.sin(t);
-      const s = Math.max(1.6, 1.9 * this.dpr);
-      for (let i = 0; i < d.length; i += 3){
-        const x = d[i], y = d[i + 1], z = d[i + 2];
-        const x1 = x * ca - z * sa, z1 = x * sa + z * ca, y2 = y * ct - z1 * st, z2 = y * st + z1 * ct;
-        if (z2 < 0) continue;
-        g.fillStyle = `rgba(150,172,210,${.22 + .62 * z2})`;
-        g.fillRect(cx - x1 * R - s / 2, cy - y2 * R - s / 2, s, s);
-      }
-    }
-    // roles
-    this.vis = [];
-    const pulse = REDUCED ? .5 : (Math.sin(now / 520) + 1) / 2;
-    for (const p of this.pts){
-      const [x, y, z] = this.project(...this.xyz(p.lat, p.lon));
-      if (z < 0.02) continue;
-      const px = cx - x * R, py = cy - y * R, rr = (2.2 + z * 1.6) * this.dpr;
-      g.beginPath(); g.arc(px, py, rr * (p.isNew ? 3 + pulse * 2.2 : 2.6), 0, 2 * Math.PI);
-      g.fillStyle = p.color + (p.isNew ? "26" : "1c"); g.fill();
-      g.beginPath(); g.arc(px, py, rr, 0, 2 * Math.PI); g.fillStyle = p.color; g.globalAlpha = .45 + .55 * z; g.fill(); g.globalAlpha = 1;
-      this.vis.push({ x: px / this.dpr, y: py / this.dpr, p });
-    }
-    // front halves of the rings
-    if (this.ringFront) for (let k = 0; k < 3; k++){
-      const [yy, rx, ry] = this.ringFront[k];
-      g.beginPath(); g.ellipse(cx, cy + yy, rx, ry, 0, 0, Math.PI);
-      g.strokeStyle = `rgba(233,180,76,${.32 + .12 * k})`; g.lineWidth = 1.4 * this.dpr; g.stroke();
-    }
-  },
-  near(e){
-    const b = this.c.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
-    let best = null, bd = 14 * 14;
-    for (const v of this.vis || []){ const dd = (v.x - x) ** 2 + (v.y - y) ** 2; if (dd < bd){ bd = dd; best = v } }
-    return best;
-  },
-  pick(e){
-    const v = this.near(e), tip = $("#tip");
-    if (!v){ tip.hidden = true; this.c.style.cursor = ""; return }
-    const here = this.pts.filter(p => p.place === v.p.place);
-    const c = here.filter(p => p.r.kind === "contract").length;
-    tip.innerHTML = `<b>${esc(v.p.place)}</b><span>${here.length} role${here.length > 1 ? "s" : ""}${c ? `, ${c} contract` : ""}</span>`;
-    tip.style.left = v.x + "px"; tip.style.top = v.y + "px"; tip.hidden = false; this.c.style.cursor = "pointer";
-  },
-  click(e){
-    const v = this.near(e); if (!v) return;
-    S.q = v.p.place.length === 2 ? `, ${v.p.place}` : v.p.place; $("#q").value = S.q;
-    S.tab = v.p.r.kind === "pitch" ? "pitch" : "contract"; S.sector = "all"; S.cur = v.p.r.id;
-    location.hash = "#radar";
-  }
-};
-
-/* ── spinning shapes: one per pipeline stage, plus the mark ── */
+/* ── the spinning mark ── */
 const PHI = (1 + Math.sqrt(5)) / 2;
 const SHAPES = (() => {
   const edgesByDist = (v, d) => { const e = []; for (let i = 0; i < v.length; i++) for (let j = i + 1; j < v.length; j++){
@@ -815,59 +694,173 @@ function drawSpinner(o, dt){
 let lastT = performance.now();
 function loop(now){
   const dt = Math.min(50, now - lastT); lastT = now;
-  if (S.view === "command" && !document.hidden) Globe.frame(now);
   for (const o of Spinners) drawSpinner(o, dt);
   requestAnimationFrame(loop);
 }
 
-/* ── command view ── */
+/* ── funded companies ── */
+const funded = () => (S.data && S.data.funded) || [];
+const deal = k => k ? funded().find(d => d.id === k) : null;
+const MY_FIELD = /biostat|statistic|biometric|clinical data|data manage|epidemiolog|pharmacometr|data scien/i;
+const SIG = { field:["Hiring in your field", HEX.gold, 3], clinical:["Hiring for trials", HEX.arc, 2], open:["Other openings", "#8A94A6", 1], none:["No openings seen", "#4C5563", 0] };
+function signal(d){
+  if (d.roles.some(id => S.data.roles.some(r => r.id === id)) || d.clinical.some(t => MY_FIELD.test(t))) return "field";
+  return d.clinical.length ? "clinical" : d.jobs ? "open" : "none";
+}
+function money(d){ const m = d.usd_m; return !m ? "Undisclosed" : m >= 1000 ? `$${+(m / 1000).toFixed(1)}B` : `$${m >= 20 ? Math.round(m) : +m.toFixed(1)}M` }
+const phase = d => +(/Phase (\d)/.exec(d.stage) || [])[1] || 0;
+// Best lead: hiring your work, then staffing trials, then trial stage, recency and size
+const leadScore = d => SIG[signal(d)][2] * 100 + phase(d) * 12 + Math.max(0, 40 - (Date.now() - new Date(d.date + "T12:00:00")) / day / 5) + Math.min(20, Math.log2(1 + (d.usd_m || 0)) * 2.5);
+const people = name => `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(name + ' (biometrics OR biostatistics OR "clinical development" OR "chief medical officer")')}`;
+const coLink = d => safeUrl(d.careers) || (d.site ? safeUrl("https://" + d.site) : "") || `https://www.google.com/search?q=${encodeURIComponent(d.name + " careers")}`;
+function safeUrl(u){ return /^https?:\/\//i.test(u || "") ? u : "" }
+const leadId = d => "funded|" + d.id;
+function saveLead(d){
+  if (S.apps[leadId(d)]) { S.stageF = "all"; location.hash = "#applications"; setTimeout(() => openDrawer(leadId(d)), 0); return }
+  track({ id:leadId(d), title:"Pitch: biostatistics support", company:d.name, url:coLink(d), sector:"health", kind:"pitch", source:"Funding tracker" }, "saved",
+        { notes:[`${money(d)} ${d.round}, ${fmtDate(d.date)}`, d.stage, d.area, d.clinical.length ? "Hiring: " + d.clinical.join("; ") : ""].filter(Boolean).join("\n") });
+  toast(`${d.name} saved as a lead`); renderAll();
+}
+function hiringHTML(d){
+  const s = signal(d), mine = d.roles.map(id => S.data.roles.find(r => r.id === id)).filter(Boolean);
+  const titles = d.clinical.filter(t => !mine.some(r => r.title.toLowerCase() === t.toLowerCase())).slice(0, Math.max(1, 3 - mine.length));
+  if (mine.length || titles.length) return `<ul>${mine.slice(0, 3).map(r => `<li><span class="dotk"></span><a class="role" href="#" data-role="${esc(r.id)}">${esc(r.title)}</a></li>`).join("")}${titles.map(t => `<li><span class="dotk"></span>${esc(t)}</li>`).join("")}</ul>`;
+  if (d.jobs) return `<span class="none">${d.jobs} opening${d.jobs > 1 ? "s" : ""}, none for trials or statistics</span>`;
+  return `<span class="none">${d.plain ? "No job titles found on its careers page. Worth a look." : d.read ? "No openings posted" : d.careers ? "Careers page can't be read. Worth a look." : "No careers page found yet"}</span>`;
+}
+function renderFunded(){
+  const all = funded(), n = k => all.filter(d => k === "all" || signal(d) === k || (k === "late" && phase(d) >= 2)).length;
+  $("#fundTitle").textContent = all.length ? `${all.length} companies funded in the past six months` : "Funded companies";
+  $("#fundLead").textContent = all.length ? "New money usually means new trials. These are the companies most likely to need a statistician before they have hired one." : "";
+  const chips = [["all", "All"], ["field", "Hiring in your field"], ["clinical", "Hiring for trials"], ["late", "Phase 2 or later"], ["new", "New this week"]];
+  const isFresh = d => d.date >= plusDays(todayISO(), -10);
+  $("#fundChips").innerHTML = chips.map(([k, l]) => `<button class="chip" data-f="${k}" aria-pressed="${S.fundF === k}">${l}<span class="n">${k === "new" ? all.filter(isFresh).length : n(k)}</span></button>`).join("").replace("New this week", "Past 10 days");
+  const q = S.fq.toLowerCase();
+  const rows = all.filter(d => (S.fundF === "all" || signal(d) === S.fundF || (S.fundF === "late" && phase(d) >= 2) || (S.fundF === "new" && isFresh(d)))
+      && (!q || `${d.name} ${d.area} ${d.round} ${d.stage} ${d.clinical.join(" ")}`.toLowerCase().includes(q)))
+    .sort({ hire:(a, b) => leadScore(b) - leadScore(a), date:(a, b) => b.date.localeCompare(a.date), size:(a, b) => b.usd_m - a.usd_m }[S.fsort]);
+  $("#fundList").innerHTML = rows.map(d => `
+    <div class="firm ${S.co === d.id ? "sel" : ""}" data-id="${esc(d.id)}" style="--c:${SIG[signal(d)][1]}">
+      <div class="amt"><b>${esc(money(d))}</b><span>${fmtDate(d.date)}</span></div>
+      <div><span class="nm">${esc(d.name)}</span><span class="sub">${esc([d.stage, d.round.replace(/\s*\(.*/, ""), d.area].filter(Boolean).join(" · "))}</span></div>
+      <div class="hire">${hiringHTML(d)}</div>
+      <div class="r"><a class="btn small" target="_blank" rel="noopener" href="${esc(coLink(d))}">${d.careers ? "Careers" : d.site ? "Website" : "Look up"}</a>
+        <a class="btn small" target="_blank" rel="noopener" href="${esc(people(d.name))}">People</a>
+        <button class="btn small" data-lead="${esc(d.id)}">${S.apps[leadId(d)] ? "Open lead" : "Save lead"}</button></div>
+    </div>`).join("") || `<div class="empty"><h3>${all.length ? "No companies match" : "No funded companies yet"}</h3><p>${all.length ? "Clear the search or pick another filter." : "The next sweep fills this list."}</p></div>`;
+  const src = (S.data.funding_sources && Object.entries(S.data.funding_sources)) || [], bad = src.filter(([, v]) => typeof v === "string").map(([k]) => k);
+  $("#fundNote").innerHTML = all.length ? `Rounds come from the trackers published by <a target="_blank" rel="noopener" href="https://wewillcure.com/insights/news/funding-and-models/biotech-venture-funding-tracker">Cure</a> and the open part of <a target="_blank" rel="noopener" href="https://www.biobucks.co/biotech-vc-funding-tracker">BioBucks</a>, checked every Monday.${bad.length ? ` Not reachable last time: ${esc(bad.join(", "))}.` : ""}` : "";
+}
+
+/* ── today ── */
+function nextActions(){
+  const today = todayISO(), out = [];
+  for (const a of appsList()){ const d = dueOf(a); if (d && d <= plusDays(today, 1)) out.push({ s:1000 + Math.min(60, (new Date(today) - new Date(d)) / day), kind:"follow", a, d }) }
+  for (const d of funded()) if (!S.apps[leadId(d)] && SIG[signal(d)][2] >= 2 && !d.roles.some(id => S.apps[id])) out.push({ s:leadScore(d) + (signal(d) === "field" ? 60 : -90), kind:"pitch", d });
+  for (const r of S.data.roles) if (r.kind === "contract" && CORE.test(r.title) && !S.apps[r.id] && !S.hidden[r.id] && !JUNK_HOST.test(r.url))
+    out.push({ s:(r.fit || 0) * 2 + (r.direct ? 60 : 0) + (isNew(r) ? 40 : 0) + Math.min(r.hourly || 0, 200) / 1.5 + (r.sector === "health" ? 30 : 0) - (isStaffing(r) ? 10 : 0) - (r.hourly && r.hourly < 70 ? 60 : 0) + (r.funded ? 40 : 0), kind:"apply", r });
+  out.sort((x, y) => y.s - x.s);
+  // a mix, so one kind never crowds out the others
+  const cap = { follow:3, pitch:5, apply:6 }, n = {};
+  S.moreDue = Math.max(0, out.filter(x => x.kind === "follow").length - cap.follow);
+  return out.filter(x => (n[x.kind] = (n[x.kind] || 0) + 1) <= cap[x.kind]).slice(0, 13);
+}
+function nextHTML(){
+  const L = nextActions(), today = todayISO();
+  if (!L.length) return `<div class="empty"><h3>Nothing waiting</h3><p>New roles and companies arrive with the Monday sweep.</p></div>`;
+  return L.map(x => {
+    if (x.kind === "follow") return `<div class="todo" style="--c:${HEX.warn}"><span class="do">Follow up</span>
+      <div><a class="t" href="#" data-open="${esc(x.a.id)}">${esc(x.a.title)}</a><span class="c">${esc(x.a.company)} · ${x.d < today ? "was due " + fmtDate(x.d) : x.d === today ? "due today" : "due tomorrow"}</span></div>
+      <span class="r"><button class="btn small" data-followed="${esc(x.a.id)}">Done</button></span></div>`;
+    if (x.kind === "pitch") return `<div class="todo" style="--c:${HEX.arc}"><span class="do">Pitch</span>
+      <div><a class="t" href="#funded" data-co="${esc(x.d.id)}">${esc(x.d.name)}</a><span class="c">Raised ${esc(money(x.d))} ${ago(x.d.date)}${x.d.clinical[0] ? " · hiring " + esc(x.d.clinical[0]) : ""}</span></div>
+      <span class="r"><a class="btn small" target="_blank" rel="noopener" href="${esc(people(x.d.name))}">People</a><button class="btn small" data-lead="${esc(x.d.id)}">Save lead</button></span></div>`;
+    return `<div class="todo" style="--c:${HEX.gold}"><span class="do">Apply</span>
+      <div><a class="t" href="#" data-role="${esc(x.r.id)}">${esc(x.r.title)}</a><span class="c">${esc([x.r.company, shortLoc(x.r), x.r.hourly ? "$" + x.r.hourly + "/hr" : "rate not posted"].filter(Boolean).join(" · "))}</span></div>
+      <span class="r"><a class="btn small" target="_blank" rel="noopener" href="${esc(safeUrl(x.r.url))}">Open</a><button class="btn small" data-save="${esc(x.r.id)}">Save</button></span></div>`;
+  }).join("") + (S.moreDue ? `<div class="todo"><span></span><a class="c" href="#applications">${S.moreDue} more follow-up${S.moreDue > 1 ? "s" : ""} due</a></div>` : "");
+}
+const NS = "http://www.w3.org/2000/svg";
+function el(p, n, a, txt){ const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; p.append(e); return e }
+/* one scatter for both maps: points {x,y in 0..1, r, color, label, title, sub, open} */
+function scatter(box, pts, xt, yt, key){
+  box.innerHTML = `<div class="chart"><svg role="group"></svg><div class="tip" hidden></div></div><div class="key">${key.map(([l, c]) => `<span><i style="background:${c}"></i>${esc(l)}</span>`).join("")}</div>`;
+  const wrap = box.firstElementChild, svg = wrap.querySelector("svg"), tip = wrap.querySelector(".tip");
+  const W = svg.clientWidth || 600, H = svg.clientHeight || 400, L = 56, R = 16, T = 14, B = 30;
+  const X = v => L + v * (W - L - R), Y = v => H - B - v * (H - T - B);
+  for (const [v, l] of yt){ el(svg, "line", { x1:L, x2:W - R, y1:Y(v), y2:Y(v), class:"axis" }); el(svg, "text", { x:L - 10, y:Y(v) + 4, "text-anchor":"end" }, l) }
+  for (const [v, l] of xt) el(svg, "text", { x:X(v), y:H - 6, "text-anchor":v > .95 ? "end" : v < .03 ? "start" : "middle" }, l);
+  const taken = [];
+  for (const p of pts){
+    const c = el(svg, "circle", { cx:X(p.x), cy:Y(p.y), r:p.r, fill:p.color, tabindex:0, role:"button", "aria-label":`${p.title}. ${p.sub}` });
+    const show = () => { tip.innerHTML = `<b>${esc(p.title)}</b><span>${esc(p.sub)}</span>`; tip.hidden = false;
+      const b = tip.getBoundingClientRect(); tip.style.left = Math.max(4, Math.min(W - b.width, X(p.x) - b.width / 2)) + "px";
+      const top = Y(p.y) - p.r - b.height; tip.style.top = (top < 0 ? Y(p.y) + p.r + 22 : top) + "px" };
+    c.onpointerenter = show; c.onfocus = show; c.onpointerleave = c.onblur = () => tip.hidden = true;
+    c.onclick = p.open; c.onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); p.open() } };
+    taken.push([X(p.x) - p.r, Y(p.y) - p.r, X(p.x) + p.r, Y(p.y) + p.r]);
+  }
+  for (const p of pts.filter(p => p.label).sort((a, b) => b.w - a.w)){          // names only where they fit
+    const w = p.label.length * 7.1, x = X(p.x), y = Y(p.y);
+    for (const [bx, by, anchor] of [[x + p.r + 5, y + 4, "start"], [x - p.r - 5, y + 4, "end"], [x, y - p.r - 6, "middle"], [x, y + p.r + 15, "middle"]]){
+      const x0 = anchor === "start" ? bx : anchor === "end" ? bx - w : bx - w / 2, b = [x0, by - 11, x0 + w, by + 3];
+      if (b[0] < L || b[2] > W || b[1] < 0 || b[3] > H - B || taken.some(t => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1])) continue;
+      el(svg, "text", { x:bx, y:by, "text-anchor":anchor, class:"lab" }, p.label); taken.push(b); break;
+    }
+  }
+}
+function moneyMap(box){
+  const D = funded(); if (!D.length){ box.innerHTML = `<div class="empty"><h3>No funded companies yet</h3><p>The next sweep fills this map.</p></div>`; return }
+  const now = Date.now(), t0 = now - 186 * day, xOf = iso => Math.max(0, Math.min(1, (new Date(iso + "T12:00:00") - t0) / (now - t0)));
+  const lo = Math.log(8), hi = Math.log(Math.max(600, ...D.map(d => d.usd_m))), yOf = m => Math.max(0, Math.min(1, (Math.log(Math.max(8, m)) - lo) / (hi - lo)));
+  const xt = []; const d0 = new Date(t0); for (let i = 1; i <= 6; i++){ const m = new Date(d0.getFullYear(), d0.getMonth() + i, 1, 12), x = (m - t0) / (now - t0); if (x > 0 && x < .98) xt.push([x, m.toLocaleDateString(undefined, { month:"short" })]) }
+  scatter(box, D.filter(d => d.usd_m).sort((a, b) => leadScore(a) - leadScore(b)).map(d => { const s = signal(d), n = SIG[s][2];
+    return { x:xOf(d.date), y:yOf(d.usd_m), r:[5, 6, 8, 10][n], color:SIG[s][1], label:n >= 2 ? d.name.replace(/ (Therapeutics|Biosciences|Medicines|Biotherapeutics)$/, "") : "", w:leadScore(d), title:d.name,
+      sub:[`${money(d)}, ${fmtDate(d.date)}`, d.stage, d.clinical[0] ? "Hiring " + d.clinical[0] : SIG[s][0]].filter(Boolean).join(" · "), open:() => openCo(d.id) } }),
+    xt, [10, 30, 100, 300].map(m => [yOf(m), `$${m}M`]).concat(hi > Math.log(1000) ? [[yOf(1000), "$1B"]] : []), Object.values(SIG).map(s => [s[0], s[1]]));
+}
+function payMap(box){
+  const D = S.data.roles.filter(r => r.hourly && CORE.test(r.title) && !S.hidden[r.id]).sort((a, b) => (a.kind === "contract") - (b.kind === "contract"));
+  if (!D.length){ box.innerHTML = `<div class="empty"><h3>No posted rates yet</h3><p>Roles with a rate or salary appear here.</p></div>`; return }
+  const top = Math.max(150, Math.ceil(Math.max(...D.map(r => r.hourly)) / 50) * 50), yt = []; for (let v = 0; v <= top; v += 50) yt.push([v / top, `$${v}`]);
+  const f0 = Math.min(...D.map(r => r.fit || 0)), xOf = f => .02 + .96 * (f - f0) / Math.max(1, 100 - f0);
+  const best = new Set(D.filter(r => r.fit >= 60).sort((a, b) => b.fit * b.hourly - a.fit * a.hourly).slice(0, 7).map(r => r.id));
+  scatter(box, D.map(r => ({ x:xOf(r.fit || 0), y:r.hourly / top, r:isNew(r) ? 7 : 5, color:r.kind === "contract" ? HEX.gold : HEX.violet, label:best.has(r.id) ? r.company.slice(0, 24) : "", w:r.fit * r.hourly,
+      title:r.title, sub:`${r.company} · $${r.hourly}/hr${r.kind === "pitch" ? " equivalent" : ""} · match ${r.fit}`, open:() => openRole(r.id) })),
+    [[.02, "Weaker match"], [.98, "Stronger match"]], yt, [["Contract, per hour", HEX.gold], ["Permanent, hourly equivalent", HEX.violet], ["Larger dot: new this week", "transparent"]]);
+}
+function openRole(id){ const r = S.data.roles.find(x => x.id === id); if (!r) return; S.cur = r.id; S.tab = r.kind; S.sector = "all"; S.q = ""; $("#q").value = ""; $$(".checks input").forEach(i => i.checked = false); location.hash = "#radar"; if (S.view === "radar") renderRadar() }
+function openCo(id){ S.co = id; S.fundF = "all"; S.fq = ""; $("#fq").value = ""; location.hash = "#funded"; setTimeout(() => { renderFunded(); document.querySelector(`.firm[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block:"center" }) }, 0) }
+const MAIN = { next:["Do next", b => b.innerHTML = nextHTML()], money:["Who just raised money, and who is hiring", moneyMap], pay:["What your kind of work pays", payMap] };
+function renderMain(){
+  const m = MAIN[S.main] ? S.main : "next";
+  $("#mainTitle").textContent = m === "next" ? "Your best moves this week" : MAIN[m][0];
+  for (const b of $$("#mainSwitch button")) b.setAttribute("aria-pressed", b.dataset.m === m);
+  MAIN[m][1]($("#main"));
+}
 function renderCommand(){
   if (!S.data) return;
-  const roles = S.data.roles, apps = appsList();
-  $("#oContract").textContent = roles.filter(r => r.kind === "contract").length;
-  $("#oNew").textContent = roles.filter(isNew).length;
-  $("#oRemote").textContent = roles.filter(r => r.remote || /remote|anywhere/i.test(r.location || "")).length;
-  Globe.pts = globePoints();
-  // pipeline
-  const pipe = $("#pipe");
-  if (!pipe.children.length){
-    pipe.innerHTML = STAGES.map(s => `<button class="stage" data-stage="${s.k}"><canvas width="88" height="88" aria-hidden="true"></canvas><b>0</b><span>${s.label}</span></button>`).join("");
-    pipe.querySelectorAll(".stage").forEach((b, i) => { const o = spinner(b.querySelector("canvas"), STAGES[i].shape, STAGES[i].color); o.stage = STAGES[i].k });
-    pipe.onclick = e => { const b = e.target.closest(".stage"); if (b){ S.stageF = b.dataset.stage; location.hash = "#applications" } };
-  }
-  for (const b of pipe.querySelectorAll(".stage")) b.querySelector("b").textContent = apps.filter(a => a.status === b.dataset.stage).length;
-  // follow up
-  const today = todayISO(), due = apps.map(a => ({ a, d: dueOf(a) })).filter(x => x.d && x.d <= plusDays(today, 2)).sort((x, y) => x.d.localeCompare(y.d));
-  $("#dueNote").textContent = due.length ? `${due.length} due` : "";
-  $("#due").innerHTML = due.length ? due.slice(0, 6).map(({ a, d }) => `
-    <div class="item"><a class="t" href="#" data-open="${esc(a.id)}">${esc(a.title)}</a>
-      <span class="c">${esc(a.company)} · ${STAGE[a.status].label.toLowerCase()} ${ago((a.history[a.history.length - 1] || {}).at || a.applied)}</span>
-      <span class="r"><span class="tag ${d < today ? "due" : ""}">${d < today ? "Overdue" : d === today ? "Today" : fmtDate(d)}</span>
-      <button class="btn small" data-followed="${esc(a.id)}">Done</button></span></div>`).join("")
-    : `<p class="note" style="font-size:14px">${apps.some(a => ["applied","interview","offer"].includes(a.status)) ? "Nothing to chase right now. Follow-ups show up here a week after each step." : "When you mark a role as applied, a reminder to follow up shows up here a week later."}</p>`;
-  // best new contracts
-  const keyScore = r => (r.fit || 0) + (r.direct ? 15 : 0) + (r.kind === "contract" ? 8 : 0) + Math.min(r.hourly || 0, 150) / 15
-                        + (r.sector === "health" ? 4 : 0) - (isStaffing(r) ? 4 : 0);
-  const best = roles.filter(r => CORE.test(r.title) && !S.apps[r.id] && !S.hidden[r.id] && !JUNK_HOST.test(r.url))
-                    .sort((a, b) => keyScore(b) - keyScore(a)).slice(0, 6);
-  $("#best").innerHTML = best.length ? best.map(r => `
-    <div class="item"><a class="t" href="#" data-role="${esc(r.id)}">${esc(r.title)}</a>
-      <span class="c">${esc(r.company)} · ${esc(shortLoc(r))}${cvsList().length ? " · CV: " + esc(bestCV(r, cvsList()).cv.role) : ""}</span>
-      <span class="r">${r.kind === "pitch" ? '<span class="tag">Pitch</span>' : ""}${r.hourly ? `<span class="rate">$${r.hourly}</span>` : ""}<button class="btn small" data-save="${esc(r.id)}">Save</button></span></div>`).join("")
-    : `<p class="note" style="font-size:14px">Nothing new in your lane right now. The radar runs again Monday morning.</p>`;
-  // weeks
+  const roles = S.data.roles, apps = appsList(), today = todayISO(), D = funded();
+  const con = roles.filter(r => inTab(r, "contract")), pit = roles.filter(r => inTab(r, "pitch"));
+  const due = apps.map(dueOf).filter(d => d && d <= today), hiring = D.filter(d => SIG[signal(d)][2] >= 2).length, open = apps.filter(a => a.status !== "closed" && a.status !== "saved").length;
+  const newC = con.filter(isNew).length, newP = pit.filter(isNew).length;
+  $("#kpis").innerHTML = [["contract", "Contract roles", con.length, `${newC} new`, newC ? "up" : ""], ["pitch", "Roles to pitch", pit.length, `${newP} new`, newP ? "up" : ""],
+    ["funded", "Funded companies", D.length, `${hiring} staffing trials`, hiring ? "up" : ""], ["apps", "Active applications", open, `${apps.filter(a => a.status === "interview").length} interviewing`, ""],
+    ["due", "Follow-ups due", due.length, due.some(d => d < today) ? "some are overdue" : due.length ? "due today" : "you're up to date", due.length ? "late" : ""]]
+    .map(([k, l, n, s, c]) => `<button class="kpi" data-kpi="${k}"><span>${l}</span><b>${n}</b><small class="${c}">${s}</small></button>`).join("");
+  renderMain();
+  const per0 = STAGES.map(s => apps.filter(a => a.status === s.k).length), m0 = Math.max(1, ...per0);
+  $("#pipe").innerHTML = STAGES.map((s, i) => `<button class="stage" data-stage="${s.k}" style="--c:${s.color}"><span>${s.label}</span><em><i style="width:${per0[i] / m0 * 100}%"></i></em><b>${per0[i]}</b></button>`).join("");
   const weeks = [], start = new Date(today + "T12:00:00"); start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
   for (let i = 11; i >= 0; i--){ const s = new Date(start); s.setDate(s.getDate() - 7 * i); weeks.push(s.toISOString().slice(0, 10)) }
   const per = weeks.map((w, i) => apps.filter(a => a.applied && a.applied >= w && (i === 11 || a.applied < weeks[i + 1])).length), mx = Math.max(1, ...per);
-  $("#weeks").innerHTML = per.map((n, i) => `<div title="${n} in the week of ${fmtDate(weeks[i])}"><i class="${n ? "" : "zero"}" style="height:${Math.max(3, n / mx * 64)}px"></i><span>${i % 3 === 2 || i === 11 ? fmtDate(weeks[i]).replace(/ /, "&nbsp;") : ""}</span></div>`).join("");
+  $("#weeks").innerHTML = per.map((n, i) => `<div title="${n} in the week of ${fmtDate(weeks[i])}"><i class="${n ? "" : "zero"}" style="height:${Math.max(3, n / mx * 64)}px"></i><span>${i % 4 === 3 ? fmtDate(weeks[i]).replace(/ /, "&nbsp;") : ""}</span></div>`).join("");
   $("#weeksNote").textContent = `${per.reduce((a, b) => a + b, 0)} in 12 weeks`;
-  // mix
   $("#mix").innerHTML = mixHTML(roles, 6);
-  // feed
   const ev = [];
   for (const a of apps) for (const h of a.history) ev.push({ a, h });
   ev.sort((x, y) => y.h.at.localeCompare(x.h.at));
-  $("#feed").innerHTML = ev.length ? ev.slice(0, 8).map(({ a, h }) => `
+  $("#feed").innerHTML = ev.length ? ev.slice(0, 6).map(({ a, h }) => `
     <div class="item"><span class="when">${fmtDate(h.at)}</span><a class="t" href="#" data-open="${esc(a.id)}">${esc({ saved:"Saved", applied:"Applied to", interview:"Interviewing for", offer:"Offer for", closed:"Closed" }[h.s] || "Updated")} ${esc(a.title)}</a>
       <span class="c">${esc(a.company)}${h.note ? " · " + esc(h.note) : ""}</span></div>`).join("")
     : `<p class="note" style="font-size:14px">Save a role or mark one as applied and it shows up here, with the date.</p>`;
@@ -896,6 +889,7 @@ function passes(r){
   if (S.sector !== "all" && r.sector !== S.sector) return false;
   if ($("#fNew").checked && !isNew(r)) return false;
   if ($("#fRate").checked && !r.hourly) return false;
+  if ($("#fFund").checked && !r.funded) return false;
   if ($("#fDirect").checked && !r.direct) return false;
   if ($("#fStaff").checked && !isStaffing(r)) return false;
   if ($("#fRemote").checked && !r.remote && !/remote|anywhere/i.test(r.location || "")) return false;
@@ -936,7 +930,7 @@ function renderRadar(){
     return `<button class="row ${r.sector}" data-id="${esc(r.id)}" aria-current="${S.cur === r.id}">
       ${rateHTML(r)}
       <span class="what"><span class="t">${esc(r.title)}</span><span class="c">${esc(r.company)}</span></span>
-      <span class="meta">${isNew(r) ? '<span class="tag new">New</span>' : ""}${a ? '<span class="tag saved">Saved</span>' : ""}<span>${esc(shortLoc(r))}</span></span>
+      <span class="meta">${r.funded && deal(r.funded) ? '<span class="tag funded">Funded</span>' : ""}${isNew(r) ? '<span class="tag new">New</span>' : ""}${a ? '<span class="tag saved">Saved</span>' : ""}<span>${esc(shortLoc(r))}</span></span>
     </button>`;
   }).join("");
   if (S.cur && !all.some(r => r.id === S.cur)) S.cur = null;
@@ -970,6 +964,7 @@ function renderDetail(){
       <dt>Engagement</dt><dd>${eng}</dd>
       <dt>Location</dt><dd>${esc(r.location || (r.remote ? "Remote" : "Not stated"))}</dd>
       <dt>Source</dt><dd>${how}</dd>
+      ${deal(r.funded) ? `<dt>Funding</dt><dd><a href="#funded" data-co="${esc(r.funded)}">${esc(money(deal(r.funded)))} ${esc(deal(r.funded).round)}</a>, ${fmtDate(deal(r.funded).date)}</dd>` : ""}
       <dt>First seen</dt><dd>${fmtDate(r.first_seen)}</dd>
     </dl>
     ${r.why ? `<p class="why">${esc(r.why)}</p>` : r.kind === "pitch" ? `<p class="why">Posted as a permanent senior role. The need behind it is work you can offer to cover on contract or fractionally.</p>` : ""}
@@ -1095,7 +1090,7 @@ async function renderSources(){
     } catch { firms = [] }
   }
   const HOW = { board:["Read from its job system", HEX.ok], site:["Every job on its own site read", HEX.ok], search:["Searched on its own site", HEX.arc], name:["Found through LinkedIn, Dice and Google", HEX.violet],
-               check:["Its job page is checked monthly", "#5F6E88"] };
+               check:["Its job page is checked monthly", "#7D8694"] };
   const e = encodeURIComponent;
   $("#firmNote").textContent = `${firms.length} firms`;
   $("#firms").innerHTML = `<thead><tr><th>Firm</th><th class="hide-s">How the radar reads it</th><th style="text-align:right">Roles now</th><th>Look yourself</th></tr></thead><tbody>${firms.map(f => `
@@ -1215,8 +1210,10 @@ function renderAll(){
   const open = appsList().filter(a => a.status !== "closed").length;
   $("#navApps").textContent = open || "";
   $("#navRadar").textContent = S.data.roles.filter(r => inTab(r, "contract")).length;
+  $("#navFund").textContent = funded().length || "";
   if (S.view === "command") renderCommand();
   if (S.view === "radar") renderRadar();
+  if (S.view === "funded") renderFunded();
   if (S.view === "applications") renderApps();
   if (S.view === "sources") renderSources();
   if (S.view === "library") renderLibrary();
@@ -1224,11 +1221,10 @@ function renderAll(){
 }
 function route(){
   const v = (location.hash || "#command").slice(1);
-  S.view = ["command", "radar", "applications", "library", "sources"].includes(v) ? v : "command";
+  S.view = ["command", "radar", "funded", "applications", "library", "sources"].includes(v) ? v : "command";
   for (const sec of $$(".view")) sec.hidden = sec.id !== "v-" + S.view;
   for (const a of $$(".nav a")) a.setAttribute("aria-current", a.dataset.v === S.view ? "page" : "false");
   if (S.view !== "applications"){ $("#drawer").classList.remove("open"); S.open = null }
-  if (S.view === "command") requestAnimationFrame(() => Globe.size());
   renderAll();
 }
 function renderStatus(){
@@ -1251,11 +1247,29 @@ $$(".checks input").forEach(i => i.onchange = renderRadar);
 $("#q").oninput = e => { S.q = e.target.value.trim(); renderRadar() };
 $("#sort").onchange = e => { S.sort = e.target.value; store.set("sort", S.sort); renderRadar() };
 $("#list").onclick = e => { const b = e.target.closest(".row"); if (b){ S.cur = b.dataset.id; renderRadar() } };
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-co],[data-lead]"); if (!c) return;
+  e.preventDefault();
+  if (c.dataset.lead) saveLead(deal(c.dataset.lead)); else openCo(c.dataset.co);
+});
+$("#kpis").onclick = e => {
+  const k = e.target.closest(".kpi")?.dataset.kpi; if (!k) return;
+  if (k === "contract" || k === "pitch"){ S.tab = k; S.cur = null; location.hash = "#radar" }
+  else if (k === "funded") location.hash = "#funded";
+  else { S.stageF = "open"; location.hash = "#applications" }
+};
+$("#mainSwitch").onclick = e => { const b = e.target.closest("button"); if (b){ S.main = b.dataset.m; store.set("main", S.main); renderMain() } };
+$("#pipe").onclick = e => { const b = e.target.closest(".stage"); if (b){ S.stageF = b.dataset.stage; location.hash = "#applications" } };
+$("#fundChips").onclick = e => { const b = e.target.closest(".chip"); if (b){ S.fundF = b.dataset.f; S.co = null; renderFunded() } };
+$("#fq").oninput = e => { S.fq = e.target.value.trim(); renderFunded() };
+$("#fsort").onchange = e => { S.fsort = e.target.value; renderFunded() };
+$("#fundList").onclick = e => { const a = e.target.closest("[data-role]"); if (a){ e.preventDefault(); openRole(a.dataset.role) } };
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (S.data && S.view === "command" && S.main !== "next") renderMain() }, 150) });
 $("#v-command").onclick = e => {
   const t = e.target.closest("[data-open],[data-role],[data-save],[data-followed]"); if (!t) return;
   e.preventDefault();
   if (t.dataset.open){ S.stageF = "all"; location.hash = "#applications"; setTimeout(() => openDrawer(t.dataset.open), 0) }
-  else if (t.dataset.role){ const r = S.data.roles.find(x => x.id === t.dataset.role); S.cur = r.id; S.tab = r.kind; S.q = ""; $("#q").value = ""; location.hash = "#radar" }
+  else if (t.dataset.role) openRole(t.dataset.role);
   else if (t.dataset.save){ const r = S.data.roles.find(x => x.id === t.dataset.save); track(r, "saved"); toast("Saved. It's in Applications"); renderAll() }
   else if (t.dataset.followed){ const a = S.apps[t.dataset.followed]; a.follow = plusDays(todayISO(), 7); a.history.push({ s:a.status, at:todayISO(), note:"Followed up" }); saveApps(); toast("Nice. Next reminder in a week"); renderAll() }
 };
@@ -1326,6 +1340,7 @@ async function load(){
     }
     S.offline = true;
   }
+  for (const d of S.data.funded || []) d.clinical = (d.clinical || []).filter(t => !/\bcmc\b|quality/i.test(t));   // manufacturing, not trials
   const seen = new Map();                     // one row per title and company: the best-paid copy
   for (const r of (S.data.roles || []).filter(r => r && r.id && r.title && r.url)){
     const t = r.title.replace(/\([^)]*\)/g, " ").replace(/\b(remote|hybrid|onsite|on-site)\b/gi, " ");
@@ -1336,7 +1351,6 @@ async function load(){
   renderStatus(); route();
 }
 spinner($("#markShape"), "octa", HEX.gold);
-Globe.init();
 requestAnimationFrame(loop);
 load();
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
