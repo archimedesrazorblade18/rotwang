@@ -62,28 +62,39 @@ def _lines(page: str) -> str:
     return re.sub(r"\n\s*\n+", "\n", re.sub(r"[ \t\r]+", " ", t)).strip()
 
 
-def pages(get, site: str) -> list[tuple[str, str]]:
-    """[(address, text)] of the pages where this company presents its leaders."""
+def links(get, site: str) -> tuple[str, list[str]]:
+    """(home address, the site's own links that look like a leadership page, likeliest first)."""
     home = get(f"https://{site}/") or get(f"https://www.{site}/")
     if home is None:
-        return []
-    root, found = site.split(".")[-2] if site.count(".") else site, {}
-    for href, label in re.findall(r"<a\b[^>]*?href=[\"']([^\"'#]+)[\"'][^>]*>(.*?)</a>", home.text, re.S | re.I):
+        return "", []
+    host = (urlparse(home.url).hostname or site).lower().removeprefix("www.")
+    root, found = host.split(".")[-2] if "." in host else host, {}
+    for href, label in re.findall(r"<a\b[^>]*?href=[\"']([^\"'#]+)(?:#[^\"']*)?[\"'][^>]*>(.*?)</a>", home.text, re.S | re.I):
         u = urljoin(home.url, htmllib.unescape(href.strip()))
         p = urlparse(u)
         label = re.sub(r"<[^>]+>|\s+", " ", label)[:60]
         if p.scheme in ("http", "https") and root in (p.hostname or "") and not _NOT_PAGE.search(p.path) \
                 and (_LEAD_PATH.search(p.path) or _LEAD_BEST.search(label)):
             found.setdefault(u.split("?")[0].rstrip("/"), 0 if _LEAD_BEST.search(p.path + " " + label) else 1)
-    order = sorted(found, key=lambda u: (found[u], len(u)))[:4]
-    if not any(found[u] == 0 for u in order):
-        order += [f"{home.url.rstrip('/')}/{x}" for x in ("leadership", "team", "about/leadership", "about-us")]
-    out = []
-    for u in order[:6]:
+    return home.url, sorted(found, key=lambda u: (found[u], len(u)))
+
+
+def pages(get, site: str) -> list[tuple[str, str]]:
+    """[(address, text)] of the pages where this company presents its leaders."""
+    home, order = links(get, site)
+    if not home:
+        return []
+    base = home.split("?")[0].rstrip("/")
+    order = order[:4] + [f"{base}/{x}" for x in ("leadership", "team", "about/leadership", "about", "about-us", "our-team")]
+    out, tried = [], set()
+    for u in order:
+        if u in tried or len(tried) == 8:
+            continue
+        tried.add(u)
         r = get(u)
         if r is not None and "html" in (r.headers.get("content-type") or "html"):
             t = _lines(r.text)
-            if len(_TITLE.findall(t)) >= 3:
+            if len(_TITLE.findall(t)) >= 3 and r.url.split("?")[0] not in [x[0] for x in out]:
                 out.append((r.url.split("?")[0], t))
         if len(out) == 2:
             break

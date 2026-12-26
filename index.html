@@ -413,6 +413,19 @@ dialog::backdrop{background:rgba(10,2,4,.7)}
 @media(max-height:640px),(max-width:820px){.skyline{display:none}}
 .empty h3,.drawer h2,.dlg h2{font-weight:400}
 .era,.eng .yrs,.eng h3{font-family:var(--body)}
+/* people */
+.who{display:grid;gap:10px} .who h3{font:500 12.5px/1 var(--body);color:var(--dim);margin:0}
+.who .pp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:9px 0;border-top:1px solid var(--line-soft)}
+.who .pp b{display:block;font-weight:600;font-size:15px} .who .pp span{color:var(--muted);font-size:13.5px;overflow-wrap:anywhere}
+.who .pp .k{color:var(--ok)} .who .pp>div:last-child{display:flex;gap:6px}
+.who .line{display:flex;gap:6px;flex-wrap:wrap} .who .rep{margin:0;font-size:14.5px}
+.tag.know{color:var(--ok);border-color:var(--ok)}
+.netbox{padding:18px 20px;display:grid;gap:12px} .netbox h2{font:600 16px/1.3 var(--display);margin:0} .netbox p,.netbox ol{margin:0;color:var(--muted);max-width:74ch}
+.netbox ol{padding-left:20px;display:grid;gap:5px} .netbox .line{display:flex;gap:8px;flex-wrap:wrap}
+.pco{padding:16px 20px;border-top:1px solid var(--line-soft);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:6px 28px} .pco:first-child{border-top:0}
+.pco h2{font:600 16px/1.35 var(--body);margin:0 0 4px;overflow-wrap:anywhere} .pco .for{font-size:14px;color:var(--muted);display:grid;gap:3px;justify-items:start} .pco .who .pp:first-child{border-top:0;padding-top:0}
+@media(max-width:900px){.pco{grid-template-columns:1fr}}
+@media(max-width:480px){.who .pp{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -423,6 +436,7 @@ dialog::backdrop{background:rgba(10,2,4,.7)}
       <a href="#command" data-v="command">Today</a>
       <a href="#radar" data-v="radar">Roles<span class="n" id="navRadar"></span></a>
       <a href="#funded" data-v="funded">Funded<span class="n" id="navFund"></span></a>
+      <a href="#people" data-v="people">People<span class="n" id="navPeople"></span></a>
       <a href="#applications" data-v="applications">Applications<span class="n" id="navApps"></span></a>
       <a href="#library" data-v="library">Library<span class="n" id="navLib"></span></a>
       <a href="#sources" data-v="sources">Sources</a>
@@ -485,6 +499,20 @@ dialog::backdrop{background:rgba(10,2,4,.7)}
     </div>
   </section>
 
+  <!-- PEOPLE -->
+  <section class="view" id="v-people" aria-label="People" hidden>
+    <div class="fund">
+      <div><h1>People</h1><p class="lead">Who runs the work at the companies on your list, and who you already know there.</p></div>
+      <div class="card netbox" id="netBox"></div>
+      <input type="file" id="netFile" accept=".csv,.zip,text/csv,application/zip" hidden>
+      <div class="fund-top">
+        <div class="grow" id="pplChips"></div>
+        <div class="tools" style="padding:0"><input type="search" id="pq" placeholder="Search name, title or company" aria-label="Search name, title or company"></div>
+      </div>
+      <div class="card" id="pplList"></div>
+    </div>
+  </section>
+
   <!-- RADAR -->
   <section class="view" id="v-radar" aria-label="Radar" hidden>
     <div class="radar">
@@ -504,6 +532,7 @@ dialog::backdrop{background:rgba(10,2,4,.7)}
             <label><input type="checkbox" id="fNew"><span>New in the last sweep</span></label>
             <label><input type="checkbox" id="fRate"><span>Rate posted</span></label>
             <label><input type="checkbox" id="fFund"><span>Recently funded</span></label>
+            <label><input type="checkbox" id="fKnow"><span>I know someone there</span></label>
             <label><input type="checkbox" id="fDirect"><span>Direct employers</span></label>
             <label><input type="checkbox" id="fStaff"><span>Staffing firms</span></label>
             <label><input type="checkbox" id="fRemote"><span>Remote</span></label>
@@ -584,6 +613,20 @@ dialog::backdrop{background:rgba(10,2,4,.7)}
 <aside class="drawer" id="drawer" aria-label="Application"></aside>
 
 <dialog id="goDlg" aria-labelledby="goTitle"><div class="go" id="go"></div></dialog>
+
+<dialog id="msgDlg" aria-labelledby="msgTitle"><div class="go" id="msg"></div></dialog>
+
+<dialog id="whoDlg" aria-labelledby="whoDlgTitle">
+  <form class="dlg" method="dialog" id="whoForm">
+    <h2 id="whoDlgTitle">Add a person</h2>
+    <p>Kept only in this browser, never on GitHub.</p>
+    <label class="field">Name<input name="n" required></label>
+    <label class="field">Title<input name="t"></label>
+    <label class="field">Company<input name="c" required></label>
+    <label class="field">LinkedIn address or email<input name="u"></label>
+    <div class="acts"><button class="btn primary" value="ok">Add</button><button class="btn quiet" value="cancel" formnovalidate>Cancel</button></div>
+  </form>
+</dialog>
 
 <dialog id="appDlg" aria-labelledby="appDlgTitle">
   <form class="dlg" method="dialog" id="appForm">
@@ -754,11 +797,140 @@ function renderFunded(){
       <div><span class="nm">${esc(d.name)}</span><span class="sub">${esc([d.stage, d.round.replace(/\s*\(.*/, ""), d.area].filter(Boolean).join(" · "))}</span></div>
       <div class="hire">${hiringHTML(d)}</div>
       <div class="r"><a class="btn small" target="_blank" rel="noopener" href="${esc(coLink(d))}">${d.careers ? "Careers" : d.site ? "Website" : "Look up"}</a>
-        <a class="btn small" target="_blank" rel="noopener" href="${esc(people(d.name))}">People</a>
+        ${leadersOf(d) || knownAt(d.name).length ? `<a class="btn small" href="#people" data-ppl="${esc(d.name)}">${knownAt(d.name).length ? "You know someone" : "People"}</a>` : `<a class="btn small" target="_blank" rel="noopener" href="${esc(people(d.name))}">Find people</a>`}
         <button class="btn small" data-lead="${esc(d.id)}">${S.apps[leadId(d)] ? "Open lead" : "Save lead"}</button></div>
     </div>`).join("") || `<div class="empty"><h3>${all.length ? "No companies match" : "No funded companies yet"}</h3><p>${all.length ? "Clear the search or pick another filter." : "The next sweep fills this list."}</p></div>`;
   const src = (S.data.funding_sources && Object.entries(S.data.funding_sources)) || [], bad = src.filter(([, v]) => typeof v === "string").map(([k]) => k);
   $("#fundNote").innerHTML = all.length ? `Rounds come from the trackers published by <a target="_blank" rel="noopener" href="https://wewillcure.com/insights/news/funding-and-models/biotech-venture-funding-tracker">Cure</a> and the open part of <a target="_blank" rel="noopener" href="https://www.biobucks.co/biotech-vc-funding-tracker">BioBucks</a>, checked every Monday.${bad.length ? ` Not reachable last time: ${esc(bad.join(", "))}.` : ""}` : "";
+}
+
+/* ── people: company leaders from their own sites, and your own connections (this browser only) ── */
+S.net = store.get("network", []); S.pplF = "all"; S.pq = "";
+const LEGAL = new Set("inc incorporated corp corporation co company ltd limited llc plc sa ag nv se bv ab as spa gmbh holdings holding group the lp kk us usa".split(" "));
+const GENERIC = new Set("therapeutics therapeutic pharmaceuticals pharmaceutical pharma bio biotech biotechnology biotechnologies biosciences bioscience biopharma biopharmaceuticals biopharmaceutical biologics medicines medicine sciences lifesciences health healthcare medical oncology diagnostics genomics".split(" "));
+const coWords = n => String(n || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\(.*?\)/g, " ").replace(/&/g, " and ").split(/[^a-z0-9]+/).filter(w => w && !LEGAL.has(w));
+// "Recursion" and "Recursion Pharmaceuticals" are one company; "Relay Payments" is not "Relay Therapeutics"
+const coCore = n => { const w = coWords(n); while (w.length > 1 && GENERIC.has(w[w.length - 1])) w.pop(); return w.join(" ") };
+let netIndex = null, netMemo = {};
+function setNet(list){ S.net = list; netIndex = null; netMemo = {}; return store.set("network", list) }
+function knownAt(company){
+  if (!S.net.length || !company) return [];
+  if (netMemo[company]) return netMemo[company];
+  if (!netIndex){ netIndex = new Map(); for (const p of S.net){ const k = coCore(p.c); if (k) netIndex.has(k) ? netIndex.get(k).push(p) : netIndex.set(k, [p]) } }
+  const full = coWords(company).join(" "), core = coCore(company);
+  // two different full names (Legend Biotech, Legend Pharmaceuticals) don't match; one bare name and one full name do
+  return netMemo[company] = (netIndex.get(core) || []).filter(p => { const f = coWords(p.c).join(" "); return f === full || f === core || full === core }).sort((a, b) => useful(b.t) - useful(a.t));
+}
+function useful(t = ""){
+  return /biometric|biostat|statistic/i.test(t) ? 6 : /chief medical|clinical (develop|scien)/i.test(t) ? 5 : /clinical|medical|regulatory|data manage/i.test(t) ? 4 : /recruit|talent|human res|\bhr\b/i.test(t) ? 3 : /chief|\bceo\b|president|\bvp\b|head|director/i.test(t) ? 2 : 1;
+}
+const leadersOf = x => (x && x.who && (S.data.leaders || {})[x.who]) || null;
+const liFind = (...w) => "https://www.linkedin.com/search/results/people/?keywords=" + encodeURIComponent(w.filter(Boolean).join(" "));
+const plainCo = n => String(n || "").replace(/\s*\(.*?\)/g, "").replace(/,?\s+(inc|llc|ltd|corp|corporation|us|usa)\.?$/i, "").trim();
+const contactUrl = p => /@/.test(p.u || "") && !/\//.test(p.u) ? "mailto:" + p.u : p.u ? safeUrl(/^https?:/i.test(p.u) ? p.u : "https://" + p.u) : liFind(p.n, plainCo(p.c));
+function personHTML(p, co, roleId, known){
+  return `<div class="pp"><div><b>${esc(p.n)}</b><span>${esc(p.t || (known ? "Title not given" : ""))}</span>${known ? `<span class="k"> · you know them</span>` : ""}</div>
+    <div><a class="btn small" target="_blank" rel="noopener" href="${esc(known ? contactUrl(p) : liFind(p.n, plainCo(co)))}">${known ? (/^mailto/.test(contactUrl(p)) ? "Email" : "Profile") : "Find on LinkedIn"}</a>
+    <button class="btn small" data-msg="${esc(JSON.stringify({ n:p.n, c:plainCo(co), r:roleId || "", k:known ? 1 : 0 }))}">Write</button></div></div>`;
+}
+function whoHTML(r){
+  const L = leadersOf(r), mine = knownAt(r.company), co = plainCo(r.company);
+  const boss = r.boss ? `<p class="rep">The posting says this role reports to the <b>${esc(r.boss)}</b>.</p>` : "";
+  const ppl = mine.slice(0, 4).map(p => personHTML(p, r.company, r.id, true)).join("") + (L && !r.agency ? L.people.map(p => personHTML(p, r.company, r.id, false)).join("") : "");
+  return `<div class="who"><h3>People</h3>${boss}<div>${ppl}</div>
+    ${mine.length > 4 ? `<a href="#people" data-ppl="${esc(co)}">See all ${mine.length} people you know here</a>` : ""}
+    ${L && !r.agency ? `<p class="note">Named on <a target="_blank" rel="noopener" href="${esc(safeUrl(L.page))}">${esc(co)}'s own site</a>, checked ${fmtDate(L.checked)}.</p>` : !ppl ? `<p class="note">${r.agency ? "A staffing firm posted this, so its recruiter is the contact." : "No leaders found on the company's own site yet."}</p>` : ""}
+    <div class="line"><a class="btn small" target="_blank" rel="noopener" href="${esc(r.agency ? liFind(co, "recruiter") : r.boss ? liFind(co, r.boss.replace(/[,&]/g, " ")) : people(co))}">${r.agency ? "Find the recruiter" : r.boss ? "Find this boss on LinkedIn" : "Search LinkedIn"}</a>
+      <button class="btn small" data-addwho="${esc(co)}">Add a person</button>
+      ${S.net.length ? "" : `<a class="btn small" href="#people">Load my connections</a>`}</div></div>`;
+}
+function openMsg(m){
+  const r = S.data.roles.find(x => x.id === m.r), me = store.get("me", {}), dlg = $("#msgDlg"), hi = m.n.replace(/^(dr|prof)\.?\s+/i, "").split(" ")[0];
+  const about = r ? (r.kind === "pitch" ? `I saw that ${m.c} is hiring for ${cleanTitle(r.title)}` : `I saw the ${cleanTitle(r.title)} contract at ${m.c}`) : `I've been following ${m.c}'s progress`;
+  const text = m.k
+    ? `Hi ${hi},\n\nI hope you're well. ${about}, and it fits the consulting biostatistics work I do. Could you point me to the right person on the biometrics or clinical team, or introduce us?\n\nThank you,\n${me.name || ""}`
+    : `Hello ${hi},\n\n${about}. I'm a consulting biostatistician and I work with biotech, pharma and device companies on trial design, analysis and regulatory submissions. ${r && r.kind !== "pitch" ? "I'd like to be considered for it." : "I could cover the statistics on contract when you need it."} Would a short call next week be useful?\n\nThank you,\n${me.name || ""}`;
+  $("#msg").innerHTML = `<div><h2 id="msgTitle">Write to ${esc(m.n)}</h2><p class="lead">${esc(m.c)}</p></div><textarea id="msgText" aria-label="Your message">${esc(text.trim())}</textarea>
+    <p class="note">Edit it here. LinkedIn invitations take only a short note, so use the first two sentences there.</p>
+    <footer><button class="btn primary" id="msgCopy">Copy the message</button><a class="btn" target="_blank" rel="noopener" href="${esc((() => { const p = m.k && knownAt(m.c).find(x => x.n === m.n); return p ? contactUrl(p) : liFind(m.n, m.c) })())}">Open ${m.k ? "their page" : "LinkedIn"}</a><button class="btn quiet" id="msgClose">Close</button></footer>`;
+  $("#msgCopy").onclick = async e => { const b = e.currentTarget; if (await copyText($("#msgText").value, b)) b.textContent = "Copied" };
+  $("#msgClose").onclick = () => dlg.close();
+  dlg.showModal();
+}
+function addWho(co){
+  const f = $("#whoForm"), dlg = $("#whoDlg"); f.reset(); f.c.value = co || ""; dlg.returnValue = ""; dlg.showModal();
+  dlg.onclose = () => {
+    if (dlg.returnValue !== "ok") return;
+    const p = { n:f.n.value.trim(), t:f.t.value.trim(), c:f.c.value.trim(), u:f.u.value.trim(), m:1 };
+    if (!p.n || !p.c) return;
+    toast(setNet([...S.net, p]) ? `${p.n} added` : "Couldn't save in this browser"); renderAll();
+  };
+}
+function parseCSV(t){
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < t.length; i++){
+    const c = t[i];
+    if (q){ if (c === '"'){ if (t[i + 1] === '"'){ cell += '"'; i++ } else q = false } else cell += c }
+    else if (c === '"') q = true;
+    else if (c === ","){ row.push(cell); cell = "" }
+    else if (c === "\n"){ row.push(cell); rows.push(row); row = []; cell = "" }
+    else if (c !== "\r") cell += c;
+  }
+  if (cell || row.length){ row.push(cell); rows.push(row) }
+  return rows;
+}
+// LinkedIn sends a .zip; this takes Connections.csv out of it without any library
+async function csvFrom(file){
+  const buf = await file.arrayBuffer(), v = new DataView(buf);
+  if (buf.byteLength < 30 || v.getUint32(0, true) !== 0x04034b50) return new TextDecoder().decode(buf);
+  let e = buf.byteLength - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error("zip");
+  let p = v.getUint32(e + 16, true);
+  for (let n = v.getUint16(e + 10, true); n--;){
+    const nl = v.getUint16(p + 28, true), name = new TextDecoder().decode(new Uint8Array(buf, p + 46, nl));
+    if (/(^|\/)connections\.csv$/i.test(name)){
+      const o = v.getUint32(p + 42, true), at = o + 30 + v.getUint16(o + 26, true) + v.getUint16(o + 28, true), raw = new Uint8Array(buf, at, v.getUint32(p + 20, true));
+      return v.getUint16(p + 10, true) ? await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text() : new TextDecoder().decode(raw);
+    }
+    p += 46 + nl + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
+  }
+  throw new Error("missing");
+}
+async function loadNet(file){
+  try {
+    const rows = parseCSV((await csvFrom(file)).replace(/^\ufeff/, "")), h = rows.findIndex(r => r.some(c => /^first name$/i.test(c.trim())) && r.some(c => /^company$/i.test(c.trim())));
+    if (h < 0) throw new Error("columns");
+    const at = n => rows[h].findIndex(c => c.trim().toLowerCase() === n), f = at("first name"), l = at("last name"), u = at("url"), c = at("company"), t = at("position"), g = (r, i) => i < 0 ? "" : (r[i] || "").trim();
+    const list = rows.slice(h + 1).map(r => ({ n:`${g(r, f)} ${g(r, l)}`.trim(), t:g(r, t), c:g(r, c), u:g(r, u).replace(/^https?:\/\/(www\.)?/, "") })).filter(p => p.n && p.c);
+    if (!list.length) throw new Error("empty");
+    const ok = setNet([...S.net.filter(p => p.m), ...list]); store.set("networkAt", todayISO());
+    toast(ok ? `${list.length.toLocaleString()} connections loaded` : "Loaded for now, but this browser couldn't save them"); renderAll();
+  } catch (err) {
+    toast(err.message === "missing" ? "That download has no Connections file. Ask LinkedIn for Connections." : "That isn't a LinkedIn connections file");
+  }
+}
+function peopleRows(){
+  const m = new Map(), add = (name, who, x) => { const k = coCore(name); if (!k) return; const o = m.get(k) || { name:plainCo(name), roles:[], deal:null, who:"" }; o.who = o.who || who || ""; x(o); m.set(k, o) };
+  for (const r of S.data.roles) if (!S.hidden[r.id]) add(r.company, r.who, o => o.roles.push(r));
+  for (const d of funded()) add(d.name, d.who, o => o.deal = d);
+  return [...m.values()].map(o => { const known = [...new Set([o.name, ...o.roles.map(r => r.company)].flatMap(knownAt))], L = leadersOf(o), field = o.roles.filter(r => CORE.test(r.title)).length;
+    return { ...o, known, L:o.roles.length && o.roles.every(r => r.agency) ? null : L, s:(known.length ? 1000 + useful(known[0].t) * 10 : 0) + field * 20 + (o.roles.some(r => r.boss) ? 15 : 0) + (o.deal ? 10 + SIG[signal(o.deal)][2] * 8 : 0) } })
+    .filter(o => o.known.length || (o.L && o.L.people.length)).sort((a, b) => b.s - a.s || a.name.localeCompare(b.name));
+}
+function renderPeople(){
+  const all = peopleRows(), mine = S.net.filter(p => !p.m).length, at = store.get("networkAt", "");
+  $("#netBox").innerHTML = mine
+    ? `<h2>${mine.toLocaleString()} connections loaded${at ? `, ${fmtDate(at)}` : ""}</h2><p>They stay in this browser and are never sent anywhere. Download a new file from LinkedIn every few months to keep them current.</p><div class="line"><button class="btn" id="netPick">Load a newer file</button><button class="btn" data-addwho="">Add a person</button><button class="btn quiet" id="netClear">Remove them</button></div>`
+    : `<h2>See who you already know</h2><ol><li>Open LinkedIn's <a target="_blank" rel="noopener" href="https://www.linkedin.com/mypreferences/d/download-my-data">download page</a>.</li><li>Pick the option to choose specific files, tick Connections, and request the archive.</li><li>LinkedIn emails you a link. Download the file.</li><li>Come back here and load it. The .zip works as it is.</li></ol><p>The file is read in this browser and never sent anywhere.</p><div class="line"><button class="btn primary" id="netPick">Load my connections</button><button class="btn" data-addwho="">Add a person</button></div>`;
+  $("#netPick").onclick = () => $("#netFile").click();
+  if (mine) $("#netClear").onclick = () => { setNet(S.net.filter(p => p.m)); toast("Connections removed from this browser"); renderAll() };
+  const sets = [["all", "All companies", () => true], ["known", "I know someone", o => o.known.length], ["roles", "Open roles", o => o.roles.length], ["funded", "Just funded", o => o.deal]];
+  $("#pplChips").innerHTML = sets.map(([k, l, f]) => `<button class="chip" data-f="${k}" aria-pressed="${S.pplF === k}">${l}<span class="n">${all.filter(f).length}</span></button>`).join("");
+  const q = S.pq.toLowerCase(), rows = all.filter(sets.find(x => x[0] === S.pplF)[2]).filter(o => !q || [o.name, ...o.roles.map(r => r.company), ...o.known.flatMap(p => [p.n, p.t]), ...(o.L ? o.L.people.flatMap(p => [p.n, p.t]) : [])].join(" ").toLowerCase().includes(q));
+  $("#pplList").innerHTML = rows.map(o => { const top = o.roles.slice().sort((a, b) => CORE.test(b.title) - CORE.test(a.title)), id = (top[0] || {}).id || "", b = o.roles.find(r => r.boss);
+    return `<div class="pco"><div><h2>${esc(o.name)}</h2><div class="for">${top.slice(0, 3).map(r => `<a href="#" data-role="${esc(r.id)}">${esc(r.title)}</a>`).join("")}${top.length > 3 ? `<span>and ${top.length - 3} more</span>` : ""}${o.deal ? `<a href="#funded" data-co="${esc(o.deal.id)}">Raised ${esc(money(o.deal))}, ${fmtDate(o.deal.date)}</a>` : ""}${b ? `<span>Reports to: ${esc(b.boss)}</span>` : ""}</div></div>
+      <div class="who"><div>${o.known.slice(0, q ? 40 : 5).map(p => personHTML(p, o.name, id, true)).join("")}${o.L ? o.L.people.map(p => personHTML(p, o.name, id, false)).join("") : ""}</div>${o.known.length > 5 && !q ? `<a href="#people" data-ppl="${esc(o.name)}">See all ${o.known.length} people you know here</a>` : ""}${o.L ? `<p class="note">Leaders named on <a target="_blank" rel="noopener" href="${esc(safeUrl(o.L.page))}">the company's own site</a>, checked ${fmtDate(o.L.checked)}.</p>` : ""}</div></div>` }).join("")
+    || `<div class="empty"><h3>${all.length ? "Nobody matches" : "No people yet"}</h3><p>${S.pplF === "known" && !S.net.length ? "Load your LinkedIn connections above to fill this list." : all.length ? "Clear the search or pick another filter." : "The next sweep fills this list."}</p></div>`;
 }
 
 /* ── today ── */
@@ -767,7 +939,7 @@ function nextActions(){
   for (const a of appsList()){ const d = dueOf(a); if (d && d <= plusDays(today, 1)) out.push({ s:1000 + Math.min(60, (new Date(today) - new Date(d)) / day), kind:"follow", a, d }) }
   for (const d of funded()) if (!S.apps[leadId(d)] && SIG[signal(d)][2] >= 2 && !d.roles.some(id => S.apps[id])) out.push({ s:leadScore(d) + (signal(d) === "field" ? 60 : -90), kind:"pitch", d });
   for (const r of S.data.roles) if (r.kind === "contract" && CORE.test(r.title) && !S.apps[r.id] && !S.hidden[r.id] && !JUNK_HOST.test(r.url))
-    out.push({ s:(r.fit || 0) * 2 + (r.direct ? 60 : 0) + (isNew(r) ? 40 : 0) + (r.hourly ? Math.min(r.hourly, 200) / 1.5 : 160) + (r.sector === "health" ? 30 : 0) - (isStaffing(r) ? 10 : 0) - (r.hourly && r.hourly < 70 ? 60 : 0) + (r.funded ? 40 : 0), kind:"apply", r });
+    out.push({ s:(r.fit || 0) * 2 + (r.direct ? 60 : 0) + (isNew(r) ? 40 : 0) + (r.hourly ? Math.min(r.hourly, 200) / 1.5 : 160) + (r.sector === "health" ? 30 : 0) - (isStaffing(r) ? 10 : 0) - (r.hourly && r.hourly < 70 ? 60 : 0) + (r.funded ? 40 : 0) + (knownAt(r.company).length ? 70 : 0), kind:"apply", r });
   out.sort((x, y) => y.s - x.s);
   // a mix, so one kind never crowds out the others
   const cap = { follow:3, pitch:5, apply:6 }, n = {};
@@ -900,6 +1072,7 @@ function passes(r){
   if ($("#fRate").checked && !r.hourly) return false;
   if ($("#fFund").checked && !r.funded) return false;
   if ($("#fDirect").checked && !r.direct) return false;
+  if ($("#fKnow").checked && !knownAt(r.company).length) return false;
   if ($("#fStaff").checked && !isStaffing(r)) return false;
   if ($("#fRemote").checked && !r.remote && !/remote|anywhere/i.test(r.location || "")) return false;
   if (S.q){ const q = S.q.toLowerCase(); if (!(`${r.title} ${r.company}, ${r.location}`.toLowerCase().includes(q))) return false }
@@ -940,7 +1113,7 @@ function renderRadar(){
     return `<button class="row ${r.sector}" data-id="${esc(r.id)}" aria-current="${S.cur === r.id}">
       ${rateHTML(r)}
       <span class="what"><span class="t">${esc(r.title)}</span><span class="c">${esc(r.company)}</span></span>
-      <span class="meta">${r.funded && deal(r.funded) ? '<span class="tag funded">Funded</span>' : ""}${isNew(r) ? '<span class="tag new">New</span>' : ""}${a ? '<span class="tag saved">Saved</span>' : ""}<span>${esc(shortLoc(r))}</span></span>
+      <span class="meta">${r.funded && deal(r.funded) ? '<span class="tag funded">Funded</span>' : ""}${knownAt(r.company).length ? '<span class="tag know">You know someone</span>' : ""}${isNew(r) ? '<span class="tag new">New</span>' : ""}${a ? '<span class="tag saved">Saved</span>' : ""}<span>${esc(shortLoc(r))}</span></span>
     </button>`;
   }).join("");
   if (S.cur && !all.some(r => r.id === S.cur)) S.cur = null;
@@ -985,10 +1158,10 @@ function renderDetail(){
       <button class="btn quiet" data-act="apply">Already applied</button>
       <button class="btn quiet" data-act="hide">Hide this role</button>
     </div>
+    ${whoHTML(r)}
     ${suggestHTML(r)}
     <div class="more"><h3>Look further</h3><div>
       <a class="btn small" target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?keywords=${q}">This role on LinkedIn</a>
-      <a class="btn small" target="_blank" rel="noopener" href="https://www.linkedin.com/search/results/people/?keywords=${cq}%20${encodeURIComponent(r.sector === "health" ? "biostatistics OR biometrics" : "analytics OR data science")}">Who to contact</a>
       <a class="btn small" target="_blank" rel="noopener" href="https://www.google.com/search?q=${cq}%20careers">Company careers</a>
     </div></div>
     <p class="keys"><kbd>↑</kbd> <kbd>↓</kbd> move, <kbd>Enter</kbd> open, <kbd>S</kbd> save, <kbd>A</kbd> apply, <kbd>H</kbd> hide</p>`;
@@ -1329,13 +1502,15 @@ function renderAll(){
   if (S.view === "radar") renderRadar();
   if (S.view === "funded") renderFunded();
   if (S.view === "applications") renderApps();
+  if (S.view === "people") renderPeople();
+  $("#navPeople").textContent = peopleRows().length || "";
   if (S.view === "sources") renderSources();
   if (S.view === "library") renderLibrary();
   $("#navLib").textContent = cvsList().length || "";
 }
 function route(){
   const v = (location.hash || "#command").slice(1);
-  S.view = ["command", "radar", "funded", "applications", "library", "sources"].includes(v) ? v : "command";
+  S.view = ["command", "radar", "funded", "people", "applications", "library", "sources"].includes(v) ? v : "command";
   for (const sec of $$(".view")) sec.hidden = sec.id !== "v-" + S.view;
   for (const a of $$(".nav a")) a.setAttribute("aria-current", a.dataset.v === S.view ? "page" : "false");
   if (S.view !== "applications"){ $("#drawer").classList.remove("open"); S.open = null }
@@ -1362,8 +1537,11 @@ $("#q").oninput = e => { S.q = e.target.value.trim(); renderRadar() };
 $("#sort").onchange = e => { S.sort = e.target.value; store.set("sortBy", S.sort); renderRadar() };
 $("#list").onclick = e => { const b = e.target.closest(".row"); if (b){ S.cur = b.dataset.id; renderRadar() } };
 document.addEventListener("click", e => {
-  const c = e.target.closest("[data-co],[data-lead],[data-go]"); if (!c) return;
+  const c = e.target.closest("[data-co],[data-lead],[data-go],[data-msg],[data-addwho],[data-ppl]"); if (!c) return;
   e.preventDefault();
+  if (c.dataset.msg){ openMsg(JSON.parse(c.dataset.msg)); return }
+  if (c.dataset.addwho != null){ addWho(c.dataset.addwho); return }
+  if (c.dataset.ppl){ S.pplF = "all"; S.pq = $("#pq").value = c.dataset.ppl; location.hash = "#people"; if (S.view === "people") renderPeople(); return }
   if (c.dataset.go){ const r = S.data.roles.find(x => x.id === c.dataset.go); if (r) openApply(r); return }
   if (c.dataset.lead) saveLead(deal(c.dataset.lead)); else openCo(c.dataset.co);
 });
@@ -1376,6 +1554,10 @@ $("#kpis").onclick = e => {
 $("#mainSwitch").onclick = e => { const b = e.target.closest("button"); if (b){ S.main = b.dataset.m; store.set("main", S.main); renderMain() } };
 $("#pipe").onclick = e => { const b = e.target.closest(".stage"); if (b){ S.stageF = b.dataset.stage; location.hash = "#applications" } };
 $("#fundChips").onclick = e => { const b = e.target.closest(".chip"); if (b){ S.fundF = b.dataset.f; S.co = null; renderFunded() } };
+$("#pplChips").onclick = e => { const b = e.target.closest(".chip"); if (b){ S.pplF = b.dataset.f; renderPeople() } };
+$("#pq").oninput = e => { S.pq = e.target.value.trim(); renderPeople() };
+$("#netFile").onchange = async e => { const f = e.target.files[0]; if (f) await loadNet(f); e.target.value = "" };
+$("#pplList").onclick = e => { const a = e.target.closest("[data-role]"); if (a){ e.preventDefault(); openRole(a.dataset.role) } };
 $("#fq").oninput = e => { S.fq = e.target.value.trim(); renderFunded() };
 $("#fsort").onchange = e => { S.fsort = e.target.value; renderFunded() };
 $("#fundList").onclick = e => { const a = e.target.closest("[data-role]"); if (a){ e.preventDefault(); openRole(a.dataset.role) } };
@@ -1412,7 +1594,7 @@ $("#addApp").onclick = () => {
   };
 };
 $("#exportCsv").onclick = () => { if (!appsList().length) return toast("Nothing to export yet"); csv() };
-$("#backup").onclick = () => { download(new Blob([JSON.stringify({ rotwang:1, saved:new Date().toISOString(), apps:S.apps, hidden:S.hidden, library:S.lib || undefined, portfolio:S.folio || undefined, me:store.get("me", undefined), notes:{ contract:store.get("noteContract", undefined), pitch:store.get("notePitch", undefined) } }, null, 1)], { type:"application/json" }), `rotwang-backup-${todayISO()}.json`); store.set("exported", todayISO()); renderApps() };
+$("#backup").onclick = () => { download(new Blob([JSON.stringify({ rotwang:1, saved:new Date().toISOString(), apps:S.apps, hidden:S.hidden, library:S.lib || undefined, portfolio:S.folio || undefined, me:store.get("me", undefined), network:S.net.length ? S.net : undefined, notes:{ contract:store.get("noteContract", undefined), pitch:store.get("notePitch", undefined) } }, null, 1)], { type:"application/json" }), `rotwang-backup-${todayISO()}.json`); store.set("exported", todayISO()); renderApps() };
 $("#restore").onclick = () => $("#restoreFile").click();
 $("#restoreFile").onchange = async e => {
   const file = e.target.files[0]; if (!file) return;
@@ -1422,6 +1604,7 @@ $("#restoreFile").onchange = async e => {
     Object.assign(S.hidden, j.hidden || {}); saveApps(); store.set("hidden", S.hidden);
     if (j.me && !store.get("me", {}).name) store.set("me", j.me);
     if (j.notes){ if (j.notes.contract) store.set("noteContract", j.notes.contract); if (j.notes.pitch) store.set("notePitch", j.notes.pitch) }
+    if (j.network && j.network.length > S.net.length) setNet(j.network);
     if (j.library){ S.lib = j.library; store.set("library", S.lib) }
     if (j.portfolio){ S.folio = j.portfolio; store.set("portfolio", S.folio) }
     toast(`Restored ${n} application${n === 1 ? "" : "s"}${j.library ? `, ${j.library.cvs.length} CVs` : ""}${j.portfolio ? ` and ${j.portfolio.length} portfolio entries` : ""}`); renderAll();

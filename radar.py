@@ -1086,7 +1086,7 @@ def funded_view(reg: dict, roles: list) -> list:
         any_c = read or (cs[0] if cs else {})
         # a website found only from the name is shown once a careers page confirmed it
         site = d.get("site") or (any_c.get("website") if any_c.get("careers") or read else "") or ""
-        out.append({"id": k, "ck": company_key(d["name"]), "name": d["name"], "date": d["date"], "amount": d.get("amount") or "",
+        out.append({"id": k, "who": _norm_company(d["name"]), "name": d["name"], "date": d["date"], "amount": d.get("amount") or "",
                     "usd_m": d.get("usd_m") or 0, "round": d.get("round") or "", "area": d.get("area") or "",
                     "stage": d.get("stage") or "", "source": d.get("source") or "", "source_url": d.get("source_url") or "",
                     "added": d.get("added") or "", "site": site,
@@ -1210,16 +1210,16 @@ def find_leaders(reg: dict, current: list[dict], limit: int = 0, verbose: bool =
     for r in current:
         if r.get("agency") or (r.get("sector") or "health") != "health":
             continue
-        k = company_key(r.get("company") or "")
+        k, ck = _norm_company(r.get("company") or ""), company_key(r.get("company") or "")
         core = bool(_CORE_LEAD.search(r.get("title") or "")) or r.get("contract")
         if k and r.get("company"):
-            site = (reg.get(r.get("ck") or "") or reg.get(k) or {}).get("website") or ""
+            site = (reg.get(r.get("ck") or "") or reg.get(ck) or {}).get("website") or ""
             old = want.get(k)
             want[k] = (min(old[0] if old else 9, 0 if core else 2), r["company"], (old and old[2]) or site)
     for d in load_json(FUNDED, {}).values():
-        k = company_key(d["name"])
+        k, ck = _norm_company(d["name"]), company_key(d["name"])
         old = want.get(k)
-        want[k] = (min(old[0] if old else 9, 1), d["name"], d.get("site") or (old and old[2]) or (reg.get(k) or {}).get("website") or "")
+        want[k] = (min(old[0] if old else 9, 1), d["name"], d.get("site") or (old and old[2]) or (reg.get(ck) or {}).get("website") or "")
 
     def due(k):
         e = store.get(k)
@@ -4853,8 +4853,11 @@ def write_app_data(reg: dict, current: list[dict]) -> None:
             **({"funded": r["funded"]} if r.get("funded") else {}),
             **({"boss": r["boss"]} if r.get("boss") else {}),
             **({"alt": r["alt"]} if r.get("alt") else {})})
-    shown = {company_key(x["company"]) for x in roles if not x["agency"]} | {company_key(d["name"]) for d in load_json(FUNDED, {}).values()}
-    who = {k: {"page": e.get("page") or "", "checked": e["checked"], "people": [{"n": p["n"], "t": p["t"]} for p in e["people"]]}
+    for x in roles:                                # which company's leaders go with this role
+        if not x["agency"] and (lead.get(_norm_company(x["company"])) or {}).get("people"):
+            x["who"] = _norm_company(x["company"])
+    shown = {x["who"] for x in roles if x.get("who")} | {_norm_company(d["name"]) for d in load_json(FUNDED, {}).values()}
+    who = {k: {"page": e.get("page") or "", "name": e["name"], "checked": e["checked"], "people": [{"n": p["n"], "t": p["t"]} for p in e["people"]]}
            for k, e in lead.items() if k in shown and e.get("people")}
     watched = {"health": 0, "energy": 0, "tech": 0}
     for c in reg.values():
@@ -5008,6 +5011,7 @@ def main() -> int:
     p.add_argument("--sitemap-scan", action="store_true", help="testing: count the job pages each staffing firm's sitemaps list")
     p.add_argument("--fetch", nargs="+", metavar="[POST::]URL[::BODY]", help="testing: show the start of what an address answers")
     p.add_argument("--leaders", type=int, metavar="N", help="testing: look up the leaders of N companies on the current list")
+    p.add_argument("--leaders-of", metavar="SITES", help="testing: read the leaders of these websites, comma between")
     p.add_argument("--dead-boards", action="store_true", help="testing: retire dead boards and look for the live ones")
     p.add_argument("--funded", type=int, nargs="?", const=0, metavar="N",
                    help="testing: list the companies funded in the past six months; with N, also look for "
@@ -5215,6 +5219,14 @@ def main() -> int:
                     print("   " + r.text[:2500].replace("\n", " "))
             except Exception as e:
                 print(f"== {meth} {url}: {e.__class__.__name__} {e}")
+        return 0
+    if a.leaders_of:
+        s = radar_session()
+        for site in a.leaders_of.split(","):
+            get = lambda u: careers._get(s, u)
+            print(f"  {site}: " + "; ".join(f"{u} ({len(x)} chars)" for u, x in people.pages(get, site)))
+            print("    links: " + " ".join(people.links(get, site)[1][:9]))
+            print("    " + "; ".join(f"{p['n']}, {p['t']}" for p in people.leaders(get, _ask_people, site)["people"]))
         return 0
     if a.leaders:
         cur = [dict(r, contract=r["kind"] == "contract", ck=company_key(r["company"])) for r in load_json(APP_DATA, {}).get("roles", [])]
