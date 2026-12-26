@@ -62,6 +62,19 @@ def _lines(page: str) -> str:
     return re.sub(r"\n\s*\n+", "\n", re.sub(r"[ \t\r]+", " ", t)).strip()
 
 
+_ONE_PERSON = re.compile(r"/(?:our-)?(?:team|people|leadership|management|leaders|team-members?)/[a-z][\w.]*-[\w.-]+/?$", re.I)
+
+
+def _embedded(page: str) -> str:
+    """Text a team page keeps in its scripts, for sites that draw the page in the browser."""
+    out = []
+    for js in re.findall(r"<script\b[^>]*>(.*?)</script>", page, re.S | re.I):
+        js = js.replace('\\\\"', '"').replace('\\"', '"')
+        if len(_TITLE.findall(js)) >= 3:
+            out += [x for x in re.findall(r'"([^"{}<>]{3,300})"', js) if " " in x or _TITLE.search(x)]
+    return "\n".join(htmllib.unescape(x) for x in out)[:60000]
+
+
 def links(get, site: str) -> tuple[str, list[str]]:
     """(home address, the site's own links that look like a leadership page, likeliest first)."""
     home = get(f"https://{site}/") or get(f"https://www.{site}/")
@@ -85,6 +98,18 @@ def pages(get, site: str) -> list[tuple[str, str]]:
     if not home:
         return []
     base = home.split("?")[0].rstrip("/")
+    solo = [u for u in order if _ONE_PERSON.search(u)]
+    if len(solo) >= 4:                             # a page for each person: read them as one
+        parts, order = [], [u for u in order if u not in solo]
+        for u in solo[:22]:
+            r = get(u)
+            if r is not None:
+                t = _lines(re.sub(r"<(header|nav|footer)\b.*?</\1>", " ", r.text, flags=re.S | re.I))
+                m = _TITLE.search(t)
+                if m:
+                    parts.append(t[max(0, m.start() - 300):m.start() + 250])
+        if len(parts) >= 3:
+            return [(solo[0].rsplit("/", 1)[0], "\n---\n".join(parts))]
     order = order[:4] + [f"{base}/{x}" for x in ("leadership", "team", "about/leadership", "about", "about-us", "our-team")]
     out, tried = [], set()
     for u in order:
@@ -94,6 +119,8 @@ def pages(get, site: str) -> list[tuple[str, str]]:
         r = get(u)
         if r is not None and "html" in (r.headers.get("content-type") or "html"):
             t = _lines(r.text)
+            if len(_TITLE.findall(t)) < 3:
+                t = _embedded(r.text)
             if len(_TITLE.findall(t)) >= 3 and r.url.split("?")[0] not in [x[0] for x in out]:
                 out.append((r.url.split("?")[0], t))
         if len(out) == 2:
