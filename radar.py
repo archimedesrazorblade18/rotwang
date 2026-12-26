@@ -1215,7 +1215,7 @@ def find_leaders(reg: dict, current: list[dict], limit: int = 0, verbose: bool =
         if k and r.get("company"):
             site = (reg.get(r.get("ck") or "") or reg.get(k) or {}).get("website") or ""
             old = want.get(k)
-            want[k] = (min(old[0] if old else 9, 0 if core else 2), r["company"], (old[1:] and old[2]) or site)
+            want[k] = (min(old[0] if old else 9, 0 if core else 2), r["company"], (old and old[2]) or site)
     for d in load_json(FUNDED, {}).values():
         k = company_key(d["name"])
         old = want.get(k)
