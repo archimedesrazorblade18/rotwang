@@ -2242,19 +2242,19 @@
    "checked": "2026-12-26",
    "people": [
     {
-     "n": "Dr. Craig Hopkinson",
+     "n": "Craig Hopkinson",
      "t": "Executive Vice President, Research & Development and Chief Medical Officer"
     },
     {
-     "n": "Dr. Julie Lekstrom Himes",
+     "n": "Julie Lekstrom Himes",
      "t": "Senior Vice President, Clinical Development"
     },
     {
-     "n": "Dr. Michelle Kramer",
+     "n": "Michelle Kramer",
      "t": "Chief Development Officer"
     },
     {
-     "n": "Dr. Kanchan Relwani",
+     "n": "Kanchan Relwani",
      "t": "Senior Vice President, Medical Affairs"
     }
    ]
@@ -2284,11 +2284,11 @@
    "checked": "2026-12-26",
    "people": [
     {
-     "n": "KEVIN FITZGERALD",
+     "n": "Kevin Fitzgerald",
      "t": "Chief Scientific Officer"
     },
     {
-     "n": "PUSHKAL GARG",
+     "n": "Pushkal Garg",
      "t": "Chief Research and Development Officer"
     }
    ]
@@ -2656,15 +2656,15 @@
    "checked": "2026-12-26",
    "people": [
     {
-     "n": "Dr. Ute Berger",
+     "n": "Ute Berger",
      "t": "Chief Medical Officer and President, Development Solutions"
     },
     {
-     "n": "Mr. Barry Balfe",
+     "n": "Barry Balfe",
      "t": "Chief Executive Officer"
     },
     {
-     "n": "Dr. Gareth Milborrow",
+     "n": "Gareth Milborrow",
      "t": "President, Pharma Solutions"
     }
    ]
@@ -2681,10 +2681,6 @@
     {
      "n": "Carsten Reinhardt",
      "t": "Chief Development Officer"
-    },
-    {
-     "n": "Andrea Mayer-Mokler",
-     "t": "responsible for Clinical Development and Clinical Operations in Europe"
     }
    ]
   },
@@ -2859,8 +2855,46 @@
    "checked": "2026-12-26",
    "people": [
     {
-     "n": "Dr. David Sontag",
+     "n": "David Sontag",
      "t": "Co-founder and CEO"
+    }
+   ]
+  },
+  "legendbiotech": {
+   "page": "https://legendbiotech.com/leadership/",
+   "name": "Legend Biotech",
+   "checked": "2026-12-26",
+   "people": [
+    {
+     "n": "Tayo Fasan",
+     "t": "Senior Vice President, Head of U.S. Clinical Development"
+    },
+    {
+     "n": "Dong Geng",
+     "t": "Senior Vice President, Global Early Drug Development and Preclinical Development"
+    },
+    {
+     "n": "Yinrui Jiang",
+     "t": "Senior Vice President, China Clinical Development"
+    },
+    {
+     "n": "Josh Schwartz",
+     "t": "Senior Vice President, Medical Affairs"
+    }
+   ]
+  },
+  "leonabio": {
+   "page": "https://leonabio.com/about/",
+   "name": "LeonaBio",
+   "checked": "2026-12-26",
+   "people": [
+    {
+     "n": "Javier San Martin",
+     "t": "Chief Medical Officer"
+    },
+    {
+     "n": "Kevin Church",
+     "t": "Chief Scientific Officer"
     }
    ]
   },
@@ -3105,7 +3139,7 @@
    "checked": "2026-12-26",
    "people": [
     {
-     "n": "Eng. Lucy A Crespo",
+     "n": "Lucy A Crespo",
      "t": "Chief Executive Officer (CEO)"
     }
    ]
@@ -3220,6 +3254,17 @@
     {
      "n": "Josh Fohey",
      "t": "Chief Operating Officer"
+    }
+   ]
+  },
+  "sthenostechnologies": {
+   "page": "https://sthenostechnologies.com/about-us/",
+   "name": "Sthenos Technologies",
+   "checked": "2026-12-26",
+   "people": [
+    {
+     "n": "Saliha Ghaffar",
+     "t": "Chief Executive Officer, PMP"
     }
    ]
   },
@@ -3398,6 +3443,29 @@
     {
      "n": "Scott Moorefield",
      "t": "COO & CBO"
+    }
+   ]
+  },
+  "anacondabiomed": {
+   "page": "https://anaconda.bio/team/",
+   "name": "Anaconda Biomed",
+   "checked": "2026-12-26",
+   "people": [
+    {
+     "n": "Hendrik Lambert",
+     "t": "CMO"
+    },
+    {
+     "n": "Tina Cordaro",
+     "t": "VP, Clinical Affairs"
+    },
+    {
+     "n": "Jimena Santamaria",
+     "t": "VP, Science and Medical Affairs"
+    },
+    {
+     "n": "Iñaki Galve",
+     "t": "R&D Director"
     }
    ]
   },
@@ -3581,19 +3649,19 @@
    "checked": "2026-12-26",
    "people": [
     {
-     "n": "MITCH FRANKEL",
+     "n": "Mitch Frankel",
      "t": "Director of Data Science & Algorithms"
     },
     {
-     "n": "MARK FORAN",
+     "n": "Mark Foran",
      "t": "VP of Medical Affairs"
     },
     {
-     "n": "CHRIS PHILLIPS",
+     "n": "Chris Phillips",
      "t": "VP of Regulatory and Quality"
     },
     {
-     "n": "MATT PARROTT",
+     "n": "Matt Parrott",
      "t": "VP of R&D and Manufacturing"
     }
    ]
@@ -3753,10 +3821,6 @@
     {
      "n": "Rawley Rearick II",
      "t": "VP of Operations, Quality, & Regulatory"
-    },
-    {
-     "n": "Jordan Word",
-     "t": "Senior R&D Manager"
     }
    ]
   },
@@ -3894,7 +3958,7 @@
    "checked": "2026-12-26",
    "people": [
     {
-     "n": "CYNTHIA YANG",
+     "n": "Cynthia Yang",
      "t": "VP of Clinical Affairs"
     },
     {
@@ -3902,7 +3966,7 @@
      "t": "CEO"
     },
     {
-     "n": "HEATHER HARRIES",
+     "n": "Heather Harries",
      "t": "COO"
     }
    ]
@@ -3913,7 +3977,7 @@
    "checked": "2026-12-26",
    "people": [
     {
-     "n": "EVAN ZAHN",
+     "n": "Evan Zahn",
      "t": "CHIEF MEDICAL OFFICER"
     },
     {
@@ -4007,20 +4071,8 @@
    "checked": "2026-12-26",
    "people": [
     {
-     "n": "Ram Tuvi",
-     "t": "Staff Data Scientist"
-    },
-    {
      "n": "Rose Sabba Weinstein",
      "t": "VP of Clinical Affairs"
-    },
-    {
-     "n": "Tamar Panin",
-     "t": "Senior Clinical Research Associate"
-    },
-    {
-     "n": "Sabina Alisic",
-     "t": "Senior Clinical Research Associate"
     }
    ]
   },
@@ -4178,10 +4230,6 @@
     {
      "n": "Earvin Liang",
      "t": "Vice President of Clinical Development"
-    },
-    {
-     "n": "Patrick Kesslak",
-     "t": "Senior Research Fellow, Clinical Development & Medical Affairs"
     }
    ]
   },
@@ -4432,7 +4480,7 @@
    "checked": "2026-12-26",
    "people": [
     {
-     "n": "Dr. Les Busby",
+     "n": "Les Busby",
      "t": "Chief Medical Officer, The US Oncology Network"
     },
     {
@@ -4631,7 +4679,7 @@
    "checked": "2026-12-26",
    "people": [
     {
-     "n": "YARIV HOUVRAS",
+     "n": "Yariv Houvras",
      "t": "Chief Medical Officer"
     },
     {
@@ -4748,7 +4796,7 @@
    "source": "Greenhouse",
    "why": "VP leading HEOR, RWE and advanced analytics evidence generation.",
    "seniority": "vp_head",
-   "boss": "SVP, Head of Medical Affairs, will serve",
+   "boss": "SVP, Head of Medical Affairs",
    "who": "alnylam"
   },
   {
@@ -5273,7 +5321,8 @@
    "alt": [
     "legend biotech us|biostatistician contractor",
     "legend biotech|remote biostatistician contractor"
-   ]
+   ],
+   "who": "legendbiotech"
   },
   {
    "id": "legend biotech|senior director biostatistics and statistical programming",
@@ -5297,7 +5346,8 @@
    "seniority": "senior_director",
    "alt": [
     "legend biotech inc|senior director biostatistics and statistical programming"
-   ]
+   ],
+   "who": "legendbiotech"
   },
   {
    "id": "ligand pharmaceuticals|director information systems ai data",
@@ -6040,7 +6090,8 @@
    "direct": true,
    "source": "BambooHR",
    "why": "",
-   "seniority": ""
+   "seniority": "",
+   "who": "leonabio"
   },
   {
    "id": "meiragtx|associate director director statistical programming",
@@ -6241,7 +6292,6 @@
    "source": "Greenhouse",
    "why": "Director leading epidemiology and real-world data evidence generation",
    "seniority": "director",
-   "boss": "Senior leader within the Global Epidemiology amp",
    "who": "revolutionmedicines"
   },
   {
@@ -6309,7 +6359,7 @@
    "source": "Greenhouse",
    "why": "Director generating real-world evidence and HEOR analytics for lung assets",
    "seniority": "director",
-   "boss": "Executive Director of HEOR/RWE Lung, the Director, HEOR/RWE Lung will",
+   "boss": "Executive Director of HEOR/RWE Lung",
    "who": "revolutionmedicines"
   },
   {
@@ -6332,7 +6382,7 @@
    "source": "Greenhouse",
    "why": "Director-level market access analytics leader for payer and reimbursement data",
    "seniority": "director",
-   "boss": "Vice President, US Analytics amp",
+   "boss": "Vice President, US Analytics",
    "who": "revolutionmedicines"
   },
   {
@@ -6355,7 +6405,7 @@
    "source": "Greenhouse",
    "why": "Director-level GI portfolio analytics lead including forecasting-adjacent insights",
    "seniority": "director",
-   "boss": "Senior Director, GI Analytics amp",
+   "boss": "Senior Director, GI Analytics",
    "who": "revolutionmedicines"
   },
   {
@@ -6378,7 +6428,7 @@
    "source": "Greenhouse",
    "why": "Executive director leading global data and analytics capabilities; director-plus analytics",
    "seniority": "senior_director",
-   "boss": "Vice President, Global Analytics amp",
+   "boss": "Vice President, Global Analytics",
    "who": "revolutionmedicines"
   },
   {
@@ -6401,7 +6451,7 @@
    "source": "Greenhouse",
    "why": "Executive director leading global forecasting function; director-plus forecasting",
    "seniority": "senior_director",
-   "boss": "Vice President, Global Analytics amp",
+   "boss": "Vice President, Global Analytics",
    "who": "revolutionmedicines"
   },
   {
@@ -6447,7 +6497,7 @@
    "source": "Greenhouse",
    "why": "Executive director leading US portfolio analytics; director-plus analytics leadership",
    "seniority": "senior_director",
-   "boss": "Vice President, US Analytics amp",
+   "boss": "Vice President, US Analytics",
    "who": "revolutionmedicines"
   },
   {
@@ -8004,7 +8054,7 @@
    "source": "Ashby",
    "why": "Founding AI engineer building AI operating system; pay at $200K+",
    "seniority": "individual",
-   "boss": "Ravi Sheth, our co-founder and CSO"
+   "boss": "co-founder and CSO"
   },
   {
    "id": "icon clinical research|principal statistical programmer",
@@ -8417,7 +8467,7 @@
    "source": "Haley job board",
    "why": "Leads trial statistics and owns SAPs for registration programs",
    "seniority": "associate_director",
-   "boss": "Director Biostatistics and serves"
+   "boss": "Director Biostatistics"
   },
   {
    "id": "penfield search partners|associate director late phase research biostatistics",
@@ -8663,7 +8713,7 @@
    "source": "Greenhouse",
    "why": "Senior director of project valuation modeling and analytics for solar and storage.",
    "seniority": "senior_director",
-   "boss": "Executive Vice President, Capital Markets amp"
+   "boss": "Executive Vice President, Capital Markets"
   },
   {
    "id": "leap|head of data science analytics",
@@ -8685,7 +8735,7 @@
    "source": "Ashby",
    "why": "Head of data science and analytics at specialty pharmacy, $200K+",
    "seniority": "vp_head",
-   "boss": "Leap’s President and co-founder"
+   "boss": "President and co-founder"
   },
   {
    "id": "energyhub|director ai enablement",
@@ -9196,7 +9246,7 @@
    "source": "Greenhouse",
    "why": "Senior data scientist for new storefront; pay top exceeds $200k",
    "seniority": "individual",
-   "boss": "Director, Data Science /p p strong Work Location",
+   "boss": "Director, Data Science",
    "who": "oscarhealth"
   },
   {
@@ -9264,7 +9314,7 @@
    "source": "Greenhouse",
    "why": "Senior risk adjustment data scientist; pay top exceeds $200k",
    "seniority": "individual",
-   "boss": "Senior Manager, Data Science on the Risk Adjustment team",
+   "boss": "Senior Manager, Data Science",
    "who": "oscarhealth"
   },
   {
@@ -9716,7 +9766,8 @@
    "direct": false,
    "source": "Google Jobs (Talents By Vaia)",
    "why": "Remote contract biostatistician for cell therapy trial analyses",
-   "seniority": "individual"
+   "seniority": "individual",
+   "who": "legendbiotech"
   },
   {
    "id": "clinchoice|principal biostatistician consultant remote late phase clinical trial experience in any therapeu",
@@ -11410,7 +11461,8 @@
    "direct": false,
    "source": "ASA Career Connect",
    "why": "Contract survey coding and data analysis for state health program",
-   "seniority": "individual"
+   "seniority": "individual",
+   "who": "sthenostechnologies"
   },
   {
    "id": "hexacorp|energy financial modelling power analytics analyst",
@@ -13388,7 +13440,7 @@
    "source": "Adzuna",
    "why": "Fixed-term biostatistician role in Puerto Rico; pay only estimated",
    "seniority": "individual",
-   "boss": "Division Manager Location / Hours",
+   "boss": "Division Manager",
    "who": "puertoricosciencetechnologyresearchtrust"
   },
   {
