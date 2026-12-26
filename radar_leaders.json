@@ -130,22 +130,22 @@
   "page": "https://www.alkermes.com/about-us/leadership",
   "people": [
    {
-    "n": "Dr. Craig Hopkinson",
+    "n": "Craig Hopkinson",
     "t": "Executive Vice President, Research & Development and Chief Medical Officer",
     "r": 2
    },
    {
-    "n": "Dr. Julie Lekstrom Himes",
+    "n": "Julie Lekstrom Himes",
     "t": "Senior Vice President, Clinical Development",
     "r": 3
    },
    {
-    "n": "Dr. Michelle Kramer",
+    "n": "Michelle Kramer",
     "t": "Chief Development Officer",
     "r": 3
    },
    {
-    "n": "Dr. Kanchan Relwani",
+    "n": "Kanchan Relwani",
     "t": "Senior Vice President, Medical Affairs",
     "r": 4
    }
@@ -181,12 +181,12 @@
   "page": "https://www.alnylam.com/about-alnylam/alnylam-leadership",
   "people": [
    {
-    "n": "KEVIN FITZGERALD",
+    "n": "Kevin Fitzgerald",
     "t": "Chief Scientific Officer",
     "r": 5
    },
    {
-    "n": "PUSHKAL GARG",
+    "n": "Pushkal Garg",
     "t": "Chief Research and Development Officer",
     "r": 5
    }
@@ -817,17 +817,17 @@
   "page": "https://www.iconplc.com/about/leadership",
   "people": [
    {
-    "n": "Dr. Ute Berger",
+    "n": "Ute Berger",
     "t": "Chief Medical Officer and President, Development Solutions",
     "r": 2
    },
    {
-    "n": "Mr. Barry Balfe",
+    "n": "Barry Balfe",
     "t": "Chief Executive Officer",
     "r": 6
    },
    {
-    "n": "Dr. Gareth Milborrow",
+    "n": "Gareth Milborrow",
     "t": "President, Pharma Solutions",
     "r": 6
    }
@@ -847,11 +847,6 @@
    {
     "n": "Carsten Reinhardt",
     "t": "Chief Development Officer",
-    "r": 3
-   },
-   {
-    "n": "Andrea Mayer-Mokler",
-    "t": "responsible for Clinical Development and Clinical Operations in Europe",
     "r": 3
    }
   ],
@@ -1101,7 +1096,7 @@
   "page": "https://www.layerhealth.com/press-and-articles/white-plains-hospital-teams-with-layer-health-to-streamline-clinical-registry-reporting",
   "people": [
    {
-    "n": "Dr. David Sontag",
+    "n": "David Sontag",
     "t": "Co-founder and CEO",
     "r": 6
    }
@@ -1118,15 +1113,47 @@
  "legendbiotech": {
   "name": "Legend Biotech",
   "checked": "2026-12-26",
-  "page": "",
-  "people": [],
+  "page": "https://legendbiotech.com/leadership/",
+  "people": [
+   {
+    "n": "Tayo Fasan",
+    "t": "Senior Vice President, Head of U.S. Clinical Development",
+    "r": 3
+   },
+   {
+    "n": "Dong Geng",
+    "t": "Senior Vice President, Global Early Drug Development and Preclinical Development",
+    "r": 3
+   },
+   {
+    "n": "Yinrui Jiang",
+    "t": "Senior Vice President, China Clinical Development",
+    "r": 3
+   },
+   {
+    "n": "Josh Schwartz",
+    "t": "Senior Vice President, Medical Affairs",
+    "r": 4
+   }
+  ],
   "site": "legendbiotech.com"
  },
  "leonabio": {
   "name": "LeonaBio",
   "checked": "2026-12-26",
-  "page": "",
-  "people": [],
+  "page": "https://leonabio.com/about/",
+  "people": [
+   {
+    "n": "Javier San Martin",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Kevin Church",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   }
+  ],
   "site": "leonabio.com"
  },
  "lorventechnologies": {
@@ -1505,7 +1532,7 @@
   "page": "https://prsciencetrust.org/team/",
   "people": [
    {
-    "n": "Eng. Lucy A Crespo",
+    "n": "Lucy A Crespo",
     "t": "Chief Executive Officer (CEO)",
     "r": 6
    }
@@ -1703,8 +1730,14 @@
  "sthenostechnologies": {
   "name": "Sthenos Technologies",
   "checked": "2026-12-26",
-  "page": "",
-  "people": [],
+  "page": "https://sthenostechnologies.com/about-us/",
+  "people": [
+   {
+    "n": "Saliha Ghaffar",
+    "t": "Chief Executive Officer, PMP",
+    "r": 6
+   }
+  ],
   "site": "sthenostechnologies.com"
  },
  "sti": {
@@ -2056,8 +2089,29 @@
  "anacondabiomed": {
   "name": "Anaconda Biomed",
   "checked": "2026-12-26",
-  "page": "",
-  "people": [],
+  "page": "https://anaconda.bio/team/",
+  "people": [
+   {
+    "n": "Hendrik Lambert",
+    "t": "CMO",
+    "r": 2
+   },
+   {
+    "n": "Tina Cordaro",
+    "t": "VP, Clinical Affairs",
+    "r": 3
+   },
+   {
+    "n": "Jimena Santamaria",
+    "t": "VP, Science and Medical Affairs",
+    "r": 4
+   },
+   {
+    "n": "Iñaki Galve",
+    "t": "R&D Director",
+    "r": 5
+   }
+  ],
   "site": "anaconda.bio"
  },
  "apricityrobotics": {
@@ -2297,22 +2351,22 @@
   "page": "https://www.epitel.com/about-epitel",
   "people": [
    {
-    "n": "MITCH FRANKEL",
+    "n": "Mitch Frankel",
     "t": "Director of Data Science & Algorithms",
     "r": 1
    },
    {
-    "n": "MARK FORAN",
+    "n": "Mark Foran",
     "t": "VP of Medical Affairs",
     "r": 4
    },
    {
-    "n": "CHRIS PHILLIPS",
+    "n": "Chris Phillips",
     "t": "VP of Regulatory and Quality",
     "r": 5
    },
    {
-    "n": "MATT PARROTT",
+    "n": "Matt Parrott",
     "t": "VP of R&D and Manufacturing",
     "r": 5
    }
@@ -2526,11 +2580,6 @@
     "n": "Rawley Rearick II",
     "t": "VP of Operations, Quality, & Regulatory",
     "r": 5
-   },
-   {
-    "n": "Jordan Word",
-    "t": "Senior R&D Manager",
-    "r": 5
    }
   ],
   "site": "luminoah.com"
@@ -2709,7 +2758,7 @@
   "page": "https://rapidpulsemed.com/team",
   "people": [
    {
-    "n": "CYNTHIA YANG",
+    "n": "Cynthia Yang",
     "t": "VP of Clinical Affairs",
     "r": 3
    },
@@ -2719,7 +2768,7 @@
     "r": 6
    },
    {
-    "n": "HEATHER HARRIES",
+    "n": "Heather Harries",
     "t": "COO",
     "r": 6
    }
@@ -2739,7 +2788,7 @@
   "page": "https://www.renatamedical.com/about",
   "people": [
    {
-    "n": "EVAN ZAHN",
+    "n": "Evan Zahn",
     "t": "CHIEF MEDICAL OFFICER",
     "r": 2
    },
@@ -2893,23 +2942,8 @@
   "page": "https://www.stimcardio.com/about-us",
   "people": [
    {
-    "n": "Ram Tuvi",
-    "t": "Staff Data Scientist",
-    "r": 1
-   },
-   {
     "n": "Rose Sabba Weinstein",
     "t": "VP of Clinical Affairs",
-    "r": 3
-   },
-   {
-    "n": "Tamar Panin",
-    "t": "Senior Clinical Research Associate",
-    "r": 3
-   },
-   {
-    "n": "Sabina Alisic",
-    "t": "Senior Clinical Research Associate",
     "r": 3
    }
   ],
@@ -3133,11 +3167,6 @@
    {
     "n": "Earvin Liang",
     "t": "Vice President of Clinical Development",
-    "r": 3
-   },
-   {
-    "n": "Patrick Kesslak",
-    "t": "Senior Research Fellow, Clinical Development & Medical Affairs",
     "r": 3
    }
   ],
@@ -3494,7 +3523,7 @@
   "page": "https://www.ontada.com/company/leadership-team/",
   "people": [
    {
-    "n": "Dr. Les Busby",
+    "n": "Les Busby",
     "t": "Chief Medical Officer, The US Oncology Network",
     "r": 2
    },
@@ -3782,7 +3811,7 @@
   "page": "https://xiliotx.com/our-team",
   "people": [
    {
-    "n": "YARIV HOUVRAS",
+    "n": "Yariv Houvras",
     "t": "Chief Medical Officer",
     "r": 2
    },
