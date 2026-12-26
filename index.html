@@ -846,7 +846,7 @@ function whoHTML(r){
 }
 function openMsg(m){
   const r = S.data.roles.find(x => x.id === m.r), me = store.get("me", {}), dlg = $("#msgDlg"), hi = m.n.replace(/^(dr|prof)\.?\s+/i, "").split(" ")[0];
-  const about = r ? (r.kind === "pitch" ? `I saw that ${m.c} is hiring for ${cleanTitle(r.title)}` : `I saw the ${cleanTitle(r.title)} contract at ${m.c}`) : `I've been following ${m.c}'s progress`;
+  const about = r ? (r.kind === "pitch" ? `I saw that ${m.c} is hiring for ${cleanTitle(r.title)}` : `I saw the ${cleanTitle(r.title)} role at ${m.c}`) : funded().some(d => coCore(d.name) === coCore(m.c)) ? `I saw that ${m.c} recently raised a new round` : `I'm writing about statistics support at ${m.c}`;
   const text = m.k
     ? `Hi ${hi},\n\nI hope you're well. ${about}, and it fits the consulting biostatistics work I do. Could you point me to the right person on the biometrics or clinical team, or introduce us?\n\nThank you,\n${me.name || ""}`
     : `Hello ${hi},\n\n${about}. I'm a consulting biostatistician and I work with biotech, pharma and device companies on trial design, analysis and regulatory submissions. ${r && r.kind !== "pitch" ? "I'd like to be considered for it." : "I could cover the statistics on contract when you need it."} Would a short call next week be useful?\n\nThank you,\n${me.name || ""}`;
@@ -1113,7 +1113,7 @@ function renderRadar(){
     return `<button class="row ${r.sector}" data-id="${esc(r.id)}" aria-current="${S.cur === r.id}">
       ${rateHTML(r)}
       <span class="what"><span class="t">${esc(r.title)}</span><span class="c">${esc(r.company)}</span></span>
-      <span class="meta">${r.funded && deal(r.funded) ? '<span class="tag funded">Funded</span>' : ""}${knownAt(r.company).length ? '<span class="tag know">You know someone</span>' : ""}${isNew(r) ? '<span class="tag new">New</span>' : ""}${a ? '<span class="tag saved">Saved</span>' : ""}<span>${esc(shortLoc(r))}</span></span>
+      <span class="meta">${r.funded && deal(r.funded) ? '<span class="tag funded">Funded</span>' : ""}${knownAt(r.company).length ? '<span class="tag know" title="You know someone there">Contact</span>' : ""}${isNew(r) ? '<span class="tag new">New</span>' : ""}${a ? '<span class="tag saved">Saved</span>' : ""}<span>${esc(shortLoc(r))}</span></span>
     </button>`;
   }).join("");
   if (S.cur && !all.some(r => r.id === S.cur)) S.cur = null;
