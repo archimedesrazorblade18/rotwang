@@ -23,10 +23,20 @@ _BOSS_END = re.compile(r"\s+(?:and\s+(?:will|is|be|work|serve|collaborat|partner
                        r"(?:based|located)|for\s+(?:the|this)\s+(?:role|position))\b.*$", re.I)
 
 
+def tidy_boss(t: str) -> str:
+    t = re.sub(r"(?:\s*/p\b|\s+p\s+strong\b|\s+(?:division\s+)?location\s*/|\s+hours\b).*$", "", re.sub(r"\s+", " ", t), flags=re.I)
+    t = re.sub(r",?\s+(?:and\s+)?(?:will|serves?|is|the\s+(?:director|successful))\b.*$", "", _BOSS_END.sub("", t), flags=re.I)
+    t = re.split(r"\s+on the\s+|\bsenior leader\b", t, flags=re.I)[0]
+    if re.search(r"^[A-Z]\w+['’]s\s|\bour\b", t):       # a person or "Acme's President", not a title
+        t = re.sub(r"^.*?(?:['’]s|\bour)\s+", "", t)
+    return re.sub(r"\s*(?:&|\bamp|\band)$", "", t.strip(" ,-–/")).strip(" ,-–/")
+
+
 def boss(body: str) -> str:
     """'Vice President, Biometrics' from 'you will report directly to the Vice President, Biometrics and...'."""
-    for m in _BOSS.finditer(body or ""):
-        t = _BOSS_END.sub("", re.sub(r"\s+", " ", m.group(1))).strip(" ,-–")
+    body = re.sub(r"\bU\.\s?S\.?(?=[\s,])", "US", re.sub(r"\s*(?:&amp;|\bamp\b;?)\s*", " & ", re.sub(r"</?(?:p|br|li|ul|div|strong|span)\b[^>]*>", "\n", body or "")))
+    for m in _BOSS.finditer(body):
+        t = tidy_boss(m.group(1))
         if re.search(rf"\b{_RANK}\b", t, re.I) and 1 < len(t.split()) + ("CMO" in t or "CEO" in t) and len(t) <= 80:
             return t[0].upper() + t[1:]
     return ""
@@ -50,6 +60,8 @@ RANKS = [
 
 
 def rank(title: str) -> int:
+    if not re.search(r"chief|president|\b[se]?vp\b|\bhead\b|director|officer|founder|\bc[emso]o\b|\bcmo\b", title, re.I):
+        return 0
     if re.search(r"\bboard\b|advis|investor|venture|former", title, re.I):
         return 0
     return next((n for n, rx in RANKS if rx.search(title)), 0)
@@ -156,11 +168,15 @@ def check(found, text: str) -> list[dict]:
         short = re.split(r",", name)[0].strip()
         if not (2 <= len(short.split()) <= 5 and 3 <= len(title) <= 130) or short.lower() in seen or not rank(title):
             continue
+        if short.isupper():
+            shown = " ".join(w.title() if len(w) > 2 else w for w in short.split())
+        else:
+            shown = re.sub(r"^(?:dr|mr|ms|mrs|prof)\.?\s+", "", short, flags=re.I)
         near = any(title.lower()[:28] in flat[max(0, m.start() - 220):m.end() + 260].lower()
                    for m in re.finditer(re.escape(short), flat))
         if near:
             seen.add(short.lower())
-            out.append({"n": short, "t": title, "r": rank(title)})
+            out.append({"n": shown, "t": title, "r": rank(title)})
     return sorted(out, key=lambda p: p["r"])
 
 

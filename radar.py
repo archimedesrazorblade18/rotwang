@@ -1178,7 +1178,7 @@ def retire_dead_boards(reg: dict) -> int:
 
 # ── People ───────────────────────────────────────────────────────────────────
 LEADERS_MIN = int(os.getenv("RADAR_LEADERS_MIN", "12"))      # minutes per run; the rest waits a week
-LEADERS_FRESH, LEADERS_RETRY = 60, 28                        # days before looking again: found, not found
+LEADERS_FRESH, LEADERS_RETRY = 60, 6                        # days before looking again: found, not found
 
 
 def _ask_people(system: str, text: str):
@@ -4856,6 +4856,7 @@ def write_app_data(reg: dict, current: list[dict]) -> None:
     for x in roles:                                # which company's leaders go with this role
         if not x["agency"] and (lead.get(_norm_company(x["company"])) or {}).get("people"):
             x["who"] = _norm_company(x["company"])
+    roles = [x for x in roles if x["direct"] or x["posted"] or _age(x["first_seen"]) <= 60]   # undated copies age out
     shown = {x["who"] for x in roles if x.get("who")} | {_norm_company(d["name"]) for d in load_json(FUNDED, {}).values()}
     who = {k: {"page": e.get("page") or "", "name": e["name"], "checked": e["checked"], "people": [{"n": p["n"], "t": p["t"]} for p in e["people"]]}
            for k, e in lead.items() if k in shown and e.get("people")}
@@ -5012,6 +5013,7 @@ def main() -> int:
     p.add_argument("--fetch", nargs="+", metavar="[POST::]URL[::BODY]", help="testing: show the start of what an address answers")
     p.add_argument("--leaders", type=int, metavar="N", help="testing: look up the leaders of N companies on the current list")
     p.add_argument("--leaders-of", metavar="SITES", help="testing: read the leaders of these websites, comma between")
+    p.add_argument("--leaders-again", action="store_true", help="testing: retry companies whose leaders weren't found")
     p.add_argument("--dead-boards", action="store_true", help="testing: retire dead boards and look for the live ones")
     p.add_argument("--funded", type=int, nargs="?", const=0, metavar="N",
                    help="testing: list the companies funded in the past six months; with N, also look for "
@@ -5227,6 +5229,15 @@ def main() -> int:
             print(f"  {site}: " + "; ".join(f"{u} ({len(x)} chars)" for u, x in people.pages(get, site)))
             print("    links: " + " ".join(people.links(get, site)[1][:9]))
             print("    " + "; ".join(f"{p['n']}, {p['t']}" for p in people.leaders(get, _ask_people, site)["people"]))
+        return 0
+    if a.leaders_again:                              # the ones that came back empty, printed for a hand check
+        store = load_json(LEADERS, {})
+        empty = [(k, e) for k, e in store.items() if not e.get("people") and e.get("site")]
+        s = radar_session()
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            for (k, e), got in zip(empty, ex.map(lambda x: people.leaders(lambda u: careers._get(s, u, timeout=25), _ask_people, x[1]["site"]), empty)):
+                if got["people"]:
+                    print("LEADER " + json.dumps({"k": k, **got}))
         return 0
     if a.leaders:
         cur = [dict(r, contract=r["kind"] == "contract", ck=company_key(r["company"])) for r in load_json(APP_DATA, {}).get("roles", [])]

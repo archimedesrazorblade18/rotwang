@@ -673,7 +673,7 @@ def task_board(s, entry, fresh):
             if not wanted(j.get("title", "")):
                 continue
             body = clean(j.get("content"))
-            loc = (j.get("location") or {}).get("name", "")
+            loc = ((j.get("location") or {}).get("name") or "")
             out.append(Role(title=j.get("title", ""), company=name, location=loc,
                             contract=is_contract(j.get("title", ""), "", body),
                             remote="remote" in loc.lower(), source=f"{name} · Greenhouse",
