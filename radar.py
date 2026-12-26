@@ -60,6 +60,7 @@ with contextlib.redirect_stdout(io.StringIO()):
     import rotwang as rw          # board readers, the rwd gate, scoring
 import careers                    # careers pages: website -> careers system -> roles
 import funding                    # who just raised money
+import people                     # who a job reports to, and who leads the company
 
 # ── files ────────────────────────────────────────────────────────────────────
 COMPANIES = HERE / "radar_companies.json"   # the universe + each company's board
@@ -71,6 +72,7 @@ GOOGLE_SAVE = HERE / "radar_google.json"     # the last Google Jobs results, reu
 LOG       = HERE / "radar_log.txt"          # every run and every error, readable from Drive
 APP_DATA  = HERE / "data.json"              # what the installed app reads
 FUNDED    = HERE / "radar_funded.json"      # companies that raised money in the past six months
+LEADERS   = HERE / "radar_leaders.json"     # senior leaders, from companies' own leadership pages
 META      = HERE / "radar_meta.json"        # when the universe was last rebuilt
 
 # ── knobs ────────────────────────────────────────────────────────────────────
@@ -701,7 +703,7 @@ def find_board(s, name: str):
                 continue
             n = len(d) if isinstance(d, list) else (
                 len(d.get("jobs") or d.get("content") or d.get("offers") or []) if isinstance(d, dict) else 0)
-            if n:
+            if n and f"{ats}|{token.lower()}" not in DEAD_BOARDS:
                 return {"ats": ats, "name": name, "token": token, "open": n}, limited
     return None, limited
 
@@ -1084,7 +1086,7 @@ def funded_view(reg: dict, roles: list) -> list:
         any_c = read or (cs[0] if cs else {})
         # a website found only from the name is shown once a careers page confirmed it
         site = d.get("site") or (any_c.get("website") if any_c.get("careers") or read else "") or ""
-        out.append({"id": k, "name": d["name"], "date": d["date"], "amount": d.get("amount") or "",
+        out.append({"id": k, "who": _norm_company(d["name"]), "name": d["name"], "date": d["date"], "amount": d.get("amount") or "",
                     "usd_m": d.get("usd_m") or 0, "round": d.get("round") or "", "area": d.get("area") or "",
                     "stage": d.get("stage") or "", "source": d.get("source") or "", "source_url": d.get("source_url") or "",
                     "added": d.get("added") or "", "site": site,
@@ -1113,6 +1115,219 @@ def clinical_titles(roles) -> list[str]:
             seen.append(t)
     seen.sort(key=lambda t: 0 if re.search(r"biostat|statistic|biometric|clinical data|data manage", t, re.I) else 1)
     return seen[:6]
+
+
+# ── Dead boards ──────────────────────────────────────────────────────────────
+# A company that changes hiring systems often leaves its old board online with a
+# few forgotten jobs. It answers, so it counted as read (Legend Biotech: five
+# jobs from 2019, while 94 were open elsewhere). Nothing newer than this means
+# the board is dead, and the company goes back in the queue to be found again.
+DEAD_DAYS = 300
+DEAD_BOARDS: set[str] = set()
+
+
+def posted_iso(v, today: str = "") -> str:
+    """'2026-12-03…', '6 days ago', '30+ days ago' or 'yesterday' as a date, else ''."""
+    v = str(v or "").strip().lower()
+    m = re.match(r"(20\d\d-\d\d-\d\d)", v)
+    if m:
+        return m[1]
+    base = datetime.strptime(today or TODAY, "%Y-%m-%d")
+    if v in ("today", "just posted") or re.search(r"\b(hour|minute)s? ago", v):
+        return base.strftime("%Y-%m-%d")
+    if "yesterday" in v:
+        return (base - timedelta(days=1)).strftime("%Y-%m-%d")
+    m = re.search(r"(\d+)\+?\s*(day|week|month|year)s? ago", v)
+    if m:
+        return (base - timedelta(days=int(m[1]) * {"day": 1, "week": 7, "month": 30, "year": 365}[m[2]])).strftime("%Y-%m-%d")
+    return ""
+
+
+def _age(iso: str) -> int:
+    return (datetime.strptime(TODAY, "%Y-%m-%d") - datetime.strptime(iso, "%Y-%m-%d")).days
+
+
+def board_is_dead(roles) -> bool:
+    """Every job on it carries a date, and the newest is old."""
+    ds = [posted_iso(getattr(r, "posted", "")) for r in roles]
+    return bool(ds) and all(ds) and _age(max(ds)) > DEAD_DAYS
+
+
+def _bury(c: dict) -> None:
+    c["dead_board"] = _board_id(c)
+    c["dead_since"] = TODAY
+    DEAD_BOARDS.add(c["dead_board"])
+    c.update({"status": "unresolved", "open": 0})
+    for f in ("ats", "token", "careers_checked", "checked", "verified", "site_by"):
+        c.pop(f, None)
+    log(f"dead board: {c['name']} ({c['dead_board']})")
+
+
+def retire_dead_boards(reg: dict) -> int:
+    DEAD_BOARDS.update(c["dead_board"] for c in reg.values() if c.get("dead_board"))
+    # SmartRecruiters is where nearly all of them were; the sweep itself checks every other system
+    keys = [k for k, c in reg.items() if c.get("status") == "watching" and c.get("ats") == "smartrecruiters"]
+    dead = [k for k, (roles, ok) in _read_many(keys, reg).items() if ok and board_is_dead(roles)]
+    for k in dead:
+        _bury(reg[k])
+    if dead:
+        print(f"  {len(dead)} dead boards retired (nothing new for {DEAD_DAYS} days); looking for the live ones")
+        save_json(COMPANIES, reg)
+    return len(dead)
+
+
+# ── People ───────────────────────────────────────────────────────────────────
+LEADERS_MIN = int(os.getenv("RADAR_LEADERS_MIN", "12"))      # minutes per run; the rest waits a week
+LEADERS_FRESH, LEADERS_RETRY = 60, 28                        # days before looking again: found, not found
+
+
+def _ask_people(system: str, text: str):
+    for wait in (0, 8, 25):
+        time.sleep(wait)
+        r = requests.post("https://api.anthropic.com/v1/messages", timeout=(10, 90), json={
+            "model": CLASSIFY_MODEL, "max_tokens": 1500, "system": system,
+            "messages": [{"role": "user", "content": text}]},
+            headers={"x-api-key": _api_key(), "anthropic-version": "2023-06-01", "content-type": "application/json"})
+        if r.status_code in (429, 529) or r.status_code >= 500:
+            continue
+        if not r.ok:
+            raise RuntimeError(f"HTTP {r.status_code}: {r.text[:160]}")
+        out = "".join(b.get("text", "") for b in r.json().get("content", []))
+        a, b = out.find("["), out.rfind("]")
+        try:
+            return json.loads(out[a:b + 1]) if a >= 0 and b > a else []
+        except ValueError:
+            return []
+    raise RuntimeError("busy")
+
+
+def find_leaders(reg: dict, current: list[dict], limit: int = 0, verbose: bool = False) -> dict:
+    """Leaders of the companies on the radar: employers with a role in the lane, and everyone just funded."""
+    store = load_json(LEADERS, {})
+    if not _api_key():
+        return store
+    want: dict[str, tuple] = {}
+    for r in current:
+        if r.get("agency") or (r.get("sector") or "health") != "health":
+            continue
+        k, ck = _norm_company(r.get("company") or ""), company_key(r.get("company") or "")
+        core = bool(_CORE_LEAD.search(r.get("title") or "")) or r.get("contract")
+        if k and r.get("company"):
+            site = (reg.get(r.get("ck") or "") or reg.get(ck) or {}).get("website") or ""
+            old = want.get(k)
+            want[k] = (min(old[0] if old else 9, 0 if core else 2), r["company"], (old and old[2]) or site)
+    for d in load_json(FUNDED, {}).values():
+        k, ck = _norm_company(d["name"]), company_key(d["name"])
+        old = want.get(k)
+        want[k] = (min(old[0] if old else 9, 1), d["name"], d.get("site") or (old and old[2]) or (reg.get(ck) or {}).get("website") or "")
+
+    def due(k):
+        e = store.get(k)
+        return not e or _age(e["checked"]) >= (LEADERS_FRESH if e.get("people") else LEADERS_RETRY)
+    todo = sorted((k for k in want if due(k)), key=lambda k: (want[k][0], k))
+    todo = todo[:limit] if limit else todo
+    stop, s, stats = time.time() + LEADERS_MIN * 60, radar_session(), {"tried": 0, "found": 0, "nosite": 0, "error": 0}
+
+    def one(k):
+        if time.time() > stop:
+            return k, None, "time"
+        _, name, site = want[k]
+        try:
+            if not site:
+                site = careers.find_website(s, name)[0] or ""
+            if not site:
+                return k, {"page": "", "people": []}, "nosite"
+            return k, dict(people.leaders(lambda u: careers._get(s, u), _ask_people, site), site=site), "ok"
+        except Exception as e:
+            return k, None, f"error {e.__class__.__name__}: {e}"[:120]
+
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for k, got, why in ex.map(one, todo):
+            if why == "time":
+                continue
+            stats["tried"] += 1
+            if got is None:
+                stats["error"] += 1
+                log(f"leaders {k}: {why}")
+                continue
+            stats["found"] += bool(got["people"])
+            stats["nosite"] += why == "nosite"
+            store[k] = {"name": want[k][1], "checked": TODAY, **got}
+            if verbose:
+                print(f"    {want[k][1][:30]:30} {why:7} {len(got['people'])} leaders, best rank "
+                      f"{got['people'][0]['r'] if got['people'] else '-'}  {got.get('page', '')[:70]}")
+    for k in [k for k, e in store.items() if _age(e["checked"]) > 150]:
+        del store[k]
+    save_json(LEADERS, store)
+    print(f"  Leaders: {len(want)} companies on the radar, {stats['tried']} looked up, {stats['found']} with a decision-maker "
+          f"named on their own site, {stats['nosite']} without a website, {stats['error']} errors")
+    return store
+
+
+# ── One row per job ──────────────────────────────────────────────────────────
+STALE_DAYS, STALE_DIRECT = 120, 365
+_OWN_ATS = re.compile(r"greenhouse\.io|lever\.co|ashbyhq\.com|myworkdayjobs\.com|smartrecruiters\.com|icims\.com|bamboohr\.com|"
+                      r"paylocity\.com|ultipro\.com|ukg\.net|oraclecloud\.com|successfactors|rippling\.com|jobvite\.com|gh_jid=", re.I)
+_REPOSTER = re.compile(r"^(biospace|jobgether|virtual ?vocations|lensa|jobleads|bebee|talent\.?com|ziprecruiter|dice|"
+                       r"get ?it|jobright|vaia|remote ?rocketship|jobs? ?via ?dice|confidential|undisclosed)\b", re.I)
+
+
+def _norm_company(name: str) -> str:
+    k = company_key(re.sub(r"\(.*?\)", " ", name or ""))
+    k = re.sub(r"(usa|us|unitedstates|northamerica|americas)$", "", k) or k
+    return re.sub(r"(therapeutics|pharmaceuticals|pharma|biosciences|biotechnology)$", "", k) if len(k) > 16 else k
+
+
+def _norm_title(title: str) -> str:
+    t = re.sub(r"\(.*?\)|\[.*?\]", " ", (title or "").lower())
+    t = re.sub(r"\b(remote|hybrid|on-?site|contract(or)?|job details|usa?|w2|1099|c2c|\d+ months?)\b|\$[\d.,k\s/–-]+(hr|hour)?", " ", t)
+    t = re.sub(r"\bsr\b", "senior", re.sub(r"\bassoc\b", "associate", t))
+    return " ".join(re.findall(r"[a-z0-9]+", t))
+
+
+def own_link(url: str, company: str, agency: bool) -> bool:
+    """The address belongs to the employer: its own site, or its own hiring system."""
+    if agency or not url or _JOBBOARD_SITES.search(url):
+        return False
+    return bool(_OWN_ATS.search(url)) or best_link_score(url, company) == 3
+
+
+def merge_copies(rows: list[dict]) -> list[dict]:
+    """The same job from several places becomes one row that opens the employer's
+    own posting where there is one, and keeps the rate and date any copy gave."""
+    groups: dict[tuple, list] = {}
+    for r in rows:
+        r["direct"] = bool(r.get("direct")) or own_link(r.get("url") or "", r.get("company") or "", bool(r.get("agency")))
+        groups.setdefault((_norm_company(r.get("company") or ""), _norm_title(r["title"])), []).append(r)
+    # a re-poster's copy (BioSpace, Jobgether…) joins the real employer's row when only one employer has that title
+    by_title: dict[str, set] = {}
+    for co, ti in groups:
+        by_title.setdefault(ti, set()).add(co)
+    for (co, ti), rs in list(groups.items()):
+        others = [o for o in by_title[ti] if o != co and not _REPOSTER.search(groups[(o, ti)][0].get("company") or "")] \
+            if _REPOSTER.search(rs[0].get("company") or "") and len(ti.split()) >= 3 else []
+        if len(others) == 1:
+            groups[(others[0], ti)] += groups.pop((co, ti))
+    out = []
+    for rs in groups.values():
+        rs.sort(key=lambda r: (bool(r.get("direct")), best_link_score(r.get("url") or "", r.get("company") or ""),
+                               not _REPOSTER.search(r.get("company") or ""), bool(r.get("hourly")), r.get("fit") or 0), reverse=True)
+        keep = rs[0]
+        for r in rs[1:]:
+            for f in ("hourly", "pay", "posted", "location", "why", "funded", "boss"):
+                if not keep.get(f) and r.get(f):
+                    keep[f] = r[f]
+            if r.get("contract") and not keep.get("contract") and r.get("engagement") in CONTRACT_KINDS and not r.get("agency"):
+                keep["contract"], keep["engagement"], keep["convertible"] = True, r["engagement"], False
+            keep["fit"] = max(keep.get("fit") or 0, r.get("fit") or 0)
+        keep["alt"] = [r["key"] for r in rs[1:] if r["key"] != keep["key"]]
+        out.append(keep)
+    return out
+
+
+def too_old(r: dict) -> bool:
+    d = posted_iso(r.get("posted"))
+    return bool(d) and _age(d) > (STALE_DIRECT if r.get("direct") else STALE_DAYS)
 
 
 # ═════════════════════════════════════════════════════════════ 2. RESOLVE ════
@@ -1370,7 +1585,8 @@ def resolve(reg: dict, budget: int, quiet=False) -> int:
     def _prio(k):
         c = reg[k]
         src = c.get("sources", [])
-        return (0 if c.get("funded") else 1,        # new money first
+        return (0 if c.get("dead_board") else 1,    # lost its board: find the live one
+                0 if c.get("funded") else 1,        # then new money
                 0 if ("curated" in src and not c.get("checked")) else 1,
                 0 if "curated" in src else 1,
                 0 if c.get("trials") else 1,
@@ -1722,7 +1938,8 @@ def _careers_todo(reg: dict) -> list[str]:
     def prio(k):
         c = reg[k]
         secs = set(c.get("sectors") or [])
-        return (0 if c.get("funded") else 1,               # new money first
+        return (0 if c.get("dead_board") else 1,           # lost its board: find the live one
+                0 if c.get("funded") else 1,               # then new money
                 0 if "healthai" in secs else 1,            # healthcare AI companies first
                 0 if secs & CAREERS_FIRST else 1,          # then drugs, biotech, diagnostics
                 0 if c.get("ticker") else 1,                # public companies
@@ -1824,6 +2041,8 @@ def find_careers_pages(reg: dict, limit: int = 0, verbose: bool = False) -> int:
                     break
             if not hit:
                 return k, {"website": tries[0][0]}, "nopage"
+            if hit.get("token") and f"{hit.get('ats')}|{str(hit['token']).lower()}" in DEAD_BOARDS:
+                return k, {"website": dom}, "dead board"
             if hit.get("ats") == "workday":
                 hit["ok"], hit["n"] = True, 0      # read in the sweep's Workday window
             elif hit.get("ats") and not str(hit["ats"]).startswith("unread"):
@@ -2056,10 +2275,13 @@ PAYLOCITY_BOARDS = {
 # whatever an earlier automatic probe concluded.
 KNOWN_BOARDS = {
     "Cytokinetics": ("greenhouse", "cytokinetics"),
+    "Legend Biotech": ("greenhouse", "legendcareers"),      # its SmartRecruiters board stopped in 2019
     "PTC Therapeutics": ("workday", "ptcbio.wd5.myworkdayjobs.com|ptcbio|PTC_Careers"),
     "Broad Institute": ("workday", "broadinstitute.wd1.myworkdayjobs.com|broadinstitute|broad_institute"),
     **{name: ("paylocity", guid) for name, guid in PAYLOCITY_BOARDS.items()},
 }
+# The same employer under another name: never read twice.
+SAME_COMPANY = {"Legend Biotech USA": "Legend Biotech", "Legend Biotech US": "Legend Biotech"}
 _PL_HOST = "https://recruiting.paylocity.com/Recruiting/Jobs"
 _GUID = r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
 
@@ -2271,7 +2493,7 @@ def keep_role(r, prof: dict, company: str, ck: str, agency: bool = False,
             "pay": r.pay, "hourly": hourly_rate(r.pay), "location": r.location,
             "remote": r.remote, "fit": r.fit, "posted": r.posted, "lane": bool(lane),
             "us": bool(r.remote) or us_or_remote(r.location),
-            "agency": agency, "company": company, "ck": ck, "sk": sector_known,
+            "agency": agency, "company": company, "ck": ck, "sk": sector_known, "boss": people.boss(r.body or ""),
             "body": _excerpt(r.body or "")}
 
 
@@ -2811,6 +3033,15 @@ _NO_LINK = re.compile(r"jooble", re.I)      # never sent there
 _KNOWN_BOARDS = re.compile(r"linkedin\.com|indeed\.com|ziprecruiter\.com|glassdoor\.com|dice\.com|builtin\.com|"
                            r"wellfound\.com|monster\.com|careerbuilder\.com|simplyhired\.com|biospace\.com|"
                            r"myworkdayjobs\.com|greenhouse\.io|lever\.co|ashbyhq\.com|workable\.com|icims\.com", re.I)
+
+
+def best_link_score(u: str, company: str) -> int:
+    from urllib.parse import urlparse
+    words = [w for w in re.findall(r"[a-z0-9]+", (company or "").lower())
+             if len(w) >= 4 and w not in {"inc", "llc", "corp", "group", "solutions", "technologies", "consulting",
+                                           "services", "company", "health", "pharma", "global", "the"}]
+    host = (urlparse(u).hostname or "").lower()
+    return 3 if any(w in host for w in words[:2]) else 2 if _KNOWN_BOARDS.search(host) else 1
 
 
 def best_link(links: list, company: str) -> str | None:
@@ -4356,6 +4587,9 @@ def sweep(reg: dict, prof: dict) -> tuple[list[dict], list[dict], int]:
                         c["status"] = "stale"        # re-resolved on a later sweep
                 continue
             c["fails"] = 0
+            if not mass and board_is_dead(roles):
+                _bury(c)                             # found again on the next run
+                continue
             c["swept"] = TODAY
             kept = []
             for r in roles:
@@ -4412,17 +4646,21 @@ def sweep(reg: dict, prof: dict) -> tuple[list[dict], list[dict], int]:
     perm_count = sum(1 for r in uniq if r.get("_perm"))
     SWEEP_HEALTH["perm"] = perm_count
     SWEEP_HEALTH["candidates"] = len(uniq)
-    current = shown
+    fresh = [r for r in shown if not too_old(r)]
+    current = merge_copies(fresh)
+    print(f"  Clean-up: {len(shown) - len(fresh)} old postings and {len(fresh) - len(current)} repeats removed")
 
     seen = load_json(SEEN, {})
     baseline = not seen
     new = []
     for r in current:
-        if r["key"] not in seen:
-            seen[r["key"]] = TODAY
-            if not baseline:
-                new.append(r)
-        r["first_seen"] = seen[r["key"]]
+        names = [r["key"], *r.get("alt", [])]
+        first = min((seen[n] for n in names if n in seen), default="")
+        if not first and not baseline:
+            new.append(r)
+        for n in names:
+            seen.setdefault(n, first or TODAY)
+        r["first_seen"] = first or TODAY
         r["new"] = r["first_seen"] == TODAY and not baseline
     save_json(SEEN, seen)
     save_json(COMPANIES, reg)
@@ -4591,6 +4829,11 @@ def write_app_data(reg: dict, current: list[dict]) -> None:
     """docs/data.json — everything the installed app shows, as one small file."""
     roles = []
     dead = dead_links(current)
+    try:
+        lead = find_leaders(reg, [r for r in current if r.get("us", True) and r.get("key") not in dead])
+    except Exception as e:                        # people are a bonus: they never sink the sweep
+        log(f"leaders error: {e!r}")
+        lead = load_json(LEADERS, {})
     for r in current:
         if (not r.get("us", True) or _NEVER.search(r.get("title") or "") or r.get("key") in dead
                 or _abroad(r.get("title") or "", r.get("location") or "")):
@@ -4603,11 +4846,19 @@ def write_app_data(reg: dict, current: list[dict]) -> None:
             "engagement": r.get("engagement") or ("contract" if r.get("contract") else "permanent"),
             "hourly": r.get("hourly"), "pay": r.get("pay") or "", "location": r.get("location") or "",
             "remote": bool(r.get("remote")), "fit": r.get("fit") or 0,
-            "first_seen": r.get("first_seen") or TODAY, "posted": r.get("posted") or "",
+            "first_seen": r.get("first_seen") or TODAY, "posted": posted_iso(r.get("posted")),
             "url": r.get("url") or "", "agency": bool(r.get("agency")),
             "direct": bool(r.get("direct")), "source": r.get("source") or c.get("ats", ""),
             "why": r.get("why") or "", "seniority": r.get("seniority") or "",
-            **({"funded": r["funded"]} if r.get("funded") else {})})
+            **({"funded": r["funded"]} if r.get("funded") else {}),
+            **({"boss": r["boss"]} if r.get("boss") else {}),
+            **({"alt": r["alt"]} if r.get("alt") else {})})
+    for x in roles:                                # which company's leaders go with this role
+        if not x["agency"] and (lead.get(_norm_company(x["company"])) or {}).get("people"):
+            x["who"] = _norm_company(x["company"])
+    shown = {x["who"] for x in roles if x.get("who")} | {_norm_company(d["name"]) for d in load_json(FUNDED, {}).values()}
+    who = {k: {"page": e.get("page") or "", "name": e["name"], "checked": e["checked"], "people": [{"n": p["n"], "t": p["t"]} for p in e["people"]]}
+           for k, e in lead.items() if k in shown and e.get("people")}
     watched = {"health": 0, "energy": 0, "tech": 0}
     for c in reg.values():
         if c.get("status") == "watching":
@@ -4625,6 +4876,7 @@ def write_app_data(reg: dict, current: list[dict]) -> None:
         "staffing": staffing_summary(reg, roles),
         "funded": funded_view(reg, roles),
         "funding_sources": FUNDING_STATE["counts"],
+        "leaders": who,
         "roles": roles}
     APP_DATA.parent.mkdir(parents=True, exist_ok=True)
     if SWEEP_HEALTH.get("mass") and APP_DATA.exists():
@@ -4758,6 +5010,9 @@ def main() -> int:
     p.add_argument("--dump", nargs="+", metavar="URL", help="testing: show what a careers site is built on")
     p.add_argument("--sitemap-scan", action="store_true", help="testing: count the job pages each staffing firm's sitemaps list")
     p.add_argument("--fetch", nargs="+", metavar="[POST::]URL[::BODY]", help="testing: show the start of what an address answers")
+    p.add_argument("--leaders", type=int, metavar="N", help="testing: look up the leaders of N companies on the current list")
+    p.add_argument("--leaders-of", metavar="SITES", help="testing: read the leaders of these websites, comma between")
+    p.add_argument("--dead-boards", action="store_true", help="testing: retire dead boards and look for the live ones")
     p.add_argument("--funded", type=int, nargs="?", const=0, metavar="N",
                    help="testing: list the companies funded in the past six months; with N, also look for "
                         "the careers pages of N of them and show their openings")
@@ -4965,6 +5220,43 @@ def main() -> int:
             except Exception as e:
                 print(f"== {meth} {url}: {e.__class__.__name__} {e}")
         return 0
+    if a.leaders_of:
+        s = radar_session()
+        for site in a.leaders_of.split(","):
+            get = lambda u: careers._get(s, u)
+            print(f"  {site}: " + "; ".join(f"{u} ({len(x)} chars)" for u, x in people.pages(get, site)))
+            print("    links: " + " ".join(people.links(get, site)[1][:9]))
+            print("    " + "; ".join(f"{p['n']}, {p['t']}" for p in people.leaders(get, _ask_people, site)["people"]))
+        return 0
+    if a.leaders:
+        cur = [dict(r, contract=r["kind"] == "contract", ck=company_key(r["company"])) for r in load_json(APP_DATA, {}).get("roles", [])]
+        for r in cur:
+            r["direct"], r["key"], r["posted"] = r.get("direct"), r["id"], posted_iso(r.get("posted"), "2026-12-25")
+        old = [r for r in cur if too_old(r)]
+        m = merge_copies([r for r in cur if not too_old(r)])
+        core = [r for r in m if r["contract"] and _CORE_LEAD.search(r["title"])]
+        print(f"  Clean-up on the current list: {len(cur)} roles, {len(old)} old, {len(m)} left; direct {sum(r['direct'] for r in cur)} -> "
+              f"{sum(r['direct'] for r in m)}; statistics contracts {len(core)}, direct {sum(r['direct'] for r in core)}")
+        for r in m:
+            if r["alt"]:
+                print(f"    merged {r['title'][:48]:48} | {r['company'][:24]:24} <- {'; '.join(x[:60] for x in r['alt'])[:170]}")
+        find_leaders(reg, cur, a.leaders, verbose=True)
+        return 0
+    if a.dead_boards:
+        before = {k: c.get("dead_board") for k, c in reg.items()}
+        for name, (ats, token) in KNOWN_BOARDS.items():
+            reg.setdefault(company_key(name), {"name": name, "sources": []}).update({"status": "watching", "ats": ats, "token": token, "verified": TODAY})
+        retire_dead_boards(reg)
+        gone = [k for k, c in reg.items() if c.get("dead_board") and not before.get(k)]
+        sub = {k: reg[k] for k in gone}
+        resolve(sub, len(sub), quiet=True)
+        find_careers_pages(sub, len(sub))
+        live = [k for k in gone if reg[k].get("status") == "watching"]
+        print(f"  {len(gone)} retired, {len(live)} live boards found")
+        for k, (roles, ok) in _read_many(live, reg).items():
+            print(f"    + {reg[k]['name'][:30]:30} {reg[k]['ats']:14} {str(reg[k]['token'])[:50]:50} {len(roles)} jobs, dead {board_is_dead(roles)}")
+        print("    still lost: " + ", ".join(reg[k]["name"] for k in gone if k not in live))
+        return 0
     if a.funded is not None:
         merge_funded(reg, verbose=True)
         if a.funded:
@@ -5045,8 +5337,15 @@ def main() -> int:
         if not (c.get("ats") == ats and c.get("token") == token and c.get("status") == "watching"):
             c.update({"status": "watching", "ats": ats, "token": token,
                       "resolved": TODAY, "verified": TODAY, "fails": 0})
+    for name, main_name in SAME_COMPANY.items():
+        if company_key(name) in reg:
+            reg[company_key(name)].update({"status": "mismatch", "checked": TODAY, "part_of": main_name})
     reverify(reg)
     if not a.no_resolve:
+        try:
+            retire_dead_boards(reg)
+        except Exception as e:
+            log(f"dead boards error: {e!r}")
         resolve(reg, RESOLVE_BUDGET)
         try:
             recheck_systems(reg)
