@@ -109,7 +109,7 @@ def pages(get, site: str) -> list[tuple[str, str]]:
                 if m:
                     parts.append(t[max(0, m.start() - 300):m.start() + 250])
         if len(parts) >= 3:
-            return [(solo[0].rsplit("/", 1)[0], "\n---\n".join(parts))]
+            return [(home.split("?")[0], "\n---\n".join(parts))]
     order = order[:4] + [f"{base}/{x}" for x in ("leadership", "team", "about/leadership", "about", "about-us", "our-team")]
     out, tried = [], set()
     for u in order:
