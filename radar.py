@@ -4758,6 +4758,7 @@ def main() -> int:
     p.add_argument("--dump", nargs="+", metavar="URL", help="testing: show what a careers site is built on")
     p.add_argument("--sitemap-scan", action="store_true", help="testing: count the job pages each staffing firm's sitemaps list")
     p.add_argument("--fetch", nargs="+", metavar="[POST::]URL[::BODY]", help="testing: show the start of what an address answers")
+    p.add_argument("--review", action="store_true")
     p.add_argument("--funded", type=int, nargs="?", const=0, metavar="N",
                    help="testing: list the companies funded in the past six months; with N, also look for "
                         "the careers pages of N of them and show their openings")
@@ -4964,6 +4965,9 @@ def main() -> int:
                     print("   " + r.text[:2500].replace("\n", " "))
             except Exception as e:
                 print(f"== {meth} {url}: {e.__class__.__name__} {e}")
+        return 0
+    if a.review:
+        import review
         return 0
     if a.funded is not None:
         merge_funded(reg, verbose=True)
