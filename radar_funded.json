@@ -615,20 +615,6 @@
   "sector": "biotech",
   "added": "2026-12-25"
  },
- "ollinbiosciences": {
-  "name": "Ollin Biosciences",
-  "date": "2026-06-24",
-  "round": "Series B",
-  "amount": "$330M",
-  "area": "Ophthalmology (retinal vascular disease: diabetic macular edema and wet age-related macular degeneration; also thyroid eye disease and Graves' disease)",
-  "site": "ollin.bio",
-  "stage": "Phase 3",
-  "usd_m": 330.0,
-  "source": "Cure",
-  "source_url": "https://wewillcure.com/insights/news/funding-and-models/biotech-venture-funding-tracker",
-  "sector": "biotech",
-  "added": "2026-12-25"
- },
  "apricityrobotics": {
   "name": "Apricity Robotics",
   "date": "2026-11-23",

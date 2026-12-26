@@ -1,0 +1,3820 @@
+{
+ "24mag": {
+  "name": "24-MAG",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "24-mag.com"
+ },
+ "4dmolecular": {
+  "name": "4D Molecular Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://4dmoleculartherapeutics.com/about/",
+  "people": [
+   {
+    "n": "Julie Clark",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Dhaval Desai",
+    "t": "Chief Development Officer",
+    "r": 3
+   },
+   {
+    "n": "Kim Maplestone",
+    "t": "Chief Clinical Operations Officer",
+    "r": 3
+   },
+   {
+    "n": "Eric Floyd",
+    "t": "Chief Regulatory & Quality Officer",
+    "r": 5
+   }
+  ],
+  "site": "4dmoleculartherapeutics.com"
+ },
+ "6084janssenresearchdevelopmentlegalentity": {
+  "name": "6084-Janssen Research & Development Legal Entity",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "aalphabio": {
+  "name": "A-Alpha Bio",
+  "checked": "2026-12-26",
+  "page": "https://www.aalphabio.com/about/",
+  "people": [
+   {
+    "n": "Ryan Emerson",
+    "t": "Senior Vice President, Data Science & Platform Solutions",
+    "r": 1
+   },
+   {
+    "n": "David Younger",
+    "t": "Chief Executive Officer & Co-Founder",
+    "r": 6
+   }
+  ],
+  "site": "aalphabio.com"
+ },
+ "abridge": {
+  "name": "Abridge",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "abridge.com"
+ },
+ "acadia": {
+  "name": "ACADIA Pharmaceuticals",
+  "checked": "2026-12-26",
+  "page": "https://acadia.com/en-us/about/leadership",
+  "people": [
+   {
+    "n": "Ponni Subbiah",
+    "t": "Head of Global Medical Affairs",
+    "r": 4
+   },
+   {
+    "n": "Anna Windle",
+    "t": "Chief Scientific Officer and Head of Research & Development",
+    "r": 5
+   }
+  ],
+  "site": "acadia.com"
+ },
+ "acrosian": {
+  "name": "Acrosian",
+  "checked": "2026-12-26",
+  "page": "https://acrosian.com/leadership/",
+  "people": [
+   {
+    "n": "Vladimir Mats",
+    "t": "Co-founder and Chief Biostatistics Officer",
+    "r": 1
+   },
+   {
+    "n": "Yurii Kartashov",
+    "t": "Chief Research & Development Officer",
+    "r": 5
+   }
+  ],
+  "site": "acrosian.com"
+ },
+ "alexion": {
+  "name": "Alexion",
+  "checked": "2026-12-26",
+  "page": "https://alexion.com/leadership",
+  "people": [
+   {
+    "n": "Seng Cheng",
+    "t": "SVP, Head of Research and Product Development",
+    "r": 3
+   },
+   {
+    "n": "Gianluca Pirozzi",
+    "t": "SVP, Head of Development, Regulatory and Safety",
+    "r": 3
+   },
+   {
+    "n": "Christophe Hotermans",
+    "t": "SVP, Medical Affairs",
+    "r": 4
+   }
+  ],
+  "site": "alexion.com"
+ },
+ "alkermes": {
+  "name": "Alkermes",
+  "checked": "2026-12-26",
+  "page": "https://www.alkermes.com/about-us/leadership",
+  "people": [
+   {
+    "n": "Dr. Craig Hopkinson",
+    "t": "Executive Vice President, Research & Development and Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Dr. Julie Lekstrom Himes",
+    "t": "Senior Vice President, Clinical Development",
+    "r": 3
+   },
+   {
+    "n": "Dr. Michelle Kramer",
+    "t": "Chief Development Officer",
+    "r": 3
+   },
+   {
+    "n": "Dr. Kanchan Relwani",
+    "t": "Senior Vice President, Medical Affairs",
+    "r": 4
+   }
+  ],
+  "site": "alkermes.com"
+ },
+ "allterum": {
+  "name": "Allterum Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://allterum.com/",
+  "people": [
+   {
+    "n": "Philip Breitfeld",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Jack Schaumberg",
+    "t": "Head of Clinical Operations",
+    "r": 3
+   },
+   {
+    "n": "Atul Varadhachary",
+    "t": "President, Research & Development",
+    "r": 5
+   }
+  ],
+  "site": "allterum.com"
+ },
+ "alnylam": {
+  "name": "Alnylam Pharmaceuticals",
+  "checked": "2026-12-26",
+  "page": "https://www.alnylam.com/about-alnylam/alnylam-leadership",
+  "people": [
+   {
+    "n": "KEVIN FITZGERALD",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   },
+   {
+    "n": "PUSHKAL GARG",
+    "t": "Chief Research and Development Officer",
+    "r": 5
+   }
+  ],
+  "site": "alnylam.com"
+ },
+ "altoslabs": {
+  "name": "Altos Labs",
+  "checked": "2026-12-26",
+  "page": "https://www.altoslabs.com/about",
+  "people": [
+   {
+    "n": "Hal Barron",
+    "t": "CEO and Founder",
+    "r": 6
+   },
+   {
+    "n": "Hans Bishop",
+    "t": "President and Founder",
+    "r": 6
+   }
+  ],
+  "site": "altoslabs.com"
+ },
+ "alxoncology": {
+  "name": "ALX Oncology",
+  "checked": "2026-12-26",
+  "page": "https://alxoncology.com/about-us/leadership/",
+  "people": [
+   {
+    "n": "Siddhartha Mitra",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Jeff Knight",
+    "t": "Chief Development & Operating Officer",
+    "r": 3
+   }
+  ],
+  "site": "alxoncology.com"
+ },
+ "amylyx": {
+  "name": "Amylyx Pharmaceuticals",
+  "checked": "2026-12-26",
+  "page": "https://www.amylyx.com/our-company/leadership-team",
+  "people": [
+   {
+    "n": "Camille L. Bedrosian",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Josh Cohen",
+    "t": "Co-CEO of Amylyx",
+    "r": 6
+   },
+   {
+    "n": "Justin Klee",
+    "t": "Co-CEO of Amylyx",
+    "r": 6
+   }
+  ],
+  "site": "amylyx.com"
+ },
+ "arcinstitute": {
+  "name": "Arc Institute",
+  "checked": "2026-12-26",
+  "page": "https://arcinstitute.org/about",
+  "people": [
+   {
+    "n": "Silvana Konermann",
+    "t": "Co-Founder, Executive Director & Core Investigator",
+    "r": 6
+   },
+   {
+    "n": "Patrick Hsu",
+    "t": "Co-Founder & Core Investigator",
+    "r": 6
+   }
+  ],
+  "site": "arcinstitute.org"
+ },
+ "ascendispharma": {
+  "name": "Ascendis Pharma",
+  "checked": "2026-12-26",
+  "page": "https://ascendispharma.com/about-us/leadership/",
+  "people": [
+   {
+    "n": "Aimee D. Shu",
+    "t": "Executive Vice President, Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Kennett Sprogøe",
+    "t": "Executive Vice President, Head of Research & Product Development",
+    "r": 3
+   },
+   {
+    "n": "Jethro Ekuta",
+    "t": "Chief Regulatory & Safety Officer",
+    "r": 5
+   }
+  ],
+  "site": "ascendispharma.com"
+ },
+ "astellaspharma": {
+  "name": "Astellas Pharma",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "astellas.com"
+ },
+ "asterasearch": {
+  "name": "Astera Search",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "asterasearch.com"
+ },
+ "astrazeneca": {
+  "name": "AstraZeneca",
+  "checked": "2026-12-26",
+  "page": "https://www.astrazeneca.com/our-company/leadership.html",
+  "people": [
+   {
+    "n": "Sharon Barr",
+    "t": "Executive Vice-President, BioPharmaceuticals R&D",
+    "r": 5
+   },
+   {
+    "n": "Pascal Soriot",
+    "t": "Executive Director and Chief Executive Officer",
+    "r": 6
+   }
+  ],
+  "site": "astrazeneca.com"
+ },
+ "avalo": {
+  "name": "Avalo Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://www.avalotx.com/about/",
+  "people": [
+   {
+    "n": "Mittie Doyle",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Chad Orevillo",
+    "t": "Chief Development Officer",
+    "r": 3
+   },
+   {
+    "n": "Kathleen Cohen",
+    "t": "Senior Vice President, Clinical Development Operations",
+    "r": 3
+   },
+   {
+    "n": "Colleen Matkowski",
+    "t": "Senior Vice President, Global Regulatory Affairs and Quality Assurance",
+    "r": 5
+   }
+  ],
+  "site": "avalotx.com"
+ },
+ "beelinemedicines": {
+  "name": "Beeline Medicines",
+  "checked": "2026-12-26",
+  "page": "https://beelinemedicines.com/",
+  "people": [
+   {
+    "n": "Nathalie Franchimont",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Saqib Islam",
+    "t": "Chief Executive Officer",
+    "r": 6
+   },
+   {
+    "n": "Badreddin Edris",
+    "t": "President & Chief Operating Officer",
+    "r": 6
+   }
+  ],
+  "site": "beelinemedicines.com"
+ },
+ "beigene": {
+  "name": "BeiGene",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "bicara": {
+  "name": "Bicara Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://www.bicara.com/about/",
+  "people": [
+   {
+    "n": "Bill Schelman",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Tanya Green",
+    "t": "Chief Development Officer",
+    "r": 3
+   }
+  ],
+  "site": "bicara.com"
+ },
+ "bighat": {
+  "name": "BigHat Biosciences",
+  "checked": "2026-12-26",
+  "page": "https://www.bighatbio.com/about",
+  "people": [
+   {
+    "n": "Peyton Greenside",
+    "t": "CEO & Co-Founder",
+    "r": 6
+   }
+  ],
+  "site": "bighatbio.com"
+ },
+ "biogen": {
+  "name": "Biogen",
+  "checked": "2026-12-26",
+  "page": "https://www.biogen.com/company.html",
+  "people": [
+   {
+    "n": "Priya Singhal",
+    "t": "Head of Development",
+    "r": 3
+   },
+   {
+    "n": "Christopher A. Viehbacher",
+    "t": "President and Chief Executive Officer",
+    "r": 6
+   }
+  ],
+  "site": "biogen.com"
+ },
+ "biogenidec": {
+  "name": "Biogen Idec",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "biospace": {
+  "name": "BioSpace",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "biospace.com"
+ },
+ "boehringeringelheim": {
+  "name": "Boehringer Ingelheim",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "boehringercattle.ca"
+ },
+ "bristolmyerssquibb": {
+  "name": "Bristol Myers Squibb",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "bms.com"
+ },
+ "calm": {
+  "name": "Calm",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "carlsmed": {
+  "name": "Carlsmed",
+  "checked": "2026-12-26",
+  "page": "https://carlsmed.com/company/",
+  "people": [
+   {
+    "n": "Sharon Schulzki",
+    "t": "Chief Clinical & Market Access Officer",
+    "r": 3
+   },
+   {
+    "n": "Julie Lamothe",
+    "t": "Senior Vice President, Quality & Regulatory Affairs",
+    "r": 5
+   }
+  ],
+  "site": "carlsmed.com"
+ },
+ "cdcfoundation": {
+  "name": "CDC Foundation",
+  "checked": "2026-12-26",
+  "page": "https://www.cdcfoundation.org/who/leadership-team",
+  "people": [
+   {
+    "n": "Judy Monroe",
+    "t": "President and CEO",
+    "r": 6
+   },
+   {
+    "n": "Twanda Mickle",
+    "t": "Chief Operating Officer",
+    "r": 6
+   }
+  ],
+  "site": "cdcfoundation.org"
+ },
+ "citytherapeutics": {
+  "name": "City Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://www.citytx.com/",
+  "people": [
+   {
+    "n": "Baisong Mei",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Tracy Zimmermann",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "citytx.com"
+ },
+ "clarkdavisassociates": {
+  "name": "Clark Davis Associates",
+  "checked": "2026-12-26",
+  "page": "https://clarkdavis.com/about-us/",
+  "people": [
+   {
+    "n": "Frank Luzzi",
+    "t": "Founder & CEO",
+    "r": 6
+   },
+   {
+    "n": "Frank Gallagher",
+    "t": "Chief Operating Officer",
+    "r": 6
+   }
+  ],
+  "site": "clarkdavis.com"
+ },
+ "clinchoice": {
+  "name": "ClinChoice",
+  "checked": "2026-12-26",
+  "page": "https://clinchoice.com/about/leadership/",
+  "people": [
+   {
+    "n": "Tiepu Liu",
+    "t": "President, Biometrics",
+    "r": 1
+   },
+   {
+    "n": "Jonathan Kornstein",
+    "t": "SVP, Head of Clinical Development (Gen Med & Rare Disease)",
+    "r": 3
+   },
+   {
+    "n": "Kerry Dyson",
+    "t": "President, International Clinical Operations",
+    "r": 4
+   }
+  ],
+  "site": "clinchoice.com"
+ },
+ "corcept": {
+  "name": "Corcept Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://corcept.com/about/teams",
+  "people": [
+   {
+    "n": "William Guyer",
+    "t": "CHIEF DEVELOPMENT OFFICER",
+    "r": 3
+   },
+   {
+    "n": "Hazel Hunt",
+    "t": "CHIEF SCIENTIFIC OFFICER",
+    "r": 5
+   }
+  ],
+  "site": "corcept.com"
+ },
+ "csl": {
+  "name": "CSL",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "hkcsl.com"
+ },
+ "cslbehring": {
+  "name": "CSL Behring",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "fondsdedotationcslbehring.fr"
+ },
+ "cslplasma": {
+  "name": "CSL Plasma",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "cslplasma.com"
+ },
+ "cytel": {
+  "name": "Cytel",
+  "checked": "2026-12-26",
+  "page": "https://cytel.com/about-us/leadership-team/",
+  "people": [
+   {
+    "n": "Abie Ekangaki",
+    "t": "Senior Vice President and Global Head, Biotech R&D Solutions",
+    "r": 5
+   },
+   {
+    "n": "Cyrus Mehta",
+    "t": "Co-Founder and President",
+    "r": 6
+   },
+   {
+    "n": "Nitin Patel",
+    "t": "Co-Founder and Research Lead, Cytel Innovation Center",
+    "r": 6
+   }
+  ],
+  "site": "cytel.com"
+ },
+ "definedtalent": {
+  "name": "DefinedTalent",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "definedtalent.com"
+ },
+ "elixirassociates": {
+  "name": "Elixir Associates",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "elixir-associates.com"
+ },
+ "encoded": {
+  "name": "Encoded Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://encoded.com/about/",
+  "people": [
+   {
+    "n": "Salvador Rico",
+    "t": "Chief Medical Officer",
+    "r": 2
+   }
+  ],
+  "site": "encoded.com"
+ },
+ "evolutionresearch": {
+  "name": "Evolution Research Group",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "joinaresearchstudy.com"
+ },
+ "expedition": {
+  "name": "Expedition Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://expeditiontx.com/",
+  "people": [
+   {
+    "n": "Geoff Gilmartin",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Gabrielle Poirier",
+    "t": "Vice President of Clinical Operations",
+    "r": 4
+   }
+  ],
+  "site": "expeditiontx.com"
+ },
+ "flagshippioneering": {
+  "name": "Flagship Pioneering",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "flatironhealth": {
+  "name": "Flatiron Health",
+  "checked": "2026-12-26",
+  "page": "https://flatiron.com/about-us",
+  "people": [
+   {
+    "n": "Nathan Hubbard",
+    "t": "Chief Executive Officer",
+    "r": 6
+   },
+   {
+    "n": "Julia Morton",
+    "t": "Chief Operating Officer",
+    "r": 6
+   }
+  ],
+  "site": "flatiron.com"
+ },
+ "fusionlifesciences": {
+  "name": "Fusion Life Sciences",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "genentech": {
+  "name": "Genentech",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "gene.com"
+ },
+ "genesis10": {
+  "name": "Genesis10",
+  "checked": "2026-12-26",
+  "page": "https://www.genesis10.com/genesis10-leadership",
+  "people": [
+   {
+    "n": "Harley Lippman",
+    "t": "Founder & Chief Executive Officer",
+    "r": 6
+   },
+   {
+    "n": "Glenn Klein",
+    "t": "President & Chief Finance Officer",
+    "r": 6
+   }
+  ],
+  "site": "genesis10.com"
+ },
+ "giantbullseye": {
+  "name": "The Giant Bullseye",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "gileadsciences": {
+  "name": "Gilead Sciences",
+  "checked": "2026-12-26",
+  "page": "https://www.gilead.com/",
+  "people": [
+   {
+    "n": "Dietmar Berger",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Daniel O’Day",
+    "t": "Chairman and Chief Executive Officer, Gilead Sciences",
+    "r": 6
+   }
+  ],
+  "site": "gilead.com"
+ },
+ "globalchannelmanagement": {
+  "name": "Global Channel Management, Inc.",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "globalchannelmanagement.com"
+ },
+ "globaltalentconnect": {
+  "name": "GLOBAL TALENT CONNECT",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "grayderai": {
+  "name": "Grayder.ai",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "greenkeyresources": {
+  "name": "Green Key Resources",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "greenkeyllc.com"
+ },
+ "gsk": {
+  "name": "GSK",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "gsk.com"
+ },
+ "himshers": {
+  "name": "Hims & Hers",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "hiremint": {
+  "name": "Hiremint",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "hiremint.ca"
+ },
+ "iambic": {
+  "name": "Iambic Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://iambic.co/pages/about-us",
+  "people": [
+   {
+    "n": "Maeve Wang",
+    "t": "Co-founder & CEO",
+    "r": 6
+   }
+  ],
+  "site": "iambic.co"
+ },
+ "iconclinicalresearch": {
+  "name": "ICON Clinical Research",
+  "checked": "2026-12-26",
+  "page": "https://www.iconplc.com/about/leadership",
+  "people": [
+   {
+    "n": "Dr. Ute Berger",
+    "t": "Chief Medical Officer and President, Development Solutions",
+    "r": 2
+   },
+   {
+    "n": "Mr. Barry Balfe",
+    "t": "Chief Executive Officer",
+    "r": 6
+   },
+   {
+    "n": "Dr. Gareth Milborrow",
+    "t": "President, Pharma Solutions",
+    "r": 6
+   }
+  ],
+  "site": "iconplc.com"
+ },
+ "immatics": {
+  "name": "Immatics",
+  "checked": "2026-12-26",
+  "page": "https://www.immatics.com/leadership",
+  "people": [
+   {
+    "n": "Cedrik Britten",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Carsten Reinhardt",
+    "t": "Chief Development Officer",
+    "r": 3
+   },
+   {
+    "n": "Andrea Mayer-Mokler",
+    "t": "responsible for Clinical Development and Clinical Operations in Europe",
+    "r": 3
+   }
+  ],
+  "site": "immatics.com"
+ },
+ "insitro": {
+  "name": "Insitro",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "insitro.com"
+ },
+ "interonitsolutions": {
+  "name": "Interon IT Solutions",
+  "checked": "2026-12-26",
+  "page": "https://interonit.com/about/",
+  "people": [
+   {
+    "n": "Satya Kunthsam",
+    "t": "Founder & CEO",
+    "r": 6
+   }
+  ],
+  "site": "interonit.com"
+ },
+ "ionis": {
+  "name": "Ionis Pharmaceuticals",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "ionis.com"
+ },
+ "iovancebio": {
+  "name": "Iovance Biotherapeutics",
+  "checked": "2026-12-26",
+  "page": "https://www.iovance.com/management/",
+  "people": [
+   {
+    "n": "Noah Berkowitz",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Michele Fernandes",
+    "t": "Executive Vice President, Portfolio Management & Development Operations",
+    "r": 4
+   }
+  ],
+  "site": "iovance.com"
+ },
+ "ire": {
+  "name": "IRE",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "jazz": {
+  "name": "Jazz Pharmaceuticals",
+  "checked": "2026-12-26",
+  "page": "https://www.jazzpharma.com/perspectives",
+  "people": [
+   {
+    "n": "Rob Iannone",
+    "t": "Executive Vice President, Global Head of Research and Development, Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Josh Allen",
+    "t": "Chief Scientific Officer, Oncology",
+    "r": 5
+   }
+  ],
+  "site": "jazzpharma.com"
+ },
+ "jobgether": {
+  "name": "Jobgether",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "kaav": {
+  "name": "Kaav",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "kaav.com"
+ },
+ "kailera": {
+  "name": "Kailera Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://www.kailera.com/leadership/",
+  "people": [
+   {
+    "n": "Scott Wasserman",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Ron Renaud",
+    "t": "President & Chief Executive Officer",
+    "r": 6
+   },
+   {
+    "n": "Paul Burgess",
+    "t": "Chief Operating Officer & Chief Business Officer",
+    "r": 6
+   }
+  ],
+  "site": "kailera.com"
+ },
+ "kardigan": {
+  "name": "Kardigan",
+  "checked": "2026-12-26",
+  "page": "https://www.kardigan.bio/leadership/",
+  "people": [
+   {
+    "n": "Jay Edelberg",
+    "t": "Co-founder and Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Tassos Gianakakos",
+    "t": "Co-Founder, Chief Executive Officer and Chair",
+    "r": 6
+   }
+  ],
+  "site": "kardigan.bio"
+ },
+ "kelly": {
+  "name": "Kelly",
+  "checked": "2026-12-26",
+  "page": "https://www.kellyservices.com/about-kelly/leadership/",
+  "people": [
+   {
+    "n": "Chris Layden",
+    "t": "President and Chief Executive Officer, Kelly",
+    "r": 6
+   }
+  ],
+  "site": "kellyservices.com"
+ },
+ "keros": {
+  "name": "Keros Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://kerostx.com/about/management/",
+  "people": [
+   {
+    "n": "Lorena Lerner",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   },
+   {
+    "n": "Jasbir Seehra",
+    "t": "President, Chief Executive Officer and Director",
+    "r": 6
+   }
+  ],
+  "site": "kerostx.com"
+ },
+ "kmmtechnologies": {
+  "name": "KMM Technologies",
+  "checked": "2026-12-26",
+  "page": "https://kmmtech.ai/about",
+  "people": [
+   {
+    "n": "Hima Komaragiri",
+    "t": "President & CEO",
+    "r": 6
+   },
+   {
+    "n": "Hanu Komaragiri",
+    "t": "COO & EVP",
+    "r": 6
+   }
+  ],
+  "site": "kmmtech.ai"
+ },
+ "kommlink": {
+  "name": "KOMMLINk",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "kommlink.de"
+ },
+ "kriya": {
+  "name": "Kriya Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://www.kriyatx.com/people",
+  "people": [
+   {
+    "n": "Greg Di Russo",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Michele Stone",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "kriyatx.com"
+ },
+ "kymera": {
+  "name": "Kymera Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://www.kymeratx.com/about-us/leadership/",
+  "people": [
+   {
+    "n": "Terence Rooney",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Neil Graham",
+    "t": "Chief Development Officer",
+    "r": 3
+   },
+   {
+    "n": "Penny Carlson",
+    "t": "SVP, Development Operations",
+    "r": 4
+   }
+  ],
+  "site": "kymeratx.com"
+ },
+ "lanthe": {
+  "name": "Lantheus",
+  "checked": "2026-12-26",
+  "page": "https://www.lantheus.com/about/leadership/",
+  "people": [
+   {
+    "n": "Ludger Dinkelborg",
+    "t": "Head of Research and Development",
+    "r": 5
+   },
+   {
+    "n": "Mary Anne Heino",
+    "t": "Executive Chairperson and Interim CEO",
+    "r": 6
+   }
+  ],
+  "site": "lantheus.com"
+ },
+ "layerhealth": {
+  "name": "Layer Health",
+  "checked": "2026-12-26",
+  "page": "https://www.layerhealth.com/press-and-articles/white-plains-hospital-teams-with-layer-health-to-streamline-clinical-registry-reporting",
+  "people": [
+   {
+    "n": "Dr. David Sontag",
+    "t": "Co-founder and CEO",
+    "r": 6
+   }
+  ],
+  "site": "layerhealth.com"
+ },
+ "leap": {
+  "name": "Leap",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "leap.com"
+ },
+ "legendbiotech": {
+  "name": "Legend Biotech",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "legendbiotech.com"
+ },
+ "leonabio": {
+  "name": "LeonaBio",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "leonabio.com"
+ },
+ "lorventechnologies": {
+  "name": "Lorven Technologies",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "lorventechnologies.com"
+ },
+ "lsuhealthsciencecenterneworleans": {
+  "name": "LSU Health Science Center New Orleans",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "maia": {
+  "name": "Maia Biotechnology",
+  "checked": "2026-12-26",
+  "page": "https://maiabiotech.com/about/management/",
+  "people": [
+   {
+    "n": "Sergei M. Gryaznov",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   },
+   {
+    "n": "Vlad Vitoc",
+    "t": "Chief Executive Officer and Chairman",
+    "r": 6
+   }
+  ],
+  "site": "maiabiotech.com"
+ },
+ "marea": {
+  "name": "Marea Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://www.mareatx.com/about/",
+  "people": [
+   {
+    "n": "Rebecca Juliano",
+    "t": "Chief Development Officer",
+    "r": 3
+   },
+   {
+    "n": "Ethan Weiss",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "mareatx.com"
+ },
+ "mass": {
+  "name": "Mass",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "mass.co"
+ },
+ "massachusettshealthpolicycommission": {
+  "name": "Massachusetts Health Policy Commission",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "mavensofttechnologies": {
+  "name": "Mavensoft Technologies.",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "mavensoft.com"
+ },
+ "meiragtx": {
+  "name": "MeiraGTx",
+  "checked": "2026-12-26",
+  "page": "https://meiragtx.com/company/our-team/",
+  "people": [
+   {
+    "n": "Robert K. Zeldin",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Penny Fleck",
+    "t": "Chief Development Officer",
+    "r": 3
+   },
+   {
+    "n": "Michel Michaelides",
+    "t": "Head of Clinical Ophthalmology",
+    "r": 3
+   },
+   {
+    "n": "Tassos Georgiadis",
+    "t": "SVP, Discovery & Preclinical Development",
+    "r": 3
+   }
+  ],
+  "site": "meiragtx.com"
+ },
+ "modernatx": {
+  "name": "ModernaTX",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "modernatx.com"
+ },
+ "mpffederal": {
+  "name": "MPF Federal",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "mpffederal.com"
+ },
+ "myome": {
+  "name": "MyOme",
+  "checked": "2026-12-26",
+  "page": "https://myome.com/about-us",
+  "people": [
+   {
+    "n": "Akash Kumar",
+    "t": "Chief Medical and Scientific Officer / Co-Founder",
+    "r": 2
+   },
+   {
+    "n": "Lindsay Meyers",
+    "t": "Head of Clinical Affairs",
+    "r": 3
+   }
+  ],
+  "site": "myome.com"
+ },
+ "natera": {
+  "name": "Natera Inc",
+  "checked": "2026-12-26",
+  "page": "https://www.natera.com/about-us/leadership",
+  "people": [
+   {
+    "n": "Alexey Aleshin",
+    "t": "Chief Medical Officer & General Manager, Oncology and Early Cancer Detection",
+    "r": 2
+   },
+   {
+    "n": "Sangeeta Bhorade",
+    "t": "Chief Medical Officer, Organ Health",
+    "r": 2
+   },
+   {
+    "n": "Minetta Liu",
+    "t": "Chief Medical Officer, Oncology and Early Cancer Detection",
+    "r": 2
+   },
+   {
+    "n": "Eric Evans",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "natera.com"
+ },
+ "nleagueservices": {
+  "name": "Nleague Services Inc",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "npowermedicine": {
+  "name": "N-Power Medicine",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "npowermedicine.com"
+ },
+ "oliverjamesassociates": {
+  "name": "Oliver James Associates",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "oric": {
+  "name": "ORIC Pharmaceuticals",
+  "checked": "2026-12-26",
+  "page": "https://oricpharma.com/about/",
+  "people": [
+   {
+    "n": "Pratik Multani",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Edna Chow Maneval",
+    "t": "Executive Vice President, Clinical Development",
+    "r": 3
+   },
+   {
+    "n": "Lori Friedman",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "oricpharma.com"
+ },
+ "oruka": {
+  "name": "Oruka Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://orukatx.com/who-we-are/",
+  "people": [
+   {
+    "n": "Joana Goncalves",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Becky Blanchard",
+    "t": "VP, Clinical Pharmacology and Nonclinical Development",
+    "r": 3
+   },
+   {
+    "n": "Heather Lampel",
+    "t": "VP, Clinical Development",
+    "r": 3
+   },
+   {
+    "n": "Peg Taylor",
+    "t": "VP, Clinical Operations",
+    "r": 4
+   }
+  ],
+  "site": "orukatx.com"
+ },
+ "oscarhealth": {
+  "name": "Oscar Health",
+  "checked": "2026-12-26",
+  "page": "https://oscarhealth.com/our-team",
+  "people": [
+   {
+    "n": "Mark Bertolini",
+    "t": "Chief Executive Officer",
+    "r": 6
+   }
+  ],
+  "site": "oscarhealth.com"
+ },
+ "pacira": {
+  "name": "Pacira Pharmaceuticals",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "pacira.com"
+ },
+ "pathai": {
+  "name": "PathAI",
+  "checked": "2026-12-26",
+  "page": "https://www.pathai.com/about-us",
+  "people": [
+   {
+    "n": "Eric Walk",
+    "t": "Chief Medical Officer, Digital Pathology",
+    "r": 2
+   }
+  ],
+  "site": "pathai.com"
+ },
+ "penfieldsearchpartners": {
+  "name": "Penfield Search Partners",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "pharmaron": {
+  "name": "Pharmaron",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "pharmaron.cn"
+ },
+ "pharpointresearch": {
+  "name": "PharPoint Research",
+  "checked": "2026-12-26",
+  "page": "https://pharpoint.com/about/team/",
+  "people": [
+   {
+    "n": "Tracy Pflaumer",
+    "t": "Executive Director, Biostatistics and Statistical Programming Auxiliary Services",
+    "r": 1
+   },
+   {
+    "n": "Ryan Hager",
+    "t": "Senior Director, Statistical Programming",
+    "r": 1
+   },
+   {
+    "n": "Stephanie Olsen",
+    "t": "Director, Statistical Programming",
+    "r": 1
+   },
+   {
+    "n": "Wendy Moffett",
+    "t": "Director, Data Management and Database Programming",
+    "r": 4
+   }
+  ],
+  "site": "pharpoint.com"
+ },
+ "precigen": {
+  "name": "Precigen",
+  "checked": "2026-12-26",
+  "page": "https://precigen.com/about/",
+  "people": [
+   {
+    "n": "Gaetano Bonifacio",
+    "t": "SVP, Head of Development",
+    "r": 3
+   },
+   {
+    "n": "Amy R. Lankford",
+    "t": "SVP, Global Head of Regulatory Affairs",
+    "r": 5
+   }
+  ],
+  "site": "precigen.com"
+ },
+ "primemedicine": {
+  "name": "Prime Medicine",
+  "checked": "2026-12-26",
+  "page": "https://primemedicine.com/about/",
+  "people": [
+   {
+    "n": "Mohammed Asmal",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Allan Reine",
+    "t": "Chief Executive Officer",
+    "r": 6
+   },
+   {
+    "n": "Andrew Anzalone",
+    "t": "Co-founder and Head of Platform",
+    "r": 6
+   }
+  ],
+  "site": "primemedicine.com"
+ },
+ "prometrika": {
+  "name": "Prometrika",
+  "checked": "2026-12-26",
+  "page": "https://www.prometrika.com/about/management-team",
+  "people": [
+   {
+    "n": "Heidy Kwan Russell",
+    "t": "Senior Director, Biostatistics",
+    "r": 1
+   },
+   {
+    "n": "Susan Mutter",
+    "t": "Director, Statistical Programming",
+    "r": 1
+   },
+   {
+    "n": "Chelsey Ryan",
+    "t": "Director, Clinical Operations and Pharmacovigilance",
+    "r": 4
+   },
+   {
+    "n": "Cathy Hult",
+    "t": "Director, Data Management",
+    "r": 4
+   }
+  ],
+  "site": "prometrika.com"
+ },
+ "puertoricosciencetechnologyresearchtrust": {
+  "name": "Puerto Rico Science Technology & Research Trust",
+  "checked": "2026-12-26",
+  "page": "https://prsciencetrust.org/team/",
+  "people": [
+   {
+    "n": "Eng. Lucy A Crespo",
+    "t": "Chief Executive Officer (CEO)",
+    "r": 6
+   }
+  ],
+  "site": "prsciencetrust.org"
+ },
+ "qiagen": {
+  "name": "Qiagen NV",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "qiagen.com"
+ },
+ "questdiagnostics": {
+  "name": "Quest Diagnostics",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "questdiagnostics.com"
+ },
+ "rallyhigher": {
+  "name": "Rally Higher",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "rallyhigher.com"
+ },
+ "rapport": {
+  "name": "Rapport Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://www.rapportrx.com/about/leadership/",
+  "people": [
+   {
+    "n": "Jeffrey Sevigny",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Swamy Yeleswaram",
+    "t": "Chief Development Officer",
+    "r": 3
+   },
+   {
+    "n": "David Bredt",
+    "t": "Founder, Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "rapportrx.com"
+ },
+ "recursion": {
+  "name": "Recursion Pharmaceuticals",
+  "checked": "2026-12-26",
+  "page": "https://recursion.com/team",
+  "people": [
+   {
+    "n": "Sid Jain",
+    "t": "SVP of Clinical Development & Data Science",
+    "r": 1
+   },
+   {
+    "n": "Vicki Goodman",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "David Hallett",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "recursion.com"
+ },
+ "regeneron": {
+  "name": "Regeneron Pharmaceuticals",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "relay": {
+  "name": "Relay Therapeutics",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "relaytx.com"
+ },
+ "revolutionmedicines": {
+  "name": "Revolution Medicines",
+  "checked": "2026-12-26",
+  "page": "https://www.revmed.com/about/",
+  "people": [
+   {
+    "n": "Wei Lin",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Alan Sandler",
+    "t": "Chief Development Officer",
+    "r": 3
+   },
+   {
+    "n": "Jan Smith",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "revmed.com"
+ },
+ "rezolute": {
+  "name": "Rezolute",
+  "checked": "2026-12-26",
+  "page": "https://rezolute.com/leadership/",
+  "people": [
+   {
+    "n": "Cassie Wilkinson",
+    "t": "Chief Executive Officer",
+    "r": 6
+   },
+   {
+    "n": "Ken Monblatt",
+    "t": "Chief Operating Officer",
+    "r": 6
+   }
+  ],
+  "site": "rezolute.com"
+ },
+ "royperroyco": {
+  "name": "Royper Royco LLC",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "sagimet": {
+  "name": "Sagimet Biosciences",
+  "checked": "2026-12-26",
+  "page": "https://sagimet.com/about/executives/",
+  "people": [
+   {
+    "n": "Andreas Grauer",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Marie O’Farrell",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "sagimet.com"
+ },
+ "selectsourceinternational": {
+  "name": "Select Source International",
+  "checked": "2026-12-26",
+  "page": "https://selectsourceintl.com/leadership.php",
+  "people": [
+   {
+    "n": "Mandeep Sodhi",
+    "t": "President & CEO",
+    "r": 6
+   }
+  ],
+  "site": "selectsourceintl.com"
+ },
+ "simulationspl": {
+  "name": "Simulations Plus",
+  "checked": "2026-12-26",
+  "page": "https://www.simulations-plus.com/people/role/leadership/",
+  "people": [
+   {
+    "n": "Shawn O’Connor",
+    "t": "Chief Executive Officer",
+    "r": 6
+   },
+   {
+    "n": "Josh Fohey",
+    "t": "Chief Operating Officer",
+    "r": 6
+   }
+  ],
+  "site": "simulations-plus.com"
+ },
+ "srivensystems": {
+  "name": "Sriven Systems Inc.",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "stealthstartup": {
+  "name": "Stealth Startup",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "sthenostechnologies": {
+  "name": "Sthenos Technologies",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "sthenostechnologies.com"
+ },
+ "sti": {
+  "name": "STI",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "stoke": {
+  "name": "Stoke Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://www.stoketherapeutics.com/about-stoke/leadership/",
+  "people": [
+   {
+    "n": "Barry Ticho",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Ryan Arnold",
+    "t": "Senior Vice President and Head, Global Medical Affairs",
+    "r": 4
+   },
+   {
+    "n": "Thomas McCauley",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   },
+   {
+    "n": "Beth Mellen",
+    "t": "Chief Regulatory Officer",
+    "r": 5
+   }
+  ],
+  "site": "stoketherapeutics.com"
+ },
+ "summit": {
+  "name": "Summit Therapeutics",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "smmttx.com"
+ },
+ "syndax": {
+  "name": "Syndax Pharmaceuticals",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "tango": {
+  "name": "Tango Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://www.tangotx.com/leadership/",
+  "people": [
+   {
+    "n": "Yen-Ching Chua",
+    "t": "Chief Development Operations Officer",
+    "r": 3
+   },
+   {
+    "n": "Adam Crystal",
+    "t": "President, Research & Development",
+    "r": 5
+   },
+   {
+    "n": "Philippe Serrano",
+    "t": "Chief Regulatory Officer",
+    "r": 5
+   }
+  ],
+  "site": "tangotx.com"
+ },
+ "teva": {
+  "name": "Teva Pharmaceuticals",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "tevausa.com"
+ },
+ "thermofisherscientific": {
+  "name": "Thermo Fisher Scientific",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "thermofisher.com"
+ },
+ "trivenibio": {
+  "name": "Triveni Bio",
+  "checked": "2026-12-26",
+  "page": "https://triveni.bio/about/",
+  "people": [
+   {
+    "n": "Kejie Li",
+    "t": "Head, Data Science",
+    "r": 1
+   },
+   {
+    "n": "Bhaskar Srivastava",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Jennifer Dovey",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "triveni.bio"
+ },
+ "tunnellgovernmentservices": {
+  "name": "Tunnell Government Services, Inc.",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "tyrabiosciences": {
+  "name": "Tyra Biosciences",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "tyra.bio"
+ },
+ "uniconpharma": {
+  "name": "Unicon Pharma Inc.",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "universityofillinoischicago": {
+  "name": "University of Illinois Chicago",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "universityofvermontlarnercollegeofmedicine": {
+  "name": "University of Vermont Larner College of Medicine",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "unlearnai": {
+  "name": "Unlearn AI",
+  "checked": "2026-12-26",
+  "page": "https://www.unlearn.ai/about",
+  "people": [
+   {
+    "n": "Jon Walsh",
+    "t": "Founder & Chief Scientific Officer",
+    "r": 5
+   },
+   {
+    "n": "Steve Herne",
+    "t": "Chief Executive Officer",
+    "r": 6
+   },
+   {
+    "n": "Aaron Smith",
+    "t": "Founder & Head of AI",
+    "r": 6
+   }
+  ],
+  "site": "unlearn.ai"
+ },
+ "ventoscity": {
+  "name": "Ventoscity",
+  "checked": "2026-12-26",
+  "page": "https://ventoscity.com/pages/about-us",
+  "people": [
+   {
+    "n": "Brantley Hall",
+    "t": "Co-Founder & CEO",
+    "r": 6
+   },
+   {
+    "n": "Michael Canzoneri",
+    "t": "Co-Founder & COO",
+    "r": 6
+   }
+  ],
+  "site": "ventoscity.com"
+ },
+ "verastem": {
+  "name": "Verastem",
+  "checked": "2026-12-26",
+  "page": "https://www.verastem.com/about-us/leadership/",
+  "people": [
+   {
+    "n": "Colleen Mockbee",
+    "t": "Global Head of Regulatory Affairs and Development",
+    "r": 5
+   },
+   {
+    "n": "Jonathan Pachter",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "verastem.com"
+ },
+ "vertex": {
+  "name": "Vertex Pharmaceuticals",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "virtualvocations": {
+  "name": "VirtualVocations",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "virtualvocations.com"
+ },
+ "washingtonstateuniversity": {
+  "name": "Washington State University",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "whoop": {
+  "name": "Whoop",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "whoop.co"
+ },
+ "workana": {
+  "name": "Workana",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "workana.com"
+ },
+ "x4": {
+  "name": "X4 Pharmaceuticals",
+  "checked": "2026-12-26",
+  "page": "https://www.x4pharma.com/about/",
+  "people": [
+   {
+    "n": "John Volpone",
+    "t": "President, Chief Operating Officer",
+    "r": 6
+   }
+  ],
+  "site": "x4pharma.com"
+ },
+ "xenon7": {
+  "name": "Xenon7",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "xenon7.com"
+ },
+ "zeekjobs": {
+  "name": "ZeekJobs",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "zipstaff": {
+  "name": "ZipStaff",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "zipstaff.com"
+ },
+ "410medical": {
+  "name": "410 Medical",
+  "checked": "2026-12-26",
+  "page": "https://lifeflow.com/team/",
+  "people": [
+   {
+    "n": "Mark Piehl",
+    "t": "CMO and Co-founder",
+    "r": 2
+   },
+   {
+    "n": "Christine O’Neill",
+    "t": "VP of Clinical Operations",
+    "r": 4
+   },
+   {
+    "n": "Andrew Lane",
+    "t": "VP of R&D",
+    "r": 5
+   },
+   {
+    "n": "Luke Oltmans",
+    "t": "VP of Quality & Regulatory",
+    "r": 5
+   }
+  ],
+  "site": "410medical.com"
+ },
+ "ai3bio": {
+  "name": "ai3Bio",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "ai3.bio"
+ },
+ "airfieldbio": {
+  "name": "Airfield Bio",
+  "checked": "2026-12-26",
+  "page": "https://www.airfieldbio.com/",
+  "people": [
+   {
+    "n": "René van der Merwe",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Michael Howell",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "airfieldbio.com"
+ },
+ "altay": {
+  "name": "Altay Therapeutics",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "altaytherapeutics.com"
+ },
+ "alterome": {
+  "name": "Alterome Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://www.alterome.com/about/",
+  "people": [
+   {
+    "n": "Leonardo Faoro",
+    "t": "CMO",
+    "r": 2
+   },
+   {
+    "n": "Jung E. Choi",
+    "t": "CEO",
+    "r": 6
+   },
+   {
+    "n": "Scott Moorefield",
+    "t": "COO & CBO",
+    "r": 6
+   }
+  ],
+  "site": "alterome.com"
+ },
+ "anacondabiomed": {
+  "name": "Anaconda Biomed",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "anaconda.bio"
+ },
+ "apricityrobotics": {
+  "name": "Apricity Robotics",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "apricityrobotics.com"
+ },
+ "bambusa": {
+  "name": "Bambusa Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://bambusatx.com/about/",
+  "people": [
+   {
+    "n": "Thang Ho",
+    "t": "Co-Founder & Chief Development Officer",
+    "r": 3
+   },
+   {
+    "n": "Lisa Li",
+    "t": "Senior Director, Clinical Operations",
+    "r": 4
+   }
+  ],
+  "site": "bambusatx.com"
+ },
+ "brainchildbio": {
+  "name": "BrainChild Bio",
+  "checked": "2026-12-26",
+  "page": "https://brainchildbio.com/team/",
+  "people": [
+   {
+    "n": "Michael Jensen",
+    "t": "Founder, Chief Scientific Officer",
+    "r": 5
+   },
+   {
+    "n": "Steven Brugger",
+    "t": "Chief Executive Officer",
+    "r": 6
+   }
+  ],
+  "site": "brainchildbio.com"
+ },
+ "bridgetolife": {
+  "name": "Bridge to Life",
+  "checked": "2026-12-26",
+  "page": "https://bridgetolife.com/leadership-board/",
+  "people": [
+   {
+    "n": "Chriss Stanford",
+    "t": "Director of Clinical Affairs",
+    "r": 3
+   },
+   {
+    "n": "Don Webber",
+    "t": "Chief Executive Officer",
+    "r": 6
+   }
+  ],
+  "site": "bridgetolife.com"
+ },
+ "carplai": {
+  "name": "CARPL.ai",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "carpl.ai"
+ },
+ "caspian": {
+  "name": "Caspian Therapeutics",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "caspiantherapeutics.com"
+ },
+ "celea": {
+  "name": "Celea Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://www.celeatx.com/about-us",
+  "people": [
+   {
+    "n": "Paul Audhya",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Sven Dethlefs",
+    "t": "Chief Executive Officer",
+    "r": 6
+   },
+   {
+    "n": "Ronen Tamir",
+    "t": "Chief Operating Officer",
+    "r": 6
+   }
+  ],
+  "site": "celeatx.com"
+ },
+ "circlepharma": {
+  "name": "Circle Pharma",
+  "checked": "2026-12-26",
+  "page": "https://circlepharma.com/our-team",
+  "people": [
+   {
+    "n": "Anne Borgman",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Joe Capone",
+    "t": "VP & Head of Clinical Technical Operations",
+    "r": 3
+   }
+  ],
+  "site": "circlepharma.com"
+ },
+ "coremap": {
+  "name": "CoreMap",
+  "checked": "2026-12-26",
+  "page": "https://coremapmedical.com/the-team",
+  "people": [
+   {
+    "n": "Matt Crema",
+    "t": "Associate Director of Data Science",
+    "r": 1
+   },
+   {
+    "n": "Jim Foster",
+    "t": "Vice President of Quality Assurance, Regulatory Affairs & Clinical Operations",
+    "r": 4
+   },
+   {
+    "n": "Doron Feinstein",
+    "t": "Vice President of Research & Development",
+    "r": 5
+   }
+  ],
+  "site": "coremapmedical.com"
+ },
+ "crystalys": {
+  "name": "Crystalys Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://crystalystx.com/about-us/",
+  "people": [
+   {
+    "n": "Nihar Bhakta",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "James Mackay",
+    "t": "President & Chief Executive Officer",
+    "r": 6
+   },
+   {
+    "n": "Ashwin Ram",
+    "t": "Chief Operating Officer",
+    "r": 6
+   }
+  ],
+  "site": "crystalystx.com"
+ },
+ "delix": {
+  "name": "Delix Therapeutics",
+  "checked": "2026-12-26",
+  "page": "http://delixtherapeutics.com/leadership/",
+  "people": [
+   {
+    "n": "Eliseo Salinas",
+    "t": "Head of Research and Development",
+    "r": 5
+   },
+   {
+    "n": "Mark Rus",
+    "t": "Chief Executive Officer",
+    "r": 6
+   }
+  ],
+  "site": "delixtherapeutics.com"
+ },
+ "eledon": {
+  "name": "Eledon Pharmaceuticals",
+  "checked": "2026-12-26",
+  "page": "https://eledon.com/about/team/",
+  "people": [
+   {
+    "n": "Yulan Li",
+    "t": "Vice President, Biometrics",
+    "r": 1
+   },
+   {
+    "n": "Marina Escudero",
+    "t": "Vice President, and Head of Clinical Operations",
+    "r": 3
+   },
+   {
+    "n": "Marcela Laurito-Trammell",
+    "t": "Vice President, Clinical Development – Transplantation",
+    "r": 3
+   },
+   {
+    "n": "Steven Perrin",
+    "t": "President and Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "eledon.com"
+ },
+ "epana": {
+  "name": "Epana",
+  "checked": "2026-12-26",
+  "page": "https://www.epana.bio/team",
+  "people": [
+   {
+    "n": "Ricardo Grieshaber-Bouyer",
+    "t": "Co-Founder & CMO",
+    "r": 2
+   },
+   {
+    "n": "Jason Pinkstaff",
+    "t": "SVP, Non-Clinical Development",
+    "r": 3
+   },
+   {
+    "n": "Andrew Selfridge",
+    "t": "Vice President and Head of Clinical Development",
+    "r": 3
+   }
+  ],
+  "site": "epana.bio"
+ },
+ "epitel": {
+  "name": "Epitel",
+  "checked": "2026-12-26",
+  "page": "https://www.epitel.com/about-epitel",
+  "people": [
+   {
+    "n": "MITCH FRANKEL",
+    "t": "Director of Data Science & Algorithms",
+    "r": 1
+   },
+   {
+    "n": "MARK FORAN",
+    "t": "VP of Medical Affairs",
+    "r": 4
+   },
+   {
+    "n": "CHRIS PHILLIPS",
+    "t": "VP of Regulatory and Quality",
+    "r": 5
+   },
+   {
+    "n": "MATT PARROTT",
+    "t": "VP of R&D and Manufacturing",
+    "r": 5
+   }
+  ],
+  "site": "epitel.com"
+ },
+ "estuarybio": {
+  "name": "Estuary Biotherapeutics",
+  "checked": "2026-12-26",
+  "page": "https://estuarybio.com/",
+  "people": [
+   {
+    "n": "Uptal Patel",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Jeremy Duffield",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   },
+   {
+    "n": "Kiley Keelin",
+    "t": "Head of Regulatory",
+    "r": 5
+   }
+  ],
+  "site": "estuarybio.com"
+ },
+ "forebio": {
+  "name": "FORE Biotherapeutics",
+  "checked": "2026-12-26",
+  "page": "https://fore.bio/company/leadership/",
+  "people": [
+   {
+    "n": "Stacie Peacock Shepherd",
+    "t": "Chief Medical Officer",
+    "r": 2
+   }
+  ],
+  "site": "fore.bio"
+ },
+ "fortitudebiomedicines": {
+  "name": "Fortitude Biomedicines",
+  "checked": "2026-12-26",
+  "page": "https://fortitudebio.com/about/",
+  "people": [
+   {
+    "n": "Joseph Leveque",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Rahul Patel",
+    "t": "Senior Vice President, Clinical Development",
+    "r": 3
+   },
+   {
+    "n": "Stephen Monks",
+    "t": "Acting Chief Development Officer",
+    "r": 3
+   },
+   {
+    "n": "Kathy Derakhchan",
+    "t": "Executive Director, Preclinical Development",
+    "r": 3
+   }
+  ],
+  "site": "fortitudebio.com"
+ },
+ "galvanize": {
+  "name": "Galvanize Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://galvanizetx.com/about/",
+  "people": [
+   {
+    "n": "William S. Krimsky",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Deb Sheffield",
+    "t": "Chief Regulatory Officer",
+    "r": 5
+   }
+  ],
+  "site": "galvanizetx.com"
+ },
+ "georgiamune": {
+  "name": "Georgiamune",
+  "checked": "2026-12-26",
+  "page": "https://www.georgiamune.com/team",
+  "people": [
+   {
+    "n": "Ramy Ibrahim",
+    "t": "Chief Medical and Strategy Officer",
+    "r": 2
+   },
+   {
+    "n": "Samir N. Khleif",
+    "t": "Founder/President/Chief Executive Officer",
+    "r": 6
+   },
+   {
+    "n": "Mikayel Mkrtichyan",
+    "t": "Senior Vice President",
+    "r": 6
+   }
+  ],
+  "site": "georgiamune.com"
+ },
+ "happyhealth": {
+  "name": "Happy Health",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "gethappy.com"
+ },
+ "hexagonbio": {
+  "name": "Hexagon Bio",
+  "checked": "2026-12-26",
+  "page": "https://www.hexagonbio.com/company/",
+  "people": [
+   {
+    "n": "Bill Grossman",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Tara Arvedson",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "hexagonbio.com"
+ },
+ "immunophotonics": {
+  "name": "Immunophotonics",
+  "checked": "2026-12-26",
+  "page": "https://immunophotonics.com/about/",
+  "people": [
+   {
+    "n": "Edwina Baskin-Bey",
+    "t": "CHIEF MEDICAL OFFICER",
+    "r": 2
+   },
+   {
+    "n": "Diane M. Beatty",
+    "t": "VP OF REGULATORY & CLINICAL AFFAIRS",
+    "r": 3
+   },
+   {
+    "n": "Kelly Porterfield",
+    "t": "VP of Clinical Operations",
+    "r": 4
+   }
+  ],
+  "site": "immunophotonics.com"
+ },
+ "indupro": {
+  "name": "InduPro",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "indupro.com"
+ },
+ "kymathera": {
+  "name": "KymaThera",
+  "checked": "2026-12-26",
+  "page": "https://www.kymathera.com/leadership/",
+  "people": [
+   {
+    "n": "Cassandra Choe-Juliak",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Jason M. Cox",
+    "t": "Founder, Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "kymathera.com"
+ },
+ "lazamedical": {
+  "name": "Laza Medical",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "lazamedical.com"
+ },
+ "linkcelltherapies": {
+  "name": "Link Cell Therapies",
+  "checked": "2026-12-26",
+  "page": "https://linkcelltx.com/jie-delia/",
+  "people": [
+   {
+    "n": "Jie D’Elia",
+    "t": "Chief Executive Officer",
+    "r": 6
+   }
+  ],
+  "site": "linkcelltx.com"
+ },
+ "luminoah": {
+  "name": "Luminoah",
+  "checked": "2026-12-26",
+  "page": "https://luminoah.com/leadership/",
+  "people": [
+   {
+    "n": "Rawley Rearick II",
+    "t": "VP of Operations, Quality, & Regulatory",
+    "r": 5
+   },
+   {
+    "n": "Jordan Word",
+    "t": "Senior R&D Manager",
+    "r": 5
+   }
+  ],
+  "site": "luminoah.com"
+ },
+ "lycia": {
+  "name": "Lycia Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://lyciatx.com/about/overview/",
+  "people": [
+   {
+    "n": "Chin Lee",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Lynne Georgopoulos",
+    "t": "Senior Vice President, Regulatory Affairs and Clinical Operations",
+    "r": 4
+   },
+   {
+    "n": "Steve Staben",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "lyciatx.com"
+ },
+ "marrow": {
+  "name": "Marrow Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://www.marrowtx.com/about-us/",
+  "people": [
+   {
+    "n": "Eleanor Lisbon",
+    "t": "Vice President, Medical Affairs",
+    "r": 4
+   },
+   {
+    "n": "Timothy Weeden",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "marrowtx.com"
+ },
+ "matchpoint": {
+  "name": "Matchpoint Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://matchpointtx.com/",
+  "people": [
+   {
+    "n": "John O’Malley",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Jared Cumming",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "matchpointtx.com"
+ },
+ "mmi": {
+  "name": "MMI",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "mmimicro.com"
+ },
+ "moonwalk": {
+  "name": "Moonwalk Biosciences",
+  "checked": "2026-12-26",
+  "page": "https://moonwalk.bio/team/",
+  "people": [
+   {
+    "n": "Stephen Djedjos",
+    "t": "Senior Vice President and Head of Clinical Development",
+    "r": 3
+   },
+   {
+    "n": "Liyang Zhang",
+    "t": "Director, R&D",
+    "r": 5
+   }
+  ],
+  "site": "moonwalk.bio"
+ },
+ "nanopath": {
+  "name": "Nanopath",
+  "checked": "2026-12-26",
+  "page": "https://nanopath.com/team-careers",
+  "people": [
+   {
+    "n": "Edward Evantash",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Matthew Black",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "nanopath.com"
+ },
+ "niroda": {
+  "name": "Niroda Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://nirodatx.com/",
+  "people": [
+   {
+    "n": "Dean Mariano",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Doug Krafte",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "nirodatx.com"
+ },
+ "obleniobio": {
+  "name": "Oblenio Bio",
+  "checked": "2026-12-26",
+  "page": "https://www.obleniobio.com/",
+  "people": [
+   {
+    "n": "Tapan Maniar",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Christine Cornwell",
+    "t": "Senior Director, Clinical Operations",
+    "r": 4
+   },
+   {
+    "n": "Jeannie Levesque",
+    "t": "Associate Director, Clinical Operations",
+    "r": 4
+   }
+  ],
+  "site": "obleniobio.com"
+ },
+ "pathosai": {
+  "name": "Pathos AI",
+  "checked": "2026-12-26",
+  "page": "https://www.pathos.com/about-us",
+  "people": [
+   {
+    "n": "Erin Henitz",
+    "t": "Chief Clinical Operations Officer",
+    "r": 3
+   },
+   {
+    "n": "Mark Fereshteh",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "pathos.com"
+ },
+ "precisionneuroscience": {
+  "name": "Precision Neuroscience",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "precisionneuro.io"
+ },
+ "rapidpulse": {
+  "name": "RapidPulse",
+  "checked": "2026-12-26",
+  "page": "https://rapidpulsemed.com/team",
+  "people": [
+   {
+    "n": "CYNTHIA YANG",
+    "t": "VP of Clinical Affairs",
+    "r": 3
+   },
+   {
+    "n": "SEAN McBRAYER",
+    "t": "CEO",
+    "r": 6
+   },
+   {
+    "n": "HEATHER HARRIES",
+    "t": "COO",
+    "r": 6
+   }
+  ],
+  "site": "rapidpulsemed.com"
+ },
+ "remedyrobotics": {
+  "name": "Remedy Robotics",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "remedyrobotics.com"
+ },
+ "renatamedical": {
+  "name": "Renata Medical",
+  "checked": "2026-12-26",
+  "page": "https://www.renatamedical.com/about",
+  "people": [
+   {
+    "n": "EVAN ZAHN",
+    "t": "CHIEF MEDICAL OFFICER",
+    "r": 2
+   },
+   {
+    "n": "Dustin Armer",
+    "t": "CO-FOUNDER AND CHIEF EXECUTIVE OFFICER",
+    "r": 6
+   },
+   {
+    "n": "Eason Abbott",
+    "t": "CO-FOUNDER AND CHIEF OPERATING OFFICER",
+    "r": 6
+   }
+  ],
+  "site": "renatamedical.com"
+ },
+ "ritzey": {
+  "name": "Ritzey Therapeutics",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "ritzeyinc.com"
+ },
+ "science": {
+  "name": "Science Corporation",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "science.bio"
+ },
+ "seawolf": {
+  "name": "Seawolf Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://seawolftx.com/about/",
+  "people": [
+   {
+    "n": "Laura Smith",
+    "t": "Head of Development Sciences",
+    "r": 3
+   },
+   {
+    "n": "Rob Burke",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "seawolftx.com"
+ },
+ "setara": {
+  "name": "Setara Biosciences",
+  "checked": "2026-12-26",
+  "page": "https://www.setarabiosciences.com/",
+  "people": [
+   {
+    "n": "David Breckenridge",
+    "t": "Co-founder, Chief Scientific Officer",
+    "r": 5
+   },
+   {
+    "n": "David Goldstein",
+    "t": "Co-founder, President and Executive Chair",
+    "r": 6
+   }
+  ],
+  "site": "setarabiosciences.com"
+ },
+ "shapememorymedical": {
+  "name": "Shape Memory Medical",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "shapemem.com"
+ },
+ "sling": {
+  "name": "Sling Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://slingtx.com/management-team/",
+  "people": [
+   {
+    "n": "Catherine Radovich",
+    "t": "Senior Vice President, Clinical Operations",
+    "r": 4
+   },
+   {
+    "n": "Ryan Zeidan",
+    "t": "President and Chief Executive Officer",
+    "r": 6
+   }
+  ],
+  "site": "slingtx.com"
+ },
+ "solsticeoncology": {
+  "name": "Solstice Oncology",
+  "checked": "2026-12-26",
+  "page": "https://www.solsticeoncology.com/",
+  "people": [
+   {
+    "n": "David Feltquate",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Richard Campbell",
+    "t": "VP, Clinical Operations",
+    "r": 4
+   },
+   {
+    "n": "Michael Ladd",
+    "t": "VP, Regulatory Affairs",
+    "r": 5
+   }
+  ],
+  "site": "solsticeoncology.com"
+ },
+ "souffl": {
+  "name": "Soufflé Therapeutics",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "soundhealth": {
+  "name": "SoundHealth",
+  "checked": "2026-12-26",
+  "page": "https://soundhealth.life/pages/leadership-team",
+  "people": [
+   {
+    "n": "Vivek Mohan",
+    "t": "VP, Product Development & Engineering",
+    "r": 3
+   }
+  ],
+  "site": "soundhealth.life"
+ },
+ "sourcebio": {
+  "name": "Source Bio",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "sourcebio.tech"
+ },
+ "startherapeutics": {
+  "name": "Star Therapeutics",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "star-therapeutics.com"
+ },
+ "stimcardio": {
+  "name": "StimCardio",
+  "checked": "2026-12-26",
+  "page": "https://www.stimcardio.com/about-us",
+  "people": [
+   {
+    "n": "Ram Tuvi",
+    "t": "Staff Data Scientist",
+    "r": 1
+   },
+   {
+    "n": "Rose Sabba Weinstein",
+    "t": "VP of Clinical Affairs",
+    "r": 3
+   },
+   {
+    "n": "Tamar Panin",
+    "t": "Senior Clinical Research Associate",
+    "r": 3
+   },
+   {
+    "n": "Sabina Alisic",
+    "t": "Senior Clinical Research Associate",
+    "r": 3
+   }
+  ],
+  "site": "stimcardio.com"
+ },
+ "terray": {
+  "name": "Terray Therapeutics",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "terraytx.ai"
+ },
+ "thronescience": {
+  "name": "Throne Science",
+  "checked": "2026-12-26",
+  "page": "https://thronescience.com/pages/about-us",
+  "people": [
+   {
+    "n": "Scott Hickle",
+    "t": "Co-founder and CEO",
+    "r": 6
+   }
+  ],
+  "site": "thronescience.com"
+ },
+ "transcriptabio": {
+  "name": "Transcripta Bio",
+  "checked": "2026-12-26",
+  "page": "https://www.transcriptabio.com/who-we-are",
+  "people": [
+   {
+    "n": "Chris Moxham",
+    "t": "Co-founder, CEO",
+    "r": 6
+   }
+  ],
+  "site": "transcriptabio.com"
+ },
+ "trigemxbio": {
+  "name": "TriGemX Bio",
+  "checked": "2026-12-26",
+  "page": "https://trigemxbio.com/about/",
+  "people": [
+   {
+    "n": "Brett Lauring",
+    "t": "President & Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Jeff Goater",
+    "t": "Chief Executive Officer",
+    "r": 6
+   }
+  ],
+  "site": "trigemxbio.com"
+ },
+ "twostep": {
+  "name": "TwoStep Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://twosteptx.com/team/",
+  "people": [
+   {
+    "n": "Caitlyn Miller",
+    "t": "CEO & Co-Founder",
+    "r": 6
+   }
+  ],
+  "site": "twosteptx.com"
+ },
+ "tybrhealth": {
+  "name": "TYBR Health",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "tybrhealth.com"
+ },
+ "vibes": {
+  "name": "Vibes Therapeutics",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "vibestx.com"
+ },
+ "vitrivax": {
+  "name": "VitriVax",
+  "checked": "2026-12-26",
+  "page": "https://vitrivaxbio.com/team/",
+  "people": [
+   {
+    "n": "Sky Brubaker",
+    "t": "HEAD OF PRECLINICAL RESEARCH",
+    "r": 3
+   },
+   {
+    "n": "Lorena Napolitano",
+    "t": "HEAD OF PRODUCT RESEARCH AND DEVELOPMENT",
+    "r": 5
+   }
+  ],
+  "site": "vitrivaxbio.com"
+ },
+ "vivace": {
+  "name": "Vivace Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://vivacetherapeutics.com/about-us/",
+  "people": [
+   {
+    "n": "Neelesh Sharma",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Craig Gibbs",
+    "t": "President and Chief Executive Officer",
+    "r": 6
+   }
+  ],
+  "site": "vivacetherapeutics.com"
+ },
+ "wellinks": {
+  "name": "Wellinks",
+  "checked": "2026-12-26",
+  "page": "https://www.wellinks.com/about-us",
+  "people": [
+   {
+    "n": "Stephanie Willard",
+    "t": "VP Clinical Operations",
+    "r": 4
+   }
+  ],
+  "site": "wellinks.com"
+ },
+ "windwardbio": {
+  "name": "Windward Bio",
+  "checked": "2026-12-26",
+  "page": "https://windwardbio.com/about-us/",
+  "people": [
+   {
+    "n": "Omar Khwaja",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Kevin Harris",
+    "t": "Chief Operating Officer",
+    "r": 6
+   }
+  ],
+  "site": "windwardbio.com"
+ },
+ "zenflow": {
+  "name": "Zenflow",
+  "checked": "2026-12-26",
+  "page": "https://www.zenflow.com/about-us",
+  "people": [
+   {
+    "n": "Jamey Nielsen",
+    "t": "VP R&D",
+    "r": 5
+   },
+   {
+    "n": "Shreya Mehta",
+    "t": "CEO & Founder",
+    "r": 6
+   },
+   {
+    "n": "Ronald Jabba",
+    "t": "COO",
+    "r": 6
+   }
+  ],
+  "site": "zenflow.com"
+ },
+ "abbottpointofcare": {
+  "name": "Abbott Point of Care",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "globalpointofcare.abbott"
+ },
+ "absci": {
+  "name": "Absci",
+  "checked": "2026-12-26",
+  "page": "https://www.absci.com/about/",
+  "people": [
+   {
+    "n": "Ransi Somaratne",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Moetaz Albizem",
+    "t": "SVP, Clinical Operations",
+    "r": 4
+   }
+  ],
+  "site": "absci.com"
+ },
+ "alignmenthealthcare": {
+  "name": "Alignment Healthcare",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "alignmenthealth.com"
+ },
+ "alzheon": {
+  "name": "Alzheon",
+  "checked": "2026-12-26",
+  "page": "https://alzheon.com/people/management-team/",
+  "people": [
+   {
+    "n": "Susan Abushakra",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Aidan Power",
+    "t": "Chief Development Officer",
+    "r": 3
+   },
+   {
+    "n": "Earvin Liang",
+    "t": "Vice President of Clinical Development",
+    "r": 3
+   },
+   {
+    "n": "Patrick Kesslak",
+    "t": "Senior Research Fellow, Clinical Development & Medical Affairs",
+    "r": 3
+   }
+  ],
+  "site": "alzheon.com"
+ },
+ "ambiencehealthcare": {
+  "name": "Ambience Healthcare",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "ambiencehealthcare.com"
+ },
+ "annexon": {
+  "name": "Annexon Biosciences",
+  "checked": "2026-12-26",
+  "page": "https://annexonbio.com/about/",
+  "people": [
+   {
+    "n": "Jamie Dananberg",
+    "t": "EVP & CHIEF MEDICAL OFFICER",
+    "r": 2
+   },
+   {
+    "n": "Rick Artis",
+    "t": "CHIEF SCIENTIFIC OFFICER",
+    "r": 5
+   }
+  ],
+  "site": "annexonbio.com"
+ },
+ "atrium": {
+  "name": "Atrium Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://atriumtherapeutics.com/about/",
+  "people": [
+   {
+    "n": "Steve Hughes",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Husam S. Younis",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "atriumtherapeutics.com"
+ },
+ "beamtherapeutics": {
+  "name": "Beam Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://beamtx.com/about-us/",
+  "people": [
+   {
+    "n": "Amy Simon",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Gopi Shanker",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "beamtx.com"
+ },
+ "biontech": {
+  "name": "BioNTech",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "biontech.com"
+ },
+ "bunkerhillhealth": {
+  "name": "BunkerHill Health",
+  "checked": "2026-12-26",
+  "page": "https://www.bunkerhillhealth.com/about",
+  "people": [
+   {
+    "n": "Azita Hamedani",
+    "t": "Chief Clinical Officer",
+    "r": 3
+   },
+   {
+    "n": "Nishith Khandwala",
+    "t": "Co-Founder and CEO",
+    "r": 6
+   },
+   {
+    "n": "David Eng",
+    "t": "Co-Founder and President",
+    "r": 6
+   }
+  ],
+  "site": "bunkerhillhealth.com"
+ },
+ "cenexel": {
+  "name": "CenExel",
+  "checked": "2026-12-26",
+  "page": "https://cenexel.com/about-us/",
+  "people": [
+   {
+    "n": "Sy Pretorius",
+    "t": "Chief Executive Officer",
+    "r": 6
+   }
+  ],
+  "site": "cenexel.com"
+ },
+ "cvscaremark": {
+  "name": "CVS Caremark",
+  "checked": "2026-12-26",
+  "page": "https://www.cvshealth.com/about/leadership.html",
+  "people": [
+   {
+    "n": "Amy Compton-Phillips",
+    "t": "Executive Vice President and Chief Medical Officer, CVS Health®",
+    "r": 2
+   },
+   {
+    "n": "David Joyner",
+    "t": "Chairman and CEO, CVS Health®",
+    "r": 6
+   },
+   {
+    "n": "Katerina Guerraz",
+    "t": "Executive Vice President, CVS Health and Chief Operating Officer, Aetna and President of Medicaid, Aetna",
+    "r": 6
+   }
+  ],
+  "site": "cvshealth.com"
+ },
+ "ellipsishealth": {
+  "name": "Ellipsis Health",
+  "checked": "2026-12-26",
+  "page": "https://ellipsishealth.com/about-us/",
+  "people": [
+   {
+    "n": "Michael Aratow",
+    "t": "Co-Founder & Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Mainul Mondal",
+    "t": "Founder & CEO",
+    "r": 6
+   },
+   {
+    "n": "Melissa McCool",
+    "t": "Chief Operating Officer",
+    "r": 6
+   }
+  ],
+  "site": "ellipsishealth.com"
+ },
+ "engene": {
+  "name": "enGene",
+  "checked": "2026-12-26",
+  "page": "https://engene.com/about-us/",
+  "people": [
+   {
+    "n": "Erik T. Goluboff",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Jill Buck",
+    "t": "Chief Development Officer",
+    "r": 3
+   },
+   {
+    "n": "Anthony T. Cheung",
+    "t": "Co-Founder & Chief Scientific Officer",
+    "r": 5
+   },
+   {
+    "n": "Matthew Boyd",
+    "t": "Chief Regulatory Officer",
+    "r": 5
+   }
+  ],
+  "site": "engene.com"
+ },
+ "enveda": {
+  "name": "Enveda Biosciences",
+  "checked": "2026-12-26",
+  "page": "https://enveda.com/people/",
+  "people": [
+   {
+    "n": "Niranjan Rao",
+    "t": "Chief Development Officer",
+    "r": 3
+   },
+   {
+    "n": "Hannah Gordon",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "enveda.com"
+ },
+ "freenome": {
+  "name": "Freenome",
+  "checked": "2026-12-26",
+  "page": "https://www.freenome.com/our-company/#leadership",
+  "people": [
+   {
+    "n": "Jimmy Lin",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   },
+   {
+    "n": "Aaron Elliott",
+    "t": "Chief Executive Officer",
+    "r": 6
+   }
+  ],
+  "site": "freenome.com"
+ },
+ "genetixbio": {
+  "name": "Genetix Biotherapeutics",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": []
+ },
+ "hingehealth": {
+  "name": "Hinge Health",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "hingehealth.com"
+ },
+ "inceptive": {
+  "name": "Inceptive",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "inceptive.com"
+ },
+ "intusbiosciences": {
+  "name": "Intus Biosciences",
+  "checked": "2026-12-26",
+  "page": "https://www.intusbio.com/team",
+  "people": [
+   {
+    "n": "Paul Denslow",
+    "t": "CEO & Co-Founder",
+    "r": 6
+   },
+   {
+    "n": "Mark Driscoll",
+    "t": "CSO & Co-Founder",
+    "r": 6
+   }
+  ],
+  "site": "intusbio.com"
+ },
+ "kingdom": {
+  "name": "Kingdom",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "kingdom.com"
+ },
+ "kiniksa": {
+  "name": "Kiniksa Pharmaceuticals",
+  "checked": "2026-12-26",
+  "page": "https://www.kiniksa.com/leadership",
+  "people": [
+   {
+    "n": "John Paolini",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Martina Struck",
+    "t": "Chief Regulatory Officer",
+    "r": 5
+   }
+  ],
+  "site": "kiniksa.com"
+ },
+ "labcorp": {
+  "name": "Labcorp",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "labcorp.com"
+ },
+ "ligand": {
+  "name": "Ligand Pharmaceuticals",
+  "checked": "2026-12-26",
+  "page": "https://www.ligand.com/aboutus/team/",
+  "people": [
+   {
+    "n": "Karen Reeves",
+    "t": "Senior Vice President, Investments and Head of Clinical Strategy",
+    "r": 3
+   },
+   {
+    "n": "Todd Davis",
+    "t": "Chief Executive Officer",
+    "r": 6
+   }
+  ],
+  "site": "ligand.com"
+ },
+ "lilasciences": {
+  "name": "Lila Sciences",
+  "checked": "2026-12-26",
+  "page": "https://www.lila.ai/team",
+  "people": [
+   {
+    "n": "Geoffrey von Maltzahn",
+    "t": "CEO",
+    "r": 6
+   },
+   {
+    "n": "John Kim",
+    "t": "President, Corporate Development",
+    "r": 6
+   }
+  ],
+  "site": "lila.ai"
+ },
+ "mediglobe": {
+  "name": "Medi-Globe",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "medi-globe.com"
+ },
+ "minimed": {
+  "name": "MiniMed",
+  "checked": "2026-12-26",
+  "page": "https://www.minimed.com/en-us/executive-leadership-team",
+  "people": [
+   {
+    "n": "David Segal",
+    "t": "VP, Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Que Dallara",
+    "t": "Chief Executive Officer",
+    "r": 6
+   }
+  ],
+  "site": "minimed.com"
+ },
+ "ontada": {
+  "name": "Ontada",
+  "checked": "2026-12-26",
+  "page": "https://www.ontada.com/company/leadership-team/",
+  "people": [
+   {
+    "n": "Dr. Les Busby",
+    "t": "Chief Medical Officer, The US Oncology Network",
+    "r": 2
+   },
+   {
+    "n": "Christine Davis",
+    "t": "President, Ontada",
+    "r": 6
+   }
+  ],
+  "site": "ontada.com"
+ },
+ "openai": {
+  "name": "OpenAI",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "openai.com"
+ },
+ "pharvarisnv": {
+  "name": "Pharvaris N.V",
+  "checked": "2026-12-26",
+  "page": "https://pharvaris.com/about-pharvaris/",
+  "people": [
+   {
+    "n": "Berndt Modig",
+    "t": "Chief Executive Officer, Director",
+    "r": 6
+   },
+   {
+    "n": "Peng Lu",
+    "t": "President",
+    "r": 6
+   }
+  ],
+  "site": "pharvaris.com"
+ },
+ "praxisprecisionmedicines": {
+  "name": "Praxis Precision Medicines",
+  "checked": "2026-12-26",
+  "page": "https://praxismedicines.com/about/leadership/",
+  "people": [
+   {
+    "n": "Steve Petrou",
+    "t": "Co-Founder, President of Research & Development",
+    "r": 5
+   },
+   {
+    "n": "Alyssa Wyant",
+    "t": "Chief Regulatory & Quality Officer",
+    "r": 5
+   }
+  ],
+  "site": "praxismedicines.com"
+ },
+ "radai": {
+  "name": "Rad AI",
+  "checked": "2026-12-26",
+  "page": "https://www.radai.com/about",
+  "people": [
+   {
+    "n": "Elizabeth Bergey",
+    "t": "Chief Clinical Officer",
+    "r": 3
+   },
+   {
+    "n": "Jeff Chang",
+    "t": "Co-Founder and President",
+    "r": 6
+   },
+   {
+    "n": "Doktor Gurson",
+    "t": "Co-founder and CEO",
+    "r": 6
+   }
+  ],
+  "site": "radai.com"
+ },
+ "regenxbio": {
+  "name": "Regenxbio",
+  "checked": "2026-12-26",
+  "page": "https://regenxbio.com/who-we-are/management-team/",
+  "people": [
+   {
+    "n": "Steve Pakola",
+    "t": "CHIEF MEDICAL OFFICER",
+    "r": 2
+   },
+   {
+    "n": "Olivier Danos",
+    "t": "CHIEF SCIENTIFIC OFFICER",
+    "r": 5
+   }
+  ],
+  "site": "regenxbio.com"
+ },
+ "roche": {
+  "name": "Roche",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "roche.com"
+ },
+ "salterlabs": {
+  "name": "Salter Labs",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "myairlife.com"
+ },
+ "scholarrock": {
+  "name": "Scholar Rock",
+  "checked": "2026-12-26",
+  "page": "https://scholarrock.com/our-company/management-team/",
+  "people": [
+   {
+    "n": "Akshay Vaishnaw",
+    "t": "President of R&D",
+    "r": 5
+   },
+   {
+    "n": "David Hallal",
+    "t": "Chairman and Chief Executive Officer",
+    "r": 6
+   },
+   {
+    "n": "R. Keith Woods",
+    "t": "Chief Operating Officer",
+    "r": 6
+   }
+  ],
+  "site": "scholarrock.com"
+ },
+ "septerna": {
+  "name": "Septerna",
+  "checked": "2026-12-26",
+  "page": "https://www.septerna.com/about/",
+  "people": [
+   {
+    "n": "Rajiv Patni",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Jeffrey Finer",
+    "t": "Chief Executive Officer and Co-Founder",
+    "r": 6
+   },
+   {
+    "n": "Liz Bhatt",
+    "t": "President and Chief Operating Officer",
+    "r": 6
+   }
+  ],
+  "site": "septerna.com"
+ },
+ "smithhanleyassociates": {
+  "name": "Smith Hanley Associates",
+  "checked": "2026-12-26",
+  "page": "https://www.smithhanley.com/about-us/our-recruiting-team/",
+  "people": [
+   {
+    "n": "Tom Hanley",
+    "t": "President & CEO",
+    "r": 6
+   }
+  ],
+  "site": "smithhanley.com"
+ },
+ "smithnephew": {
+  "name": "Smith & Nephew",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "smith-nephew.com"
+ },
+ "terrestrialbio": {
+  "name": "Terrestrial Bio",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "terrestrialbio.com"
+ },
+ "ucb": {
+  "name": "UCB",
+  "checked": "2026-12-26",
+  "page": "https://www.ucb.com/about-ucb/management",
+  "people": [
+   {
+    "n": "Alistair Henry",
+    "t": "Executive Vice President Chief Scientific Officer",
+    "r": 5
+   },
+   {
+    "n": "Jean-Christophe Tellier",
+    "t": "Chief Executive Officer & Chairman of the Executive Committee",
+    "r": 6
+   }
+  ],
+  "site": "ucb.com"
+ },
+ "ulsolutions": {
+  "name": "UL Solutions",
+  "checked": "2026-12-26",
+  "page": "https://ir.ul.com/leadership-and-governance/executive-management/default.aspx",
+  "people": [
+   {
+    "n": "Jennifer F. Scanlon",
+    "t": "President and Chief Executive Officer, UL Solutions",
+    "r": 6
+   }
+  ],
+  "site": "ul.com"
+ },
+ "vaxcyte": {
+  "name": "Vaxcyte",
+  "checked": "2026-12-26",
+  "page": "https://vaxcyte.com/about-us/",
+  "people": [
+   {
+    "n": "Luis Jodar",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Jim Wassil",
+    "t": "Executive Vice President, Chief Operating Officer and Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "vaxcyte.com"
+ },
+ "veeva": {
+  "name": "Veeva",
+  "checked": "2026-12-26",
+  "page": "https://www.veeva.com/leadership/management/",
+  "people": [
+   {
+    "n": "Peter Gassner",
+    "t": "Founder and CEO",
+    "r": 6
+   },
+   {
+    "n": "Nitsa Zuppas",
+    "t": "President and Chief of Staff",
+    "r": 6
+   }
+  ],
+  "site": "veeva.com"
+ },
+ "veratherapeutics": {
+  "name": "Vera Therapeutics",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "veratx.com"
+ },
+ "westpharmaceuticalservices": {
+  "name": "West Pharmaceutical Services",
+  "checked": "2026-12-26",
+  "page": "",
+  "people": [],
+  "site": "westpharma.com"
+ },
+ "xaira": {
+  "name": "Xaira Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://www.xaira.com/our-team",
+  "people": [
+   {
+    "n": "Ian McCaffery",
+    "t": "SVP, Translational Science & Early Clinical Development",
+    "r": 3
+   },
+   {
+    "n": "Debbie Law",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "xaira.com"
+ },
+ "xilio": {
+  "name": "Xilio Therapeutics",
+  "checked": "2026-12-26",
+  "page": "https://xiliotx.com/our-team",
+  "people": [
+   {
+    "n": "YARIV HOUVRAS",
+    "t": "Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Scott Coleman",
+    "t": "Chief Development Officer",
+    "r": 3
+   },
+   {
+    "n": "Uli Bialucha",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "xiliotx.com"
+ },
+ "zenasbiopharma": {
+  "name": "Zenas BioPharma",
+  "checked": "2026-12-26",
+  "page": "https://zenasbio.com/patients-caregivers/areas-of-focus/who-we-are/",
+  "people": [
+   {
+    "n": "Lisa von Moltke",
+    "t": "Head of Research and Development and Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Haley Laken",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "zenasbio.com"
+ }
+}
