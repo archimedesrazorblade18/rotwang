@@ -26,6 +26,7 @@ _BOSS_END = re.compile(r"\s+(?:and\s+(?:will|is|be|work|serve|collaborat|partner
 def tidy_boss(t: str) -> str:
     t = re.sub(r"(?:\s*/p\b|\s+p\s+strong\b|\s+(?:division\s+)?location\s*/|\s+hours\b).*$", "", re.sub(r"\s+", " ", t), flags=re.I)
     t = re.sub(r",?\s+(?:and\s+)?(?:will|serves?|is|the\s+(?:director|successful))\b.*$", "", _BOSS_END.sub("", t), flags=re.I)
+    t = re.sub(r"\s+(?:Location|Department|Schedule|Salary|Employment|Position|Job)\b.*$", "", t)   # the next heading on the page
     t = re.split(r"\s+on the\s+|\bsenior leader\b", t, flags=re.I)[0]
     if re.search(r"^[A-Z]\w+['’]s\s|\bour\b", t):       # a person or "Acme's President", not a title
         t = re.sub(r"^.*?(?:['’]s|\bour)\s+", "", t)
