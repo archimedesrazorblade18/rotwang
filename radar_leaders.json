@@ -4204,5 +4204,31 @@
   "checked": "2026-12-28",
   "page": "",
   "people": []
+ },
+ "abbvie": {
+  "name": "AbbVie",
+  "checked": "2026-12-28",
+  "page": "",
+  "people": []
+ },
+ "datawise": {
+  "name": "Datawise Inc",
+  "checked": "2026-12-28",
+  "page": "https://datawise-inc.com/about-us/",
+  "people": [
+   {
+    "n": "Melanie Mecca",
+    "t": "CEO of DataWise",
+    "r": 6
+   }
+  ],
+  "site": "datawise-inc.com"
+ },
+ "fountain": {
+  "name": "The Fountain Group",
+  "checked": "2026-12-28",
+  "page": "",
+  "people": [],
+  "site": "fountain.com"
  }
 }
