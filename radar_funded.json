@@ -587,34 +587,6 @@
   "sector": "biotech",
   "added": "2026-12-25"
  },
- "obleniobio": {
-  "name": "Oblenio Bio",
-  "date": "2026-06-25",
-  "round": "Series B",
-  "amount": "$62M",
-  "area": "Immunology (refractory autoimmune diseases)",
-  "site": "obleniobio.com",
-  "stage": "",
-  "usd_m": 62.0,
-  "source": "Cure",
-  "source_url": "https://wewillcure.com/insights/news/funding-and-models/biotech-venture-funding-tracker",
-  "sector": "biotech",
-  "added": "2026-12-25"
- },
- "lyciatherapeutics": {
-  "name": "Lycia Therapeutics",
-  "date": "2026-06-25",
-  "round": "Series D",
-  "amount": "$75M",
-  "area": "Immunology and allergy (food allergy and other allergic diseases; Graves' disease)",
-  "site": "",
-  "stage": "",
-  "usd_m": 75.0,
-  "source": "Cure",
-  "source_url": "https://wewillcure.com/insights/news/funding-and-models/biotech-venture-funding-tracker",
-  "sector": "biotech",
-  "added": "2026-12-25"
- },
  "apricityrobotics": {
   "name": "Apricity Robotics",
   "date": "2026-11-23",

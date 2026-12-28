@@ -3845,5 +3845,364 @@
    }
   ],
   "site": "zenasbio.com"
+ },
+ "410icrunitedstates": {
+  "name": "410 ICR United States USA",
+  "checked": "2026-12-28",
+  "page": "",
+  "people": []
+ },
+ "amgen": {
+  "name": "Amgen",
+  "checked": "2026-12-28",
+  "page": "https://www.amgen.com/about/leadership",
+  "people": [
+   {
+    "n": "Paul Burton",
+    "t": "Senior Vice President and Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Kate Owen",
+    "t": "Senior Vice President, Global Development Operations",
+    "r": 4
+   },
+   {
+    "n": "James Bradner",
+    "t": "Executive Vice President, Research and Development, Artificial Intelligence and Data",
+    "r": 5
+   },
+   {
+    "n": "Howard Chang",
+    "t": "Senior Vice President, Global Research, and Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "amgen.com"
+ },
+ "axsome": {
+  "name": "Axsome Therapeutics",
+  "checked": "2026-12-28",
+  "page": "https://www.axsome.com/about",
+  "people": [
+   {
+    "n": "Herriot Tabuteau",
+    "t": "CHIEF EXECUTIVE OFFICER",
+    "r": 6
+   },
+   {
+    "n": "Mark Jacobson",
+    "t": "CHIEF OPERATING OFFICER",
+    "r": 6
+   }
+  ],
+  "site": "axsome.com"
+ },
+ "bigrio": {
+  "name": "BigR.io",
+  "checked": "2026-12-28",
+  "page": "",
+  "people": []
+ },
+ "bms": {
+  "name": "BMS",
+  "checked": "2026-12-28",
+  "page": "",
+  "people": [],
+  "site": "bms.com"
+ },
+ "bracane": {
+  "name": "Bracane Company",
+  "checked": "2026-12-28",
+  "page": "",
+  "people": [],
+  "site": "bracaneco.com"
+ },
+ "convergenz": {
+  "name": "Convergenz",
+  "checked": "2026-12-28",
+  "page": "",
+  "people": [],
+  "site": "briland.com"
+ },
+ "crossinghurdles": {
+  "name": "Crossing Hurdles",
+  "checked": "2026-12-28",
+  "page": "",
+  "people": [],
+  "site": "crossinghurdles.com"
+ },
+ "dicentra": {
+  "name": "dicentra",
+  "checked": "2026-12-28",
+  "page": "",
+  "people": [],
+  "site": "dicentra.com"
+ },
+ "dynetherapeutics": {
+  "name": "Dyne Therapeutics",
+  "checked": "2026-12-28",
+  "page": "https://www.dyne-tx.com/about-us/",
+  "people": [
+   {
+    "n": "Doug Kerr",
+    "t": "Head of Research & Development and Chief Medical Officer",
+    "r": 2
+   },
+   {
+    "n": "Ranjan (Ron) Batra",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   },
+   {
+    "n": "Debra Feldman",
+    "t": "Chief Regulatory Affairs Officer",
+    "r": 5
+   }
+  ],
+  "site": "dyne-tx.com"
+ },
+ "elansolutions": {
+  "name": "Elan Solutions",
+  "checked": "2026-12-28",
+  "page": "",
+  "people": [],
+  "site": "elansolutions.co.za"
+ },
+ "fapon": {
+  "name": "Fapon",
+  "checked": "2026-12-28",
+  "page": "",
+  "people": []
+ },
+ "healthcareservice": {
+  "name": "Health Care Service",
+  "checked": "2026-12-28",
+  "page": "https://www.hcsc.com/who-we-are/leadership-team",
+  "people": [
+   {
+    "n": "Maurice Smith",
+    "t": "Chairman, President & Chief Executive Officer",
+    "r": 6
+   },
+   {
+    "n": "Opella Ernest",
+    "t": "President, HCSC Markets",
+    "r": 6
+   }
+  ],
+  "site": "hcsc.com"
+ },
+ "infodinamica": {
+  "name": "Info Dinamica Inc",
+  "checked": "2026-12-28",
+  "page": "",
+  "people": []
+ },
+ "itengagements": {
+  "name": "IT ENGAGEMENTS INC",
+  "checked": "2026-12-28",
+  "page": "",
+  "people": [],
+  "site": "itengagements.com"
+ },
+ "jobfern": {
+  "name": "Jobfern",
+  "checked": "2026-12-28",
+  "page": "",
+  "people": []
+ },
+ "kaztronix": {
+  "name": "Kaztronix",
+  "checked": "2026-12-28",
+  "page": "",
+  "people": [],
+  "site": "kaztronix.com"
+ },
+ "keybusinesssolutions": {
+  "name": "Key Business Solutions, Inc.",
+  "checked": "2026-12-28",
+  "page": "",
+  "people": [],
+  "site": "key-business-solutions.com"
+ },
+ "kyverna": {
+  "name": "Kyverna Therapeutics",
+  "checked": "2026-12-28",
+  "page": "https://kyvernatx.com/leadership/",
+  "people": [
+   {
+    "n": "Naji Gehchan",
+    "t": "Chief Medical and Development Officer",
+    "r": 2
+   },
+   {
+    "n": "Dena Grayson",
+    "t": "Senior Vice President, Clinical Development and Medical Affairs",
+    "r": 3
+   },
+   {
+    "n": "Anneliese Jameson",
+    "t": "Senior Vice President, Clinical and Development Operations",
+    "r": 4
+   },
+   {
+    "n": "Manal Morsy",
+    "t": "Chief Regulatory Officer",
+    "r": 5
+   }
+  ],
+  "site": "kyvernatx.com"
+ },
+ "mckinsey": {
+  "name": "McKinsey",
+  "checked": "2026-12-28",
+  "page": "",
+  "people": []
+ },
+ "mrmhealth": {
+  "name": "MRM Health",
+  "checked": "2026-12-28",
+  "page": "",
+  "people": [],
+  "site": "mrmhealth.com"
+ },
+ "nextgenit": {
+  "name": "Next Gen IT Inc",
+  "checked": "2026-12-28",
+  "page": "",
+  "people": [],
+  "site": "nextgenit.com"
+ },
+ "nkarta": {
+  "name": "Nkarta",
+  "checked": "2026-12-28",
+  "page": "https://www.nkartatx.com/about/",
+  "people": [
+   {
+    "n": "Shawn Rose",
+    "t": "CHIEF MEDICAL OFFICER AND HEAD OF RESEARCH & DEVELOPMENT",
+    "r": 2
+   },
+   {
+    "n": "Paul Hastings",
+    "t": "CHIEF EXECUTIVE OFFICER",
+    "r": 6
+   },
+   {
+    "n": "Nadir Mahmood",
+    "t": "PRESIDENT",
+    "r": 6
+   }
+  ],
+  "site": "nkartatx.com"
+ },
+ "phamily": {
+  "name": "Phamily",
+  "checked": "2026-12-28",
+  "page": "https://phamily.com/about/",
+  "people": [
+   {
+    "n": "Umair A. Shah MD MPH",
+    "t": "CMO",
+    "r": 2
+   },
+   {
+    "n": "Josie Rhoades MS BSc",
+    "t": "Director of Clinical Operations",
+    "r": 4
+   }
+  ],
+  "site": "phamily.com"
+ },
+ "pioneerdata": {
+  "name": "Pioneer Data",
+  "checked": "2026-12-28",
+  "page": "",
+  "people": [],
+  "site": "pioneerdata.com"
+ },
+ "pipercompanies": {
+  "name": "Piper Companies",
+  "checked": "2026-12-28",
+  "page": "",
+  "people": [],
+  "site": "pipercompanies.com"
+ },
+ "qiagenredwoodcity": {
+  "name": "Qiagen Redwood City, Inc.",
+  "checked": "2026-12-28",
+  "page": "",
+  "people": []
+ },
+ "redbock": {
+  "name": "Redbock",
+  "checked": "2026-12-28",
+  "page": "https://redbock.com/about-us",
+  "people": [
+   {
+    "n": "Gaurav Sharma",
+    "t": "Chief Executive Officer",
+    "r": 6
+   }
+  ],
+  "site": "redbock.com"
+ },
+ "revvity": {
+  "name": "Revvity",
+  "checked": "2026-12-28",
+  "page": "",
+  "people": []
+ },
+ "saransh": {
+  "name": "Saransh",
+  "checked": "2026-12-28",
+  "page": "",
+  "people": [],
+  "site": "saranshinc.com"
+ },
+ "seismictherapeutic": {
+  "name": "Seismic Therapeutic Inc",
+  "checked": "2026-12-28",
+  "page": "https://seismictx.com/about/",
+  "people": [
+   {
+    "n": "John Sundy",
+    "t": "Chief Medical Officer and Head of R&D",
+    "r": 2
+   },
+   {
+    "n": "Kevin Otipoby",
+    "t": "Chief Scientific Officer",
+    "r": 5
+   }
+  ],
+  "site": "seismictx.com"
+ },
+ "spectrixanalyticalservices": {
+  "name": "Spectrix Analytical Services, LLC",
+  "checked": "2026-12-28",
+  "page": "",
+  "people": []
+ },
+ "terrana": {
+  "name": "Terrana Biosciences, Inc.",
+  "checked": "2026-12-28",
+  "page": "",
+  "people": [],
+  "site": "terranabio.com"
+ },
+ "valianttechnologies": {
+  "name": "Valiant Technologies LLC",
+  "checked": "2026-12-28",
+  "page": "",
+  "people": [],
+  "site": "valiantrx.com"
+ },
+ "pngopportunityhub": {
+  "name": "PNG Opportunityhub",
+  "checked": "2026-12-28",
+  "page": "",
+  "people": []
  }
 }
